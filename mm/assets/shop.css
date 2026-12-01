@@ -299,3 +299,37 @@ dialog.fenster::backdrop{background:rgba(20,20,20,.5)}
 .paar select[data-paar-farbe]{flex:0 0 92px}
 .paar select{font-size:14px;padding:0 6px}
 .paar span{flex:0 0 46px}
+/* Fertig-Runde 01.12. */
+.sterne--teil{position:relative;display:inline-block;color:#d9cfc3}
+.sterne--teil .sterne__voll{position:absolute;left:0;top:0;overflow:hidden;color:var(--akzent)}
+.sterne-zeile>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.galerie__zahl{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.9);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;pointer-events:none}
+.galerie__zahl[hidden]{display:none}
+.farbpunkt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;border:1px solid rgba(0,0,0,.25)}
+.pill input:checked+span .farbpunkt{border-color:#fff}
+.paare__kopf{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--grau)}
+.paare__kopf span{flex:none}
+.paare__kopf .groessen__hilfe{margin:0;padding:0;font-size:13px;color:var(--ink)}
+.mehrere .groessen--wahl .groessen__hilfe{display:none}
+.unter-knopf li[hidden]{display:none}
+.korb__zeile[hidden]{display:none}
+.posten__text small{display:block}
+.l6--korb{background:var(--akzent)}
+.fuss{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.fragen details{background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);padding:0 14px;margin-bottom:8px}
+.fragen summary{padding:14px 0}
+.fragen details p{padding:0 0 14px}
+.block--marke{background:var(--akzent);color:#fff}
+.block--marke h2,.block--marke p,.block--marke .garantie svg{color:#fff}
+.garantie__siegel{display:inline-block;border:2px solid #fff;border-radius:40px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--s3)}
+.schritte{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;gap:8px;text-align:left}
+.schritte li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border-radius:var(--r);padding:10px 12px;font-weight:600}
+.schritte b{flex:0 0 28px;height:28px;border-radius:50%;background:#fff;color:var(--akzent);display:flex;align-items:center;justify-content:center}
+.held img{object-position:50% 12%}
+.held__text .knopf{width:100%}
+.held__text .held__vertrauen{font-size:13px;color:var(--grau);margin:var(--s2) 0 0}
+.sticky__aendern{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--grau);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.sticky .knopf{font-size:14px;padding:0 14px}
+.garantie svg{display:block}
+.garantie__siegel{display:table;margin:0 auto var(--s3)}
+.l6--kauf .l6__titel{color:var(--akzent)}

@@ -67,9 +67,13 @@
       var pk = $('.galerie__punkte', g), n = $$('.galerie__band li', g).length;
       if (pk && !pk.children.length && n > 1) for (var i = 0; i < n; i++) { var d = document.createElement('i'); if (!i) d.className = 'an'; pk.appendChild(d); }
       var punkte = $$('.galerie__punkte i', g);
+      var zNr = $('[data-bildnr]', g), zAlle = $('[data-bildzahl]', g);
+      if (zAlle) zAlle.textContent = n;
+      if (zNr && zNr.parentNode && n < 2) zNr.parentNode.hidden = true;
       function nr() { return Math.round(band.scrollLeft / Math.max(1, band.clientWidth)); }
       band.addEventListener('scroll', function () {
         var i = nr(); punkte.forEach(function (p, k) { p.classList.toggle('an', k === i); });
+        if (zNr) zNr.textContent = Math.min(n, i + 1);
       }, { passive: true });
       $$('.galerie__pfeil', g).forEach(function (b) {
         b.addEventListener('click', function () {
@@ -115,14 +119,16 @@
       s.classList.toggle('an', m === n);
       var t = stufenPreis(basis, m, stufe(m));
       var b = $('[data-stufe-preis]', s); if (b) b.textContent = geld(t);
-      var st = $('[data-stufe-streich]', s); if (st) st.textContent = geld(streichPreis(t));
+      var st = $('[data-stufe-streich]', s); if (st) st.textContent = geld(basis * m);
       var je = $('[data-stufe-je]', s); if (je) je.textContent = geld(Math.round(t / m)) + ' / pair';
-      var sp = $('[data-stufe-spar]', s); if (sp) sp.textContent = 'Save ' + geld(streichPreis(t) - t).replace('.00', '');
+      var sp = $('[data-stufe-spar]', s); if (sp) sp.textContent = 'Save ' + geld(basis * m - t).replace('.00', '');
     });
     var t = stufenPreis(basis, n, stufe(n));
     $$('[data-knopf-preis]').forEach(function (k) { k.textContent = geld(t); });
     var e = $('[data-preis-eins]'); if (e) e.textContent = geld(basis);
     var es = $('[data-streich-eins]'); if (es) es.textContent = geld(streichPreis(basis));
+    var sn = $('[data-sticky-name]');
+    if (sn) sn.textContent = n + (n > 1 ? ' Pairs' : ' Pair') + (mehrFarben && wert('farbe') ? ' · ' + wert('farbe') : '');
   }
   function fehler(zeigen, text) {
     var f = kauf && $('.groessen__fehler', kauf);
@@ -301,7 +307,9 @@
       if (exZeile) { exZeile.hidden = !MM.express || paare < 1; var cb = $('input', exZeile); if (cb) cb.checked = !!ex; }
       var unten = $('[data-korb-unten]', schublade); if (unten) unten.hidden = paare < 1;
       var l6 = $('[data-korb-l6]', schublade); if (l6) l6.hidden = paare < 1;
-      var zw = 0; c.items.forEach(function (i) { zw += i.original_line_price; });
+      var zw = 0, exPreis = 0; c.items.forEach(function (i) { if (istExpress(i)) exPreis += i.original_line_price; else zw += i.original_line_price; });
+      var exs = $('[data-korb-express-summe]', schublade);
+      if (exs) { exs.hidden = !exPreis; $('span:last-child', exs).textContent = '+' + geld(exPreis); }
       var rab = c.total_discount || 0;
       var titel = c.rabatt_titel || '';
       if (!titel) c.items.forEach(function (i) { (i.line_level_discount_allocations || []).forEach(function (a) { if (a.discount_application && a.discount_application.title) titel = a.discount_application.title; }); });
@@ -318,6 +326,7 @@
       if (a) { Korb.change(a.getAttribute('data-aendern'), Math.max(0, parseInt(a.getAttribute('data-menge'), 10))).then(function () { zeichnen(false); }); return; }
       if (ev.target.closest('[data-korb-auf]')) { ev.preventDefault(); zeichnen(true); return; }
       if (ev.target.closest('[data-korb-zu]')) { schliessen(); return; }
+      if (ev.target.closest('[data-nur-live]') && MM.vorschau) { ev.preventDefault(); toast('Preview: this opens in the live store.'); return; }
       if (ev.target.closest('[data-kasse]') && MM.vorschau) { ev.preventDefault(); toast('Checkout only opens once it’s live, Shopify turns it off in previews.'); }
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') schliessen(); });
@@ -345,10 +354,9 @@
     if (!s || !k) return;
     function pruefen() {
       var r = k.getBoundingClientRect();
-      var tief = window.scrollY > 0.15 * (document.documentElement.scrollHeight - window.innerHeight);
-      s.classList.toggle('zeigen', r.bottom < 0 || (tief && r.top > window.innerHeight));
+      s.classList.toggle('zeigen', r.bottom < 0 || r.top > window.innerHeight);
     }
-    window.addEventListener('scroll', pruefen, { passive: true }); pruefen();
+    window.addEventListener('scroll', pruefen, { passive: true }); window.addEventListener('resize', pruefen); pruefen();
     var b = $('.knopf', s);
     if (b) b.addEventListener('click', function () {
       if (posten()) kaufen();
@@ -384,6 +392,19 @@
     });
   }
 
+  function videos() {
+    var vs = $$('.aktion video'); if (!vs.length) return;
+    vs.forEach(function (v) { v.muted = true; v.controls = false; });
+    if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.controls = true; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } else v.pause();
+      });
+    }, { threshold: 0.35 });
+    vs.forEach(function (v) { io.observe(v); });
+  }
+
   if (MM.timer) timer();
-  galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest();
+  galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); aktualisieren();
 })();
