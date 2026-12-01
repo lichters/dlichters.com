@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{background:#fafafc;color:#1d1d1f;font-family:var(--sf);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 main{max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paar{display:grid;grid-template-columns:1fr;gap:12px;max-width:260px;margin:0 auto}
 .feld{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:1px solid var(--linie);
   border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .feld.ziel{border-color:var(--blau);box-shadow:0 0 0 3px rgba(0,113,227,.25)}
@@ -33,7 +33,6 @@ main{max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20
 <body>
 <main>
 <div class="paar">
-  <label class="feld" id="f1"><input type="file" accept="image/*"><span>Dokument</span></label>
   <label class="feld" id="f2"><input type="file" accept="image/*"><span>Datum</span></label>
 </div>
 <p id="meldung" hidden></p>
@@ -54,6 +53,10 @@ const RAND = [0.2, 0.4, 0.6, 0.8];
 const MAX_FLAECHE = 16777216;
 
 const bilder = [null, null];
+// Bild 1 liegt fest in der Seite (a/bild.jpg), nur Bild 2 („Datum“) wird hochgeladen (David 01.12.2026)
+const hinten = new Image();
+hinten.onload = () => { bilder[0] = {img: hinten, url: null}; bauen(); };
+hinten.src = "bild.jpg";
 let ergebnis = null;            // {blob, url}
 let lauf = 0;                   // zählt die Läufe; ein älterer Lauf, der später fertig wird, überschreibt nichts
 const $ = (id) => document.getElementById(id);
@@ -160,7 +163,7 @@ async function waehlen(i, datei) {
   }
 }
 
-[0, 1].forEach((i) => {
+[1].forEach((i) => {
   const feld = $("f" + (i + 1)), input = feld.querySelector("input");
   input.addEventListener("change", () => { waehlen(i, input.files[0]); input.value = ""; });
   feld.addEventListener("dragover", (e) => { e.preventDefault(); feld.classList.add("ziel"); });
