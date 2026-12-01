@@ -9,36 +9,41 @@
 <title>a</title>
 <!-- Bild-Generator (David 01.12.2026): Bild 2 liegt auf Bild 1, an der Stelle aus Davids Beispiel (weißes Bild 1200 x 1600,
      schwarzes 3:4-Bild darauf). Der Rand von Bild 2 läuft weich aus: von außen je 1 px mit 20, 40, 60, 80 % Deckkraft,
-     innen 100 %. Alles läuft im Browser, kein Bild verlässt das Gerät. Quelle: ~/appfabrik/website/a/index.html -->
+     innen 100 %. Nach dem zweiten Bild zeigt die Seite das Ergebnis und öffnet direkt das Teilen-Menü von Apple.
+     Alles läuft im Browser, kein Bild verlässt das Gerät. Quelle: ~/appfabrik/website/a/index.html -->
 <style>
 :root{--sf:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--blau:#0071e3;--linie:#d2d2d7;--grau:#86868b}
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html,body{background:#fafafc;color:#1d1d1f;font-family:var(--sf);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 main{max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
-.paar{display:grid;grid-template-columns:1fr;gap:12px;max-width:260px;margin:0 auto}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .feld{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:1px solid var(--linie);
   border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .feld.ziel{border-color:var(--blau);box-shadow:0 0 0 3px rgba(0,113,227,.25)}
 .feld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feld span{font-size:17px;font-weight:600;line-height:1.35;color:var(--grau);text-align:center}
 .feld input{display:none}
-#ergebnis{margin-top:20px}
+#ergebnis{margin-top:4px}
 #bild{display:block;width:100%;border:1px solid var(--linie);border-radius:14px;background:#fff}
 .knopf{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;
   font:600 17px var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .knopf:active{opacity:.8}
+.knopf.zweit{background:#e8e8ed;color:var(--blau)}
 #meldung{margin-top:14px;font-size:15px;color:#d70015;text-align:center}
 </style>
 </head>
 <body>
 <main>
-<div class="paar">
+<div class="paar" id="paar">
+  <label class="feld" id="f1"><input type="file" accept="image/*"><span>Dokument</span></label>
   <label class="feld" id="f2"><input type="file" accept="image/*"><span>Datum</span></label>
 </div>
 <p id="meldung" hidden></p>
 <div id="ergebnis" hidden>
   <img id="bild" alt="Ergebnis">
   <button class="knopf" id="sichern" type="button">Sichern</button>
+  <button class="knopf zweit" id="neu" type="button">Neues Bild</button>
 </div>
 </main>
 <script>
@@ -53,10 +58,6 @@ const RAND = [0.2, 0.4, 0.6, 0.8];
 const MAX_FLAECHE = 16777216;
 
 const bilder = [null, null];
-// Bild 1 liegt fest in der Seite (a/bild.jpg), nur Bild 2 („Datum“) wird hochgeladen (David 01.12.2026)
-const hinten = new Image();
-hinten.onload = () => { bilder[0] = {img: hinten, url: null}; bauen(); };
-hinten.src = "bild.jpg";
 let ergebnis = null;            // {blob, url}
 let lauf = 0;                   // zählt die Läufe; ein älterer Lauf, der später fertig wird, überschreibt nichts
 const $ = (id) => document.getElementById(id);
@@ -117,7 +118,7 @@ function mitRandZeichnen(g, o, x, y) {
   g.restore();
 }
 
-// Baut das Ergebnis als Zeichenfläche (ohne Seite, auch zum Prüfen von außen nutzbar).
+// Baut das Ergebnis als Zeichenfläche.
 function zusammensetzen(b1, b2) {
   let W = b1.naturalWidth, H = b1.naturalHeight;
   const f = Math.min(1, Math.sqrt(MAX_FLAECHE / (W * H)));
@@ -132,6 +133,24 @@ function zusammensetzen(b1, b2) {
   return c;
 }
 
+// Teilen-Menü von Apple öffnen. Ohne Tipp des Nutzers erlaubt iPhone das oft nicht; dann bleibt das Bild
+// stehen, und der Sichern-Knopf erledigt es mit einem Tipp.
+async function teilen() {
+  if (!ergebnis) return false;
+  const datei = new File([ergebnis.blob], "bild.png", {type: "image/png"});
+  if (!(navigator.share && navigator.canShare && navigator.canShare({files: [datei]}))) return false;
+  try { await navigator.share({files: [datei]}); return true; }
+  catch (e) { return !!(e && e.name === "AbortError"); }
+}
+
+function zeigen() {
+  $("paar").hidden = true;
+  meldung("");
+  $("bild").src = ergebnis.url;
+  $("ergebnis").hidden = false;
+  teilen();
+}
+
 function bauen() {
   if (!bilder[0] || !bilder[1]) return;
   const nr = ++lauf;
@@ -141,8 +160,7 @@ function bauen() {
     if (!blob) { meldung("Das Bild ist zu groß für diesen Browser."); return; }
     if (ergebnis) URL.revokeObjectURL(ergebnis.url);
     ergebnis = {blob, url: URL.createObjectURL(blob)};
-    $("bild").src = ergebnis.url;
-    $("ergebnis").hidden = false;
+    zeigen();
   }, "image/png");
 }
 
@@ -157,13 +175,13 @@ async function waehlen(i, datei) {
     let vorschau = feld.querySelector("img");
     if (!vorschau) { vorschau = document.createElement("img"); vorschau.alt = ""; feld.appendChild(vorschau); }
     vorschau.src = neu.url;
-    bauen();
+    if (bilder[0] && bilder[1]) bauen();
   } catch (e) {
     meldung("Dieses Bild kann der Browser nicht öffnen.");
   }
 }
 
-[1].forEach((i) => {
+[0, 1].forEach((i) => {
   const feld = $("f" + (i + 1)), input = feld.querySelector("input");
   input.addEventListener("change", () => { waehlen(i, input.files[0]); input.value = ""; });
   feld.addEventListener("dragover", (e) => { e.preventDefault(); feld.classList.add("ziel"); });
@@ -176,14 +194,24 @@ async function waehlen(i, datei) {
 
 $("sichern").addEventListener("click", async () => {
   if (!ergebnis) return;
-  const datei = new File([ergebnis.blob], "bild.png", {type: "image/png"});
-  if (navigator.canShare && navigator.canShare({files: [datei]})) {
-    try { await navigator.share({files: [datei]}); return; }
-    catch (e) { if (e && e.name === "AbortError") return; }
-  }
+  if (await teilen()) return;
   const a = document.createElement("a");
   a.href = ergebnis.url; a.download = "bild.png";
   document.body.appendChild(a); a.click(); a.remove();
+});
+
+$("neu").addEventListener("click", () => {
+  bilder.forEach((b, i) => {
+    if (b) URL.revokeObjectURL(b.url);
+    bilder[i] = null;
+    const feld = $("f" + (i + 1)), vorschau = feld.querySelector("img");
+    if (vorschau) vorschau.remove();
+  });
+  if (ergebnis) URL.revokeObjectURL(ergebnis.url);
+  ergebnis = null;
+  $("ergebnis").hidden = true;
+  $("paar").hidden = false;
+  meldung("");
 });
 </script>
 </body>
