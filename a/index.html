@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafafc">
+<title>a</title>
+<!-- Bild-Generator (David 01.12.2026): Bild 2 liegt auf Bild 1, an der Stelle aus Davids Beispiel (weißes Bild 1200 x 1600,
+     schwarzes 3:4-Bild darauf). Der Rand von Bild 2 läuft weich aus: von außen je 1 px mit 20, 40, 60, 80 % Deckkraft,
+     innen 100 %. Alles läuft im Browser, kein Bild verlässt das Gerät. Quelle: ~/appfabrik/website/a/index.html -->
+<style>
+:root{--sf:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--blau:#0071e3;--linie:#d2d2d7;--grau:#86868b}
+*{box-sizing:border-box;margin:0}
+html,body{background:#fafafc;color:#1d1d1f;font-family:var(--sf);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feld{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:1px solid var(--linie);
+  border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.feld.ziel{border-color:var(--blau);box-shadow:0 0 0 3px rgba(0,113,227,.25)}
+.feld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feld span{font-size:17px;font-weight:600;line-height:1.35;color:var(--grau);text-align:center}
+.feld input{display:none}
+#ergebnis{margin-top:20px}
+#bild{display:block;width:100%;border:1px solid var(--linie);border-radius:14px;background:#fff}
+.knopf{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;
+  font:600 17px var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.knopf:active{opacity:.8}
+#meldung{margin-top:14px;font-size:15px;color:#d70015;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="paar">
+  <label class="feld" id="f1"><input type="file" accept="image/*"><span>Bild 1<br>hinten</span></label>
+  <label class="feld" id="f2"><input type="file" accept="image/*"><span>Bild 2<br>vorne</span></label>
+</div>
+<p id="meldung" hidden></p>
+<div id="ergebnis" hidden>
+  <img id="bild" alt="Ergebnis">
+  <button class="knopf" id="sichern" type="button">Sichern</button>
+</div>
+</main>
+<script>
+"use strict";
+// Lage von Bild 2 auf Bild 1, gemessen an Davids Beispiel 01.12.2026 (1200 x 1600): Kanten bei x 399,4 bis 589,3 und
+// y 366,8 bis 621,0. Auf ganze Pixel gerundet: links 399, oben 367, 190 breit, 254 hoch. Bei anderer Größe von Bild 1
+// skaliert die Lage mit; das Seitenverhältnis des Platzes bleibt 190 zu 254.
+const BEISPIEL = {breite: 1200, hoehe: 1600, x: 399.4, y: 366.84, b: 189.9, h: 254.16};
+// Weicher Rand von Bild 2, von außen nach innen je 1 px (David 01.12.2026); alles weiter innen hat 100 %.
+const RAND = [0.2, 0.4, 0.6, 0.8];
+// Größte Fläche, die Safari auf dem iPhone als Zeichenfläche erlaubt (4096 x 4096); größere Bilder werden verkleinert.
+const MAX_FLAECHE = 16777216;
+
+const bilder = [null, null];
+let ergebnis = null;            // {blob, url}
+let lauf = 0;                   // zählt die Läufe; ein älterer Lauf, der später fertig wird, überschreibt nichts
+const $ = (id) => document.getElementById(id);
+
+function meldung(text) {
+  $("meldung").textContent = text || "";
+  $("meldung").hidden = !text;
+}
+
+function laden(datei) {
+  return new Promise((ok, fehler) => {
+    const url = URL.createObjectURL(datei);
+    const img = new Image();
+    img.onload = () => ok({img, url});
+    img.onerror = () => { URL.revokeObjectURL(url); fehler(new Error("laden")); };
+    img.src = url;
+  });
+}
+
+// Platz von Bild 2 auf einer Fläche W x H, auf ganze Pixel, damit die 1-px-Ringe scharf bleiben.
+function platz(W, H) {
+  const b = Math.max(10, Math.round(BEISPIEL.b / BEISPIEL.breite * W));
+  const h = Math.max(10, Math.round(b * BEISPIEL.h / BEISPIEL.b));
+  return {x: Math.round(BEISPIEL.x / BEISPIEL.breite * W), y: Math.round(BEISPIEL.y / BEISPIEL.hoehe * H), b, h};
+}
+
+// Bild 2 füllt seinen Platz; was übersteht, wird mittig abgeschnitten (kein Verzerren).
+function zuschneiden(img, b, h) {
+  const c = document.createElement("canvas");
+  c.width = b; c.height = h;
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  const s = Math.max(b / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+  g.drawImage(img, (b - dw) / 2, (h - dh) / 2, dw, dh);
+  return c;
+}
+
+// Zeichnet die Fläche o bei (x, y) 1 zu 1 ein: Ring r (r = 0 ganz außen) mit Deckkraft RAND[r], das Innere mit 100 %.
+function mitRandZeichnen(g, o, x, y) {
+  const w = o.width, h = o.height, n = RAND.length;
+  g.save();
+  g.imageSmoothingEnabled = false;
+  for (let r = 0; r < n; r++) {
+    const rw = w - 2 * r, rh = h - 2 * r;
+    if (rw <= 0 || rh <= 0) break;
+    g.globalAlpha = RAND[r];
+    g.drawImage(o, r, r, rw, 1, x + r, y + r, rw, 1);                                   // oben
+    if (rh > 1) g.drawImage(o, r, h - 1 - r, rw, 1, x + r, y + h - 1 - r, rw, 1);       // unten
+    if (rh > 2) {
+      g.drawImage(o, r, r + 1, 1, rh - 2, x + r, y + r + 1, 1, rh - 2);                 // links
+      if (rw > 1) g.drawImage(o, w - 1 - r, r + 1, 1, rh - 2, x + w - 1 - r, y + r + 1, 1, rh - 2); // rechts
+    }
+  }
+  g.globalAlpha = 1;
+  const iw = w - 2 * n, ih = h - 2 * n;
+  if (iw > 0 && ih > 0) g.drawImage(o, n, n, iw, ih, x + n, y + n, iw, ih);
+  g.restore();
+}
+
+// Baut das Ergebnis als Zeichenfläche (ohne Seite, auch zum Prüfen von außen nutzbar).
+function zusammensetzen(b1, b2) {
+  let W = b1.naturalWidth, H = b1.naturalHeight;
+  const f = Math.min(1, Math.sqrt(MAX_FLAECHE / (W * H)));
+  W = Math.floor(W * f); H = Math.floor(H * f);
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(b1, 0, 0, W, H);
+  const p = platz(W, H);
+  mitRandZeichnen(g, zuschneiden(b2, p.b, p.h), p.x, p.y);
+  return c;
+}
+
+function bauen() {
+  if (!bilder[0] || !bilder[1]) return;
+  const nr = ++lauf;
+  const c = zusammensetzen(bilder[0].img, bilder[1].img);
+  c.toBlob((blob) => {
+    if (nr !== lauf) return;
+    if (!blob) { meldung("Das Bild ist zu groß für diesen Browser."); return; }
+    if (ergebnis) URL.revokeObjectURL(ergebnis.url);
+    ergebnis = {blob, url: URL.createObjectURL(blob)};
+    $("bild").src = ergebnis.url;
+    $("ergebnis").hidden = false;
+  }, "image/png");
+}
+
+async function waehlen(i, datei) {
+  if (!datei) return;
+  meldung("");
+  try {
+    const neu = await laden(datei);
+    if (bilder[i]) URL.revokeObjectURL(bilder[i].url);
+    bilder[i] = neu;
+    const feld = $("f" + (i + 1));
+    let vorschau = feld.querySelector("img");
+    if (!vorschau) { vorschau = document.createElement("img"); vorschau.alt = ""; feld.appendChild(vorschau); }
+    vorschau.src = neu.url;
+    bauen();
+  } catch (e) {
+    meldung("Dieses Bild kann der Browser nicht öffnen.");
+  }
+}
+
+[0, 1].forEach((i) => {
+  const feld = $("f" + (i + 1)), input = feld.querySelector("input");
+  input.addEventListener("change", () => { waehlen(i, input.files[0]); input.value = ""; });
+  feld.addEventListener("dragover", (e) => { e.preventDefault(); feld.classList.add("ziel"); });
+  feld.addEventListener("dragleave", () => feld.classList.remove("ziel"));
+  feld.addEventListener("drop", (e) => {
+    e.preventDefault(); feld.classList.remove("ziel");
+    waehlen(i, e.dataTransfer.files[0]);
+  });
+});
+
+$("sichern").addEventListener("click", async () => {
+  if (!ergebnis) return;
+  const datei = new File([ergebnis.blob], "bild.png", {type: "image/png"});
+  if (navigator.canShare && navigator.canShare({files: [datei]})) {
+    try { await navigator.share({files: [datei]}); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = ergebnis.url; a.download = "bild.png";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
