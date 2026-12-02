@@ -1,0 +1,413 @@
+
+(function () {
+  'use strict';
+  var el = document.getElementById('mm-daten');
+  var MM = {};
+  try { MM = JSON.parse(el ? el.textContent : '{}') || {}; } catch (e) { MM = {}; }
+  var el2 = document.getElementById('mm-produkt');
+  if (el2) { try { var z = JSON.parse(el2.textContent); for (var k in z) MM[k] = z[k]; } catch (e) {  } }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var GF = (function () {
+    var m = String(MM.geld_muster || '$1,234.56'), z = m.match(/\d[\d.,\s ']*\d/), f = { vor: '$', nach: '', dez: '.', taus: ',' };
+    if (z) {
+      var zz = z[0]; f.vor = m.slice(0, z.index); f.nach = m.slice(z.index + zz.length);
+      f.dez = /[.,]\d{2}$/.test(zz) ? zz.charAt(zz.length - 3) : '.';
+      var ts = zz.replace(/[.,]\d{2}$/, '').match(/\D/); f.taus = ts ? ts[0] : '';
+    }
+    return f;
+  })();
+  function geld(c) {
+    c = Math.round(c);
+    var s = (Math.abs(c) / 100).toFixed(2).split('.');
+    return (c < 0 ? '-' : '') + GF.vor + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, GF.taus) + GF.dez + s[1] + GF.nach;
+  }
+  function auf95(x) { var b = Math.floor(x / 100) * 100 + 95; return b < x ? b + 100 : b; }
+  function fremd() { return !!(MM.waehrung && MM.basis_waehrung && MM.waehrung !== MM.basis_waehrung); }
+  function umrechnung() { var k = window.Shopify && window.Shopify.currency && parseFloat(window.Shopify.currency.rate); return k > 0 ? k : 1; }
+  function stufenPreis(p, n, r) {
+    if (fremd() && r > 0 && MM.fest && MM.fest[String(n)] > 0) return p * n - Math.round(MM.fest[String(n)] * umrechnung());
+    var t = Math.round(p * n * (100 - r) / 100);
+    return (MM.runden95 && r > 0) ? auf95(t) : t;
+  }
+  function streichPreis(t) {
+    var rp = MM.rabatt_prozent || 30;
+    var s = Math.floor(t * 100 / (100 - rp));
+    return MM.runden95 ? auf95(s) : s;
+  }
+  function stufe(n) {
+    var r = 0;
+    (MM.stufen || []).forEach(function (s) { if (s.n === n) r = s.rabatt; });
+    return r;
+  }
+  function preisVon(id) {
+    var p = MM.preis || 0;
+    (MM.varianten || []).forEach(function (v) { if (String(v.id) === String(id)) p = v.preis; });
+    return p;
+  }
+  function nameVon(id) {
+    var n = '';
+    (MM.varianten || []).forEach(function (v) { if (String(v.id) === String(id)) n = v.name; });
+    return n;
+  }
+  function modellInfo(name) {
+    var x = null;
+    (MM.modelle || []).forEach(function (m) { if (!x && String(m.name) === String(name)) x = m; });
+    return x || {};
+  }
+  function timer() {
+    var felder = $$('[data-timer]');
+    if (!felder.length) return;
+    felder.forEach(function (f) { f.hidden = false; });
+    function tick() {
+      var jetzt = new Date();
+      var ende = new Date(jetzt); ende.setMinutes(0, 0, 0); ende.setHours(ende.getHours() + 3);
+      var rest = Math.max(0, Math.floor((ende - jetzt) / 1000));
+      var h = Math.floor(rest / 3600), m = Math.floor(rest % 3600 / 60), s = rest % 60;
+      var txt = h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      $$('.timer__zeit').forEach(function (z) { z.textContent = txt; });
+    }
+    tick(); setInterval(tick, 1000);
+  }
+  function galerie() {
+    $$('.galerie').forEach(function (g) {
+      var band = $('.galerie__band', g); if (!band) return;
+      var pk = $('.galerie__punkte', g), n = $$('.galerie__band li', g).length;
+      if (pk && !pk.children.length && n > 1) for (var i = 0; i < n; i++) { var d = document.createElement('i'); if (!i) d.className = 'an'; pk.appendChild(d); }
+      var punkte = $$('.galerie__punkte i', g);
+      var zNr = $('[data-bildnr]', g), zAlle = $('[data-bildzahl]', g);
+      if (zAlle) zAlle.textContent = n;
+      if (zNr && zNr.parentNode && n < 2) zNr.parentNode.hidden = true;
+      function nr() { return Math.round(band.scrollLeft / Math.max(1, band.clientWidth)); }
+      band.addEventListener('scroll', function () {
+        var i = nr(); punkte.forEach(function (p, k) { p.classList.toggle('an', k === i); });
+        if (zNr) zNr.textContent = Math.min(n, i + 1);
+      }, { passive: true });
+      $$('.galerie__pfeil', g).forEach(function (b) {
+        b.addEventListener('click', function () {
+          band.scrollTo({ left: (nr() + (b.classList.contains('galerie__pfeil--l') ? -1 : 1)) * band.clientWidth, behavior: 'smooth' });
+        });
+      });
+    });
+  }
+  function galerieModell(name, springen) {
+    var info = modellInfo(name);
+    var img = $('.galerie__band li:first-child img');
+    if (img && info.gross) {
+      if (img.getAttribute('srcset')) img.removeAttribute('srcset');
+      if (img.getAttribute('src') !== info.gross) img.setAttribute('src', info.gross);
+      img.setAttribute('alt', (info.alt || name));
+    }
+    var band = $('.galerie__band');
+    if (springen && band && band.scrollLeft > 0) band.scrollTo({ left: 0, behavior: 'smooth' });
+  }
+  var kauf = document.getElementById('kauf');
+  function gewaehlteStufe() {
+    var r = kauf && $('input[name="stufe"]:checked', kauf);
+    return r ? parseInt(r.value, 10) : 1;
+  }
+  function gewaehltesModell() {
+    var r = kauf && $('input[name="modell"]:checked', kauf);
+    if (r) return r.value;
+    return ((MM.varianten || [])[0] || {}).modell || '';
+  }
+  function variante(modell) {
+    var v = null;
+    (MM.varianten || []).forEach(function (x) { if (!v && String(x.modell) === String(modell)) v = x; });
+    return v;
+  }
+  function gewaehlteId() {
+    var v = variante(gewaehltesModell());
+    return v ? String(v.id) : '';
+  }
+  function aktualisieren() {
+    if (!kauf) return;
+    var n = gewaehlteStufe();
+    kauf.classList.toggle('mehrere', n > 1);
+    var basis = preisVon(gewaehlteId() || ((MM.varianten || [])[0] || {}).id);
+    $$('.stufe', kauf).forEach(function (s) {
+      var m = parseInt(s.getAttribute('data-n'), 10);
+      s.classList.toggle('an', m === n);
+      var t = stufenPreis(basis, m, stufe(m));
+      var b = $('[data-stufe-preis]', s); if (b) b.textContent = geld(t);
+      var st = $('[data-stufe-streich]', s); if (st) st.textContent = geld(basis * m);
+      var je = $('[data-stufe-je]', s); if (je) je.textContent = geld(Math.round(t / m)) + ' / car';
+      var sp = $('[data-stufe-spar]', s); if (sp) sp.textContent = 'Save ' + geld(basis * m - t).replace(/[.,]00(?=\D*$)/, '');
+    });
+    var t = stufenPreis(basis, n, stufe(n));
+    $$('[data-knopf-preis]').forEach(function (k) { k.textContent = geld(t); });
+    var e = $('[data-preis-eins]'); if (e) e.textContent = geld(basis);
+    var es = $('[data-streich-eins]'); if (es) es.textContent = geld(streichPreis(basis));
+    var sn = $('[data-sticky-name]');
+    if (sn) sn.textContent = n + (n > 1 ? ' Cars' : ' Car') + ' · ' + gewaehltesModell();
+  }
+  function fehler(zeigen, text) {
+    var f = kauf && $('.modelle__fehler', kauf);
+    if (!f) return;
+    f.hidden = !zeigen; if (text) f.textContent = text;
+  }
+  function autoBild(sel) {
+    var b = sel.parentNode && $('img', sel.parentNode), info = modellInfo(sel.value);
+    if (b && info.kachel) b.setAttribute('src', info.kachel);
+  }
+  function posten() {
+    var n = gewaehlteStufe();
+    var ids = [];
+    if (n <= 1) {
+      var v1 = variante(gewaehltesModell());
+      if (!v1 || v1.verfuegbar === false) return null;
+      ids.push(String(v1.id));
+    } else {
+      var s = kauf && $('.stufe[data-n="' + n + '"]', kauf), ok = true;
+      var v1b = variante(gewaehltesModell());  
+      if (!v1b || v1b.verfuegbar === false) ok = false; else ids.push(String(v1b.id));
+      $$('select[data-auto-modell]', s).forEach(function (sel) {
+        var v = variante(sel.value);
+        if (!v || v.verfuegbar === false) ok = false; else ids.push(String(v.id));
+      });
+      if (!ok || !ids.length) return null;
+    }
+    var menge = {};
+    ids.forEach(function (id) { menge[id] = (menge[id] || 0) + 1; });
+    return Object.keys(menge).map(function (id) { return { id: parseInt(id, 10), quantity: menge[id] }; });
+  }
+  function modellWaehlen(name, springen) {
+    var r = kauf && $$('input[name="modell"]', kauf).filter(function (x) { return x.value === name; })[0];
+    if (r && !r.checked) r.checked = true;
+    var nm = kauf && $('[data-modell-name]', kauf); if (nm) nm.textContent = name;
+    $$('select[data-auto-modell]', kauf).forEach(function (s) {
+      if (s.getAttribute('data-hand') === '1') return;
+      s.value = name; autoBild(s);
+    });
+    galerieModell(name, springen);
+    fehler(false); aktualisieren(); idSetzen();
+  }
+  function kaufkasten() {
+    if (!kauf) return;
+    $$('input[name="stufe"]', kauf).forEach(function (r) { r.addEventListener('change', function () { aktualisieren(); fehler(false); idSetzen(); }); });
+    $$('input[name="modell"]', kauf).forEach(function (r) {
+      r.addEventListener('change', function () { modellWaehlen(r.value, true); });
+    });
+    $$('select[data-auto-modell]', kauf).forEach(function (s) {
+      s.addEventListener('change', function () { s.setAttribute('data-hand', '1'); autoBild(s); galerieModell(s.value, false); fehler(false); });
+      s.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    });
+    var form = $('form', kauf);
+    if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); kaufen(); });
+    var m = /[?&]model=([^&#]+)/.exec(window.location.search);
+    if (m) {
+      var slug = decodeURIComponent(m[1]);
+      (MM.modelle || []).forEach(function (x) { if (x.slug === slug) modellWaehlen(x.name, false); });
+    }
+    aktualisieren();
+  }
+  function idSetzen() {
+    var f = kauf && $('input[name="id"]', kauf); if (f) f.value = gewaehlteId();
+    var q = kauf && $('input[name="quantity"]', kauf); if (q) q.value = 1;
+  }
+  function kaufen() {
+    var p = posten();
+    if (!p) { fehler(true, 'This model is sold out right now. Please pick another one.'); return; }
+    fehler(false);
+    var knopf = $('.knopf[type="submit"]', kauf); if (knopf) knopf.disabled = true;
+    Korb.get().then(function (c) {
+      var exDa = c.items.some(function (i) { return istExpress(i); });
+      if (MM.express && !exDa && !expressAbgewaehlt()) p.push({ id: MM.express.id, quantity: 1 });
+      return Korb.add(p);
+    }).then(function () { return zeichnen(true); }).catch(function () {
+      if (!MM.vorschau) form_fallback(p);
+    }).then(function () { if (knopf) knopf.disabled = false; });
+  }
+  function form_fallback(p) {
+    var f = kauf && $('form', kauf); if (!f || !p || !p.length) return;
+    idSetzen(); f.submit();
+  }
+  function speicherLesen(k) { try { return JSON.parse(window.sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function speicherSchreiben(k, v) { try { window.sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {  } }
+  function expressAbgewaehlt() { return speicherLesen('gl-schutz-aus') === true; }
+  function istExpress(i) { return MM.express && (String(i.product_id) === String(MM.express.produkt) || String(i.variant_id) === String(MM.express.id)); }
+  var lokal = {
+    liste: speicherLesen('gl-korb') || [],
+    get: function () {
+      var p = MM.preis || 0, autos = 0, items = [], summe = 0;
+      this.liste.forEach(function (x) {
+        var ex = MM.express && String(x.variant_id) === String(MM.express.id);
+        var preis = ex ? MM.express.preis : preisVon(x.variant_id);
+        if (!ex) autos += x.quantity;
+        items.push({ key: String(x.variant_id), variant_id: x.variant_id, product_id: ex ? MM.express.produkt : 0, quantity: x.quantity,
+          product_title: ex ? MM.express.titel : MM.titel, variant_title: ex ? '' : nameVon(x.variant_id), original_line_price: preis * x.quantity,
+          final_line_price: preis * x.quantity, image: (!ex && modellInfo(nameVon(x.variant_id)).kachel) || MM.bild });
+        summe += preis * x.quantity;
+      });
+      var rabatt = autos >= 3 ? 3 * p - stufenPreis(p, 3, stufe(3)) : (autos === 2 ? 2 * p - stufenPreis(p, 2, stufe(2)) : 0);
+      if (rabatt > 0) {
+        var ware = summe - items.filter(function (i) { return String(i.variant_id) === String((MM.express || {}).id); }).reduce(function (a, i) { return a + i.original_line_price; }, 0);
+        var rest = rabatt, zeilen = items.filter(function (i) { return String(i.variant_id) !== String((MM.express || {}).id); });
+        zeilen.forEach(function (i, k) { var a = k === zeilen.length - 1 ? rest : Math.round(rabatt * i.original_line_price / ware); rest -= a; i.final_line_price = i.original_line_price - a; });
+      }
+      return Promise.resolve({ items: items, total_discount: rabatt, total_price: summe - rabatt, rabatt_titel: 'Bundle & Save' });
+    },
+    add: function (posten) {
+      var l = this.liste;
+      posten.forEach(function (p) {
+        var x = l.filter(function (y) { return String(y.variant_id) === String(p.id); })[0];
+        var ex = MM.express && String(p.id) === String(MM.express.id);
+        if (x) { if (!ex) x.quantity += p.quantity; } else l.push({ variant_id: p.id, quantity: ex ? 1 : p.quantity });
+      });
+      speicherSchreiben('gl-korb', l);
+      return Promise.resolve();
+    },
+    change: function (key, menge) {
+      this.liste = this.liste.filter(function (y) { if (String(y.variant_id) === String(key)) y.quantity = menge; return y.quantity > 0; });
+      speicherSchreiben('gl-korb', this.liste);
+      return Promise.resolve();
+    }
+  };
+  function anfrage(url, daten) {
+    return fetch(url, { method: daten ? 'POST' : 'GET', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: daten ? JSON.stringify(daten) : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  var wurzel = (MM.wurzel || '/').replace(/\/?$/, '/');
+  var shopify = {
+    get: function () { return anfrage(wurzel + 'cart.js'); },
+    add: function (posten) { return anfrage(wurzel + 'cart/add.js', { items: posten }); },
+    change: function (key, menge) { return anfrage(wurzel + 'cart/change.js', { id: key, quantity: menge }); }
+  };
+  var Korb = MM.vorschau ? lokal : shopify;
+  var schublade = document.getElementById('korb');
+  function oeffnen() {
+    if (!schublade) { window.location.href = MM.korb_url || '/cart'; return; }
+    schublade.classList.add('offen'); schublade.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  }
+  function schliessen() {
+    if (!schublade) return;
+    schublade.classList.remove('offen'); schublade.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function zeichnen(auf) {
+    return Korb.get().then(function (c) {
+      var autos = 0, ex = null;
+      c.items.forEach(function (i) { if (istExpress(i)) ex = i; else autos += i.quantity; });
+      if (ex && autos === 0) return Korb.change(ex.key, 0).then(function () { return zeichnen(auf); });
+      $$('[data-korb-zahl]').forEach(function (z) { z.textContent = autos; z.hidden = autos < 1; });
+      if (!schublade) return;
+      var liste = $('[data-korb-liste]', schublade), html = '';
+      c.items.forEach(function (i) {
+        if (istExpress(i)) return;
+        var bild = i.image ? '<img src="' + esc(i.image) + '" alt="" width="72" height="72" loading="lazy">' : '';
+        var alt = i.original_line_price;
+        html += '<div class="posten">' + bild + '<div class="posten__text"><b>' + esc(i.product_title) + '</b>' +
+          (i.variant_title ? '<small>' + esc(i.variant_title) + '</small>' : '') +
+          '<div class="menge"><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity - 1) + '" aria-label="One less">−</button><span>' + i.quantity +
+          '</span><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity + 1) + '" aria-label="One more">+</button></div></div>' +
+          '<div class="posten__preis">' + geld(alt) + '</div></div>';
+      });
+      liste.innerHTML = autos ? html : '<p class="korb__leer">Your cart is empty.</p>';
+      var balken = $('[data-korb-balken]', schublade);
+      if (balken) {
+        balken.hidden = autos < 1;
+        $('span', balken).textContent = autos >= 2 ? 'You get free shipping.' : 'Add 1 more car for free shipping.';
+        $('i b', balken).style.width = (autos >= 2 ? 100 : 50) + '%';
+      }
+      var exZeile = $('[data-express-zeile]', schublade);
+      if (exZeile) { exZeile.hidden = !MM.express || autos < 1; var cb = $('input', exZeile); if (cb) cb.checked = !!ex; }
+      var unten = $('[data-korb-unten]', schublade); if (unten) unten.hidden = autos < 1;
+      var l6 = $('[data-korb-l6]', schublade); if (l6) l6.hidden = autos < 1;
+      var zw = 0, exPreis = 0; c.items.forEach(function (i) { if (istExpress(i)) exPreis += i.original_line_price; else zw += i.original_line_price; });
+      var exs = $('[data-korb-express-summe]', schublade);
+      if (exs) { exs.hidden = !exPreis; $('span:last-child', exs).textContent = '+' + geld(exPreis); }
+      var rab = c.total_discount || 0;
+      var titel = c.rabatt_titel || '';
+      if (!titel) c.items.forEach(function (i) { (i.line_level_discount_allocations || []).forEach(function (a) { if (a.discount_application && a.discount_application.title) titel = a.discount_application.title; }); });
+      var z = $('[data-korb-zwischen]', schublade); if (z) z.textContent = geld(zw);
+      var rz = $('[data-korb-rabatt-zeile]', schublade);
+      if (rz) { rz.hidden = rab <= 0; $('span', rz).textContent = titel || 'Bundle & Save'; $('b', rz).textContent = '−' + geld(rab); }
+      var s = $('[data-korb-summe]', schublade); if (s) s.textContent = geld(c.total_price);
+      if (auf) oeffnen();
+    });
+  }
+  function korbKnoepfe() {
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest('[data-aendern]');
+      if (a) { Korb.change(a.getAttribute('data-aendern'), Math.max(0, parseInt(a.getAttribute('data-menge'), 10))).then(function () { zeichnen(false); }); return; }
+      if (ev.target.closest('[data-korb-auf]')) { ev.preventDefault(); zeichnen(true); return; }
+      if (ev.target.closest('[data-korb-zu]')) { schliessen(); return; }
+      if (ev.target.closest('[data-nur-live]') && MM.vorschau) { ev.preventDefault(); toast('Preview: this opens in the live store.'); return; }
+      if (ev.target.closest('[data-kasse]') && MM.vorschau) { ev.preventDefault(); toast('Checkout only opens once it’s live, Shopify turns it off in previews.'); }
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') schliessen(); });
+    var cb = schublade && $('[data-express-zeile] input', schublade);
+    if (cb) cb.addEventListener('change', function () {
+      cb.disabled = true;
+      Korb.get().then(function (c) {
+        var ex = c.items.filter(istExpress)[0];
+        if (cb.checked) { speicherSchreiben('gl-schutz-aus', false); return ex ? null : Korb.add([{ id: MM.express.id, quantity: 1 }]); }
+        speicherSchreiben('gl-schutz-aus', true);
+        return ex ? Korb.change(ex.key, 0) : null;
+      }).then(function () { return zeichnen(false); }).then(function () { cb.disabled = false; }, function () { cb.disabled = false; });
+    });
+    zeichnen(false);
+  }
+  function toast(t) {
+    var x = document.getElementById('toast'); if (!x) return;
+    x.textContent = t; x.classList.add('zeigen');
+    clearTimeout(toast.z); toast.z = setTimeout(function () { x.classList.remove('zeigen'); }, 3200);
+  }
+  function sticky() {
+    var s = document.getElementById('sticky'), k = kauf && $('.knopf[type="submit"]', kauf);
+    if (!s || !k) return;
+    var anker = $('.held .knopf') || $('.produkt .preis');
+    function pruefen() {
+      var r = k.getBoundingClientRect(), a = anker && anker.getBoundingClientRect();
+      s.classList.toggle('zeigen', (!a || a.bottom < 0) && (r.bottom < 0 || r.top > window.innerHeight));
+    }
+    window.addEventListener('scroll', pruefen, { passive: true }); window.addEventListener('resize', pruefen); pruefen();
+    var b = $('.knopf', s);
+    if (b) b.addEventListener('click', function () {
+      if (posten()) kaufen();
+      else kauf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  function rest() {
+    $$('[data-menue]').forEach(function (b) {
+      b.addEventListener('click', function () { var m = document.getElementById('menue'); if (m) m.classList.toggle('offen'); });
+    });
+    $$('[data-mehr]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ziel = document.getElementById(b.getAttribute('data-mehr'));
+        if (ziel) $$('.bew[hidden]', ziel).slice(0, 8).forEach(function (x) { x.hidden = false; });
+        if (!ziel || !$('.bew[hidden]', ziel)) b.hidden = true;
+      });
+    });
+    $$('[data-zum-angebot]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        if (!kauf) return; ev.preventDefault(); kauf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+  function videos() {
+    var vs = $$('.aktion video, .galerie__band video'); if (!vs.length) return;
+    vs.forEach(function (v) { v.muted = true; v.controls = false; });
+    if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.controls = true; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); } else v.pause();
+      });
+    }, { threshold: 0.35 });
+    vs.forEach(function (v) { io.observe(v); });
+  }
+  function lieferung() {
+    $$('[data-lieferung]').forEach(function (el) {
+      var mn = parseInt(el.getAttribute('data-min'), 10) || 0, mx = parseInt(el.getAttribute('data-max'), 10) || 0;
+      if (mx < 1) return;
+      function plus(n) { var d = new Date(); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return d; }
+      function f(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+      var z = $('[data-liefer-text]', el); if (z) z.textContent = f(plus(Math.max(1, mn))) + ' to ' + f(plus(mx));
+      el.hidden = false;
+    });
+  }
+  if (MM.timer) timer();
+  lieferung(); galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); aktualisieren(); idSetzen();
+})();
