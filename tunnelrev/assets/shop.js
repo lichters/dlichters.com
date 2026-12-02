@@ -553,19 +553,29 @@
   function l6Fenster() {
     var f = document.getElementById('l6-fenster');
     if (!f || typeof f.showModal !== 'function') return;
-    var ZIEL = /\/pages\/lucky-6(?:\/(?:index\.html)?)?$/, ausloeser = null, eintrag = 0, weg = 0, nachholen = false, grund = false;
+    var ZIEL = /\/pages\/lucky-6(?:\/(?:index\.html)?)?$/, ausloeser = null, eintrag = 0, weg = 0, nachholen = false, grund = false,
+      y = null, letzter = null, offenSeit = 0;
     function istL6(a) {
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return false;
       try { var u = new URL(a.href, location.href); return u.origin === location.origin && ZIEL.test(u.pathname); } catch (e) { return false; }
     }
     function aussen(ev) { var r = f.getBoundingClientRect(); return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom; }
     function eigenesZurueck() { return weg && Date.now() - weg < 1500; }
+    function zurueckHalten() {
+      if (y === null) return;
+      var yy = y, a = letzter; y = null; letzter = null;
+      var hin = function () {
+        try { window.scrollTo({ top: yy, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, yy); }
+        if (a && !f.open && document.contains(a) && document.activeElement !== a && a.getClientRects().length) { try { a.focus({ preventScroll: true }); } catch (e) {} }
+      };
+      hin(); requestAnimationFrame(hin); setTimeout(hin, 0);
+    }
     function eintragen() {
       if (eigenesZurueck()) { nachholen = true; return; }  
       try { eintrag = Date.now(); history.pushState({ l6: eintrag }, ''); } catch (e) { eintrag = 0; }
     }
     function auf(a) {
-      ausloeser = a;
+      ausloeser = a; letzter = a; y = window.scrollY; offenSeit = Date.now();
       var sb = window.innerWidth - document.documentElement.clientWidth;  
       document.body.style.setProperty('--l6-rand', (sb > 0 ? sb : 0) + 'px');
       document.body.classList.add('l6-auf');
@@ -576,7 +586,7 @@
     document.addEventListener('click', function (ev) {
       if (f.open) {
         if (ev.target.closest && ev.target.closest('[data-l6-zu]')) f.close();
-        else if (ev.target === f && grund && aussen(ev)) f.close();  
+        else if (ev.target === f && grund && aussen(ev) && Date.now() - offenSeit > 500) f.close();  
         grund = false;
         return;
       }
@@ -594,14 +604,15 @@
       nachholen = false;
       var s = history.state;
       if (eintrag && s && s.l6 === eintrag) { weg = Date.now(); history.back(); }  
+      else if (eintrag) { y = null; letzter = null; }  
       eintrag = 0;
       var a = ausloeser; ausloeser = null;
       if (a && document.contains(a) && a.getClientRects().length) { try { a.focus({ preventScroll: true }); } catch (e) {} }
     });
     window.addEventListener('popstate', function () {
       var eigen = eigenesZurueck(); weg = 0;
-      if (eigen) { if (nachholen) { nachholen = false; if (f.open) eintragen(); } return; }
-      if (f.open) { eintrag = 0; f.close(); return; }  
+      if (eigen) { zurueckHalten(); if (nachholen) { nachholen = false; if (f.open) eintragen(); } return; }
+      if (f.open) { eintrag = 0; f.close(); zurueckHalten(); return; }  
       var s = history.state;
       if (s && s.l6) { auf(null); eintrag = s.l6; }  
     });
