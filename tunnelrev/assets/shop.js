@@ -387,7 +387,7 @@
     });
   }
   function videos() {
-    var vs = $$('.aktion video, .galerie__band video'); if (!vs.length) return;
+    var vs = $$('.aktion video, .galerie__band video, .so-gehts__video video'); if (!vs.length) return;
     vs.forEach(function (v) { v.muted = true; v.controls = false; });
     if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.controls = true; }); return; }
     var io = new IntersectionObserver(function (es) {
