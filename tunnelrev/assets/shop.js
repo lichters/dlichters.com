@@ -418,13 +418,13 @@
     try {
       var q = (location.search.match(/[?&]musik=(an|aus)/) || [])[1];
       if (q) localStorage.setItem('tr_musik', q);
+      var anteil = parseInt(el.getAttribute('data-anteil'), 10) || 0;
       gruppe = localStorage.getItem('tr_musik');
-      if (gruppe !== 'an' && gruppe !== 'aus') {
-        gruppe = Math.random() * 100 < (parseInt(el.getAttribute('data-anteil'), 10) || 0) ? 'an' : 'aus';
-        localStorage.setItem('tr_musik', gruppe);
-      }
+      if (anteil >= 100 && !q) gruppe = 'an';
+      if (gruppe !== 'an' && gruppe !== 'aus') gruppe = Math.random() * 100 < anteil ? 'an' : 'aus';
+      localStorage.setItem('tr_musik', gruppe);
       stumm = localStorage.getItem('tr_musik_stumm') === '1';
-    } catch (e) { gruppe = gruppe || 'aus'; }
+    } catch (e) { gruppe = gruppe || ((parseInt(el.getAttribute('data-anteil'), 10) || 0) >= 100 ? 'an' : 'aus'); }
     var liste = src.split('|').map(function (s) { return s.trim(); }).filter(Boolean), nr = 0, lied = '';
     if (gruppe === 'an' && liste.length) {
       var schluessel = 'tr_musik_start_' + liste.length;
@@ -443,12 +443,13 @@
     ton.src = liste[nr]; ton.loop = liste.length === 1;
     ton.addEventListener('ended', function () { nr = (nr + 1) % liste.length; ton.src = liste[nr]; spielen(); });
     ton.volume = Math.min(1, (parseInt(el.getAttribute('data-laut'), 10) || 35) / 100);
-    var arten = ['pointerup', 'touchend', 'keydown'];
+    var arten = ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'touchend', 'click', 'keydown'];
     function zeigen() { if (!knopf) return; var aus = ton.paused; knopf.classList.toggle('musik-knopf--aus', aus); knopf.setAttribute('aria-pressed', aus ? 'false' : 'true'); }
     function fertig() { arten.forEach(function (t) { document.removeEventListener(t, starten, true); }); }
     function spielen(dann) { var p = ton.play(); if (p && p.then) p.then(dann || function () {}).catch(function () {}); else if (dann) dann(); }
     function starten(ev) { if (stumm || (knopf && ev && knopf.contains(ev.target))) return; spielen(fertig); }
     arten.forEach(function (t) { document.addEventListener(t, starten, true); });
+    if (!stumm) spielen(fertig);  
     ton.addEventListener('play', zeigen); ton.addEventListener('pause', zeigen);
     if (knopf) {
       knopf.hidden = false; zeigen();
