@@ -381,3 +381,4 @@ dialog.fenster::backdrop{background:rgba(11,13,18,.5)}
 @media (min-width:900px){.modell-raster{grid-template-columns:repeat(6,minmax(0,1fr))}.modelle__raster{grid-template-columns:repeat(6,minmax(0,1fr))}}
 img.sterne-bild,.held img.sterne-bild{display:inline-block;width:auto;max-width:none;height:16px;aspect-ratio:auto;object-fit:contain;vertical-align:middle}
 .bew-kopf img.sterne-bild{height:24px;margin:6px auto 0}
+.stufe__gratis{display:block;color:#15803d;font-weight:600}
