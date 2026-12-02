@@ -241,6 +241,8 @@ dialog.fenster::backdrop{background:rgba(20,20,20,.5)}
 .menge span{min-width:24px;text-align:center;font-size:14px}
 .posten__preis{text-align:right;font-size:14px;white-space:nowrap}
 .posten__preis s{display:block;color:var(--grau);font-size:12px}
+.posten__preis b{display:block;color:var(--akzent);font-weight:700}
+.posten__text small.posten__spar{display:block;color:var(--akzent);font-weight:600;margin-top:2px}
 .korb__express{display:flex;align-items:center;gap:10px;background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);padding:12px;cursor:pointer;font-size:14px}
 .korb__express input{width:20px;height:20px;accent-color:var(--ink);flex:0 0 20px}
 .korb__express-text{flex:1}

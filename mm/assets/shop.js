@@ -13,13 +13,27 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // Geldformat der Kundenwaehrung (02.12.): Muster aus Shopify ({{ 123456 | money }}), ohne Muster wie bisher $
+  var GF = (function () {
+    var m = String(MM.geld_muster || '$1,234.56'), z = m.match(/\d[\d.,\s\u00a0']*\d/), f = { vor: '$', nach: '', dez: '.', taus: ',' };
+    if (z) {
+      var zz = z[0]; f.vor = m.slice(0, z.index); f.nach = m.slice(z.index + zz.length);
+      f.dez = /[.,]\d{2}$/.test(zz) ? zz.charAt(zz.length - 3) : '.';
+      var ts = zz.replace(/[.,]\d{2}$/, '').match(/\D/); f.taus = ts ? ts[0] : '';
+    }
+    return f;
+  })();
   function geld(c) {
     c = Math.round(c);
-    var s = (Math.abs(c) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return (c < 0 ? '-' : '') + '$' + s;
+    var s = (Math.abs(c) / 100).toFixed(2).split('.');
+    return (c < 0 ? '-' : '') + GF.vor + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, GF.taus) + GF.dez + s[1] + GF.nach;
   }
   function auf95(x) { var b = Math.floor(x / 100) * 100 + 95; return b < x ? b + 100 : b; }
+  // Fremdwaehrung: Shopify rechnet n x Stueckpreis minus festen Dollar-Rabatt zum Tageskurs, genau so zeigen
+  function fremd() { return !!(MM.waehrung && MM.basis_waehrung && MM.waehrung !== MM.basis_waehrung); }
+  function kurs() { var k = window.Shopify && window.Shopify.currency && parseFloat(window.Shopify.currency.rate); return k > 0 ? k : 1; }
   function stufenPreis(p, n, r) {
+    if (fremd() && r > 0 && MM.fest && MM.fest[String(n)] > 0) return p * n - Math.round(MM.fest[String(n)] * kurs());
     var t = Math.round(p * n * (100 - r) / 100);
     return (MM.runden95 && r > 0) ? auf95(t) : t;
   }
@@ -290,11 +304,14 @@
       c.items.forEach(function (i) {
         if (istExpress(i)) return;
         var bild = i.image ? '<img src="' + esc(i.image) + '" alt="" width="72" height="72" loading="lazy">' : '';
+        // Staffelrabatt je Zeile zeigen (Kursrichter 01.12. 23:53, Ecom Lab 2025 [05:58] [13:08]): alter Preis durchgestrichen, echter darunter, Ersparnis in Dollar
+        var alt = i.original_line_price, neu = typeof i.final_line_price === 'number' ? i.final_line_price : alt, spar = alt - neu;
         html += '<div class="posten">' + bild + '<div class="posten__text"><b>' + esc(i.product_title) + '</b>' +
           (i.variant_title ? '<small>' + esc(i.variant_title) + '</small>' : '') +
+          (spar > 0 ? '<small class="posten__spar">You save ' + geld(spar) + ' (' + Math.round(spar * 100 / alt) + '%)</small>' : '') +
           '<div class="menge"><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity - 1) + '" aria-label="One less">−</button><span>' + i.quantity +
           '</span><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity + 1) + '" aria-label="One more">+</button></div></div>' +
-          '<div class="posten__preis">' + geld(i.original_line_price) + '</div></div>';
+          '<div class="posten__preis">' + (spar > 0 ? '<s>' + geld(alt) + '</s><b>' + geld(neu) + '</b>' : geld(alt)) + '</div></div>';
       });
       liste.innerHTML = paare ? html : '<p class="korb__leer">Your cart is empty.</p>';
       var balken = $('[data-korb-balken]', schublade);
