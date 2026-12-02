@@ -425,14 +425,23 @@
       }
       stumm = localStorage.getItem('tr_musik_stumm') === '1';
     } catch (e) { gruppe = gruppe || 'aus'; }
+    var liste = src.split('|').map(function (s) { return s.trim(); }).filter(Boolean), nr = 0, lied = '';
+    if (gruppe === 'an' && liste.length) {
+      var schluessel = 'tr_musik_start_' + liste.length;
+      try { nr = parseInt(localStorage.getItem(schluessel), 10); } catch (e) {}
+      if (!(nr >= 0 && nr < liste.length)) { nr = Math.floor(Math.random() * liste.length); try { localStorage.setItem(schluessel, String(nr)); } catch (e) {} }
+      lied = (liste[nr].split('/').pop().split('?')[0] || '').replace(/^tunnelrev-/, '').replace(/\.mp3$/, '');
+    }
     try {
       if (!MM.vorschau && !sessionStorage.getItem('tr_musik_merk')) {
         sessionStorage.setItem('tr_musik_merk', '1');
-        fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: { Musik: gruppe } }) }).catch(function () {});
+        var att = { Musik: gruppe }; if (lied) att.Lied = lied;
+        fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: att }) }).catch(function () {});
       }
     } catch (e) {}
-    if (gruppe !== 'an') return;
-    ton.src = src; ton.loop = true;
+    if (gruppe !== 'an' || !liste.length) return;
+    ton.src = liste[nr]; ton.loop = liste.length === 1;
+    ton.addEventListener('ended', function () { nr = (nr + 1) % liste.length; ton.src = liste[nr]; spielen(); });
     ton.volume = Math.min(1, (parseInt(el.getAttribute('data-laut'), 10) || 35) / 100);
     var arten = ['pointerup', 'touchend', 'keydown'];
     function zeigen() { if (!knopf) return; var aus = ton.paused; knopf.classList.toggle('musik-knopf--aus', aus); knopf.setAttribute('aria-pressed', aus ? 'false' : 'true'); }
