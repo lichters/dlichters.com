@@ -358,8 +358,10 @@ dialog.fenster::backdrop{background:rgba(11,13,18,.5)}
 .so-gehts p{margin:0;color:var(--grau);font-size:15px}
 .so-gehts__video{margin:0 auto 12px;max-width:360px;aspect-ratio:1/1;overflow:hidden;border-radius:var(--r);background:var(--nacht)}
 .so-gehts__video video{width:100%;height:100%;object-fit:cover}
-.musik-knopf{position:fixed;left:12px;bottom:92px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--linie);background:var(--weiss);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.musik-knopf{position:fixed;left:12px;bottom:calc(var(--sticky-h,76px) + 12px);z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--linie);background:var(--weiss);color:var(--ink);display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16)}
 .musik-knopf[hidden]{display:none}
+.musik-schwebt .musik-knopf:not([hidden]){display:flex}
+.musik-kopf[hidden]{display:none}
 .musik-knopf__strich{display:none}
 .musik-knopf--aus{color:var(--grau)}
 .musik-knopf--aus .musik-knopf__strich{display:inline}
@@ -386,3 +388,43 @@ img.sterne-bild,.held img.sterne-bild{display:inline-block;width:auto;max-width:
 .so-gehts-offen h2{font-size:20px;margin-bottom:var(--s3)}
 .korb__spar{margin:-6px 0 var(--s3);text-align:right;font-size:15px;font-weight:700;color:#15803d}
 .modell__name{background:linear-gradient(rgba(11,13,18,0),rgba(11,13,18,.8) 10px,rgba(11,13,18,.86))}
+.info{padding-top:8px}
+.info .sterne-zeile{margin-bottom:4px}
+.unterzeile{margin-bottom:6px}
+.l6-marke{margin:8px 0 6px}
+.versand-kurz{margin-bottom:6px}
+.punkte{margin-bottom:8px}
+.punkte li{margin:0}
+.modelle{margin-bottom:8px}
+.modelle__kopf{margin-bottom:4px}
+.stufen{min-width:0;margin-bottom:8px}
+.stufe{padding-top:8px;padding-bottom:8px}
+.stufe__name b,.stufe__preis b{line-height:1.3}
+.autos{margin-top:6px}
+.auto select{font-size:13px}
+.stufe__fuss{flex-wrap:wrap;align-items:baseline;row-gap:0}
+.stufe__fuss>*{white-space:nowrap}
+.stufe__fuss .stufe__gratis{font-size:13px;margin-right:auto}
+.kaufstimmen{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.kaufstimmen::-webkit-scrollbar{display:none}
+.kaufstimme{flex:0 0 86%;scroll-snap-align:start;display:flex;gap:10px;align-items:center;background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);padding:10px 12px}
+.kaufstimme img{flex:0 0 56px;width:56px;height:56px;object-fit:cover;border-radius:8px}
+.kaufstimme__text{font-weight:700;font-size:14px;line-height:1.3;margin:0}
+.kaufstimme__wer{margin:4px 0 0;font-size:12px;line-height:1.3;color:var(--grau)}
+.kaufstimme__wer .sterne{font-size:12px;letter-spacing:0;margin-right:4px}
+@media (min-width:900px){.kaufstimmen{flex-direction:column;overflow:visible}.kaufstimme{flex:none}}
+.galerie__punkte i{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+@media (max-width:401px){.autos{margin-left:0}.auto{gap:6px}.auto>span{flex-basis:36px}}
+@media (max-width:359px){.auto img{display:none}}
+#l6-fenster:not([open]){display:none}
+dialog.l6-fenster{width:100%;max-width:100%;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);margin:auto 0 0;border-radius:16px 16px 0 0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+dialog.l6-fenster:focus{outline:none}
+.l6-fenster .fenster__kopf{z-index:1;padding:6px 6px 6px var(--s4);border-bottom:1px solid var(--linie)}
+.l6-fenster .fenster__inhalt{padding-top:var(--s3)}
+.l6-fenster .fenster__inhalt h2{font-size:17px;margin:var(--s4) 0 6px}
+.l6-fenster .fenster__inhalt ol,.l6-fenster .fenster__inhalt ul{padding-left:22px;margin:0 0 var(--s3)}
+.l6-fenster .fenster__inhalt li{margin:4px 0}
+.l6-fenster[open]{animation:l6-auf .2s ease-out}
+@keyframes l6-auf{from{opacity:0;transform:translateY(16px)}}
+body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
+@media (min-width:600px){dialog.l6-fenster{width:min(600px,calc(100vw - 48px));max-height:min(86vh,760px);margin:auto;border-radius:14px;padding-bottom:0}}

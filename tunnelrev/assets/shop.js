@@ -92,14 +92,18 @@
   }
   function galerieModell(name, springen) {
     var info = modellInfo(name);
-    var img = $('.galerie__band li:first-child img');
+    var li = $('.galerie__band li[data-modell-bild]') || $('.galerie__band li:first-child');
+    var img = li && $('img', li);
     if (img && info.gross) {
       if (img.getAttribute('srcset')) img.removeAttribute('srcset');
       if (img.getAttribute('src') !== info.gross) img.setAttribute('src', info.gross);
       img.setAttribute('alt', (info.alt || name));
     }
-    var band = $('.galerie__band');
-    if (springen && band && band.scrollLeft > 0) band.scrollTo({ left: 0, behavior: 'smooth' });
+    var band = li && li.parentNode;
+    if (springen && band) {
+      var ziel = Array.prototype.indexOf.call(band.children, li) * band.clientWidth;
+      if (Math.abs(band.scrollLeft - ziel) > 1) band.scrollTo({ left: ziel, behavior: 'smooth' });
+    }
   }
   var kauf = document.getElementById('kauf');
   function gewaehlteStufe() {
@@ -197,7 +201,7 @@
     var m = /[?&]model=([^&#]+)/.exec(window.location.search);
     if (m) {
       var slug = decodeURIComponent(m[1]);
-      (MM.modelle || []).forEach(function (x) { if (x.slug === slug) modellWaehlen(x.name, false); });
+      (MM.modelle || []).forEach(function (x) { if (x.slug === slug) modellWaehlen(x.name, true); });  
     }
     aktualisieren();
   }
@@ -359,10 +363,24 @@
   function sticky() {
     var s = document.getElementById('sticky'), k = kauf && $('.knopf[type="submit"]', kauf);
     if (!s || !k) return;
-    var anker = $('.held .knopf') || $('.produkt .preis');
+    var anker = $('.held .knopf') || $('.produkt .preis'), wurzel = document.documentElement, hoehe = 0;
+    var zone = kauf.closest('.info') || kauf, zoneEnde = $('form', kauf) || k;
+    var ziele = $$('main a, main button, main select, main input, main label, main summary').filter(function (x) { return !s.contains(x) && !x.closest('[data-musik-knopf]'); });
+    function frei(oben, unten) {
+      for (var i = 0; i < ziele.length; i++) {
+        var q = ziele[i].getBoundingClientRect();
+        if (q.width && q.height && q.top < unten && q.bottom > oben && q.left < 62 && q.right > 4) return false;
+      }
+      return true;
+    }
     function pruefen() {
       var r = k.getBoundingClientRect(), a = anker && anker.getBoundingClientRect();
-      s.classList.toggle('zeigen', (!a || a.bottom < 0) && (r.bottom < 0 || r.top > window.innerHeight));
+      var an = (!a || a.bottom < 0) && (r.bottom < 0 || r.top > window.innerHeight);
+      s.classList.toggle('zeigen', an);
+      var h = s.offsetHeight, kUnten = window.innerHeight - h - 4, kOben = kUnten - 42 - 16;
+      var schwebt = an && h > 0 && (zoneEnde.getBoundingClientRect().bottom < kOben || zone.getBoundingClientRect().top > kUnten) && frei(kOben, kUnten);
+      wurzel.classList.toggle('musik-schwebt', schwebt);
+      if (schwebt && h !== hoehe) { hoehe = h; wurzel.style.setProperty('--sticky-h', h + 'px'); }
     }
     window.addEventListener('scroll', pruefen, { passive: true }); window.addEventListener('resize', pruefen); pruefen();
     var b = $('.knopf', s);
@@ -411,7 +429,7 @@
     });
   }
   function musik() {
-    var el = document.getElementById('musik'), ton = document.getElementById('musik-ton'), knopf = $('[data-musik-knopf]');
+    var el = document.getElementById('musik'), ton = document.getElementById('musik-ton'), knoepfe = $$('[data-musik-knopf]');
     if (!el || !ton) return;
     var w = el.getAttribute('data-wechsel') || '';
     var src = (w && new Date() >= new Date(w + 'T00:00:00')) ? el.getAttribute('data-b') : el.getAttribute('data-a');
@@ -442,6 +460,15 @@
       }
     } catch (e) {}
     if (gruppe !== 'an' || !liste.length) return;
+    var kopf = $('.kopf__knoepfe');
+    if (kopf && knoepfe.length) {
+      var kk = document.createElement('button');
+      kk.type = 'button'; kk.className = 'ikon musik-kopf musik-knopf--aus'; kk.hidden = true;
+      kk.setAttribute('data-musik-knopf', ''); kk.setAttribute('aria-label', 'Music on or off'); kk.setAttribute('aria-pressed', 'false');
+      var zeichen = $('svg', knoepfe[0]); if (zeichen) kk.appendChild(zeichen.cloneNode(true));
+      kopf.insertBefore(kk, kopf.firstChild);
+      knoepfe.push(kk);
+    }
     var STAND = 'tr_musik_stand', zuletzt = 0, sprung = 0, frisch = false, gespielt = false;
     function lesen() {
       try { var s = JSON.parse(sessionStorage.getItem(STAND) || 'null'); return (s && s.l === src && s.i >= 0 && s.i < liste.length && s.t >= 0) ? s : null; }
@@ -481,14 +508,18 @@
     ton.addEventListener('pause', function () { merken(true); });
     window.addEventListener('pagehide', function () { merken(true); });
     var arten = ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'touchend', 'click', 'keydown'];
-    function zeigen() { if (!knopf) return; var aus = ton.paused; knopf.classList.toggle('musik-knopf--aus', aus); knopf.setAttribute('aria-pressed', aus ? 'false' : 'true'); }
+    function zeigen() {
+      var aus = ton.paused;
+      knoepfe.forEach(function (k) { k.classList.toggle('musik-knopf--aus', aus); k.setAttribute('aria-pressed', aus ? 'false' : 'true'); });
+    }
+    function aufKnopf(ev) { return !!(ev && knoepfe.some(function (k) { return k.contains(ev.target); })); }
     function fertig() { arten.forEach(function (t) { document.removeEventListener(t, starten, true); }); }
     function lauschen() { arten.forEach(function (t) { document.addEventListener(t, starten, true); }); }
     function spielen(dann) {
       if (ton.paused) { frisch = true; if (regelbar) ton.volume = 0; }
       var p = ton.play(); if (p && p.then) p.then(dann || function () {}).catch(function () {}); else if (dann) dann();
     }
-    function starten(ev) { if (stumm || (knopf && ev && knopf.contains(ev.target))) return; spielen(fertig); }
+    function starten(ev) { if (stumm || aufKnopf(ev)) return; spielen(fertig); }
     function abgleichen() {
       var s = lesen();
       if (!s) return;
@@ -498,15 +529,16 @@
     lauschen();
     if (!stumm) spielen(fertig);  
     ton.addEventListener('play', zeigen); ton.addEventListener('pause', zeigen);
-    if (knopf) {
-      knopf.hidden = false; zeigen();
-      knopf.addEventListener('click', function (ev) {
+    knoepfe.forEach(function (k) {
+      k.hidden = false;
+      k.addEventListener('click', function (ev) {
         ev.preventDefault();
         stumm = !ton.paused;
         try { localStorage.setItem('tr_musik_stumm', stumm ? '1' : '0'); } catch (e) {}
         if (stumm) ton.pause(); else spielen(fertig);
       });
-    }
+    });
+    zeigen();
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { ton.pause(); return; }
       abgleichen();
@@ -518,6 +550,63 @@
       if (!stumm) { lauschen(); spielen(fertig); }
     });
   }
+  function l6Fenster() {
+    var f = document.getElementById('l6-fenster');
+    if (!f || typeof f.showModal !== 'function') return;
+    var ZIEL = /\/pages\/lucky-6(?:\/(?:index\.html)?)?$/, ausloeser = null, eintrag = 0, weg = 0, nachholen = false, grund = false;
+    function istL6(a) {
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return false;
+      try { var u = new URL(a.href, location.href); return u.origin === location.origin && ZIEL.test(u.pathname); } catch (e) { return false; }
+    }
+    function aussen(ev) { var r = f.getBoundingClientRect(); return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom; }
+    function eigenesZurueck() { return weg && Date.now() - weg < 1500; }
+    function eintragen() {
+      if (eigenesZurueck()) { nachholen = true; return; }  
+      try { eintrag = Date.now(); history.pushState({ l6: eintrag }, ''); } catch (e) { eintrag = 0; }
+    }
+    function auf(a) {
+      ausloeser = a;
+      var sb = window.innerWidth - document.documentElement.clientWidth;  
+      document.body.style.setProperty('--l6-rand', (sb > 0 ? sb : 0) + 'px');
+      document.body.classList.add('l6-auf');
+      f.showModal();
+      f.scrollTop = 0;
+    }
+    document.addEventListener('pointerdown', function (ev) { grund = !!(f.open && ev.target === f && aussen(ev)); }, true);
+    document.addEventListener('click', function (ev) {
+      if (f.open) {
+        if (ev.target.closest && ev.target.closest('[data-l6-zu]')) f.close();
+        else if (ev.target === f && grund && aussen(ev)) f.close();  
+        grund = false;
+        return;
+      }
+      if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!istL6(a)) return;
+      ev.preventDefault();
+      auf(a);
+      eintragen();
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && f.open) ev.stopPropagation(); }, true);
+    f.addEventListener('close', function () {
+      if (f.open) return;  
+      document.body.classList.remove('l6-auf');
+      nachholen = false;
+      var s = history.state;
+      if (eintrag && s && s.l6 === eintrag) { weg = Date.now(); history.back(); }  
+      eintrag = 0;
+      var a = ausloeser; ausloeser = null;
+      if (a && document.contains(a) && a.getClientRects().length) { try { a.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    window.addEventListener('popstate', function () {
+      var eigen = eigenesZurueck(); weg = 0;
+      if (eigen) { if (nachholen) { nachholen = false; if (f.open) eintragen(); } return; }
+      if (f.open) { eintrag = 0; f.close(); return; }  
+      var s = history.state;
+      if (s && s.l6) { auf(null); eintrag = s.l6; }  
+    });
+    if (history.state && history.state.l6) { try { history.replaceState(null, ''); } catch (e) {} }  
+  }
   if (MM.timer) timer();
-  lieferung(); galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); aktualisieren(); idSetzen(); musik();
+  lieferung(); galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); aktualisieren(); idSetzen(); musik(); l6Fenster();
 })();
