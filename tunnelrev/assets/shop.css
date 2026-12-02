@@ -105,8 +105,9 @@ button{font:inherit;color:inherit}
 .wackeln{animation:wackeln .35s}
 @keyframes wackeln{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .knopf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font-size:17px;font-weight:600;letter-spacing:.01em;cursor:pointer;text-decoration:none;padding:0 var(--s4)}
-.knopf:hover{background:#000}
+@media (hover:hover){.knopf:hover{background:#000}.knopf--hell:hover{background:var(--grund);color:var(--ink)}}
 .knopf--hell{background:var(--weiss);color:var(--ink);border:1.5px solid var(--ink)}
+.knopf--hell:active,.knopf--hell:focus{background:var(--weiss);color:var(--ink)}
 .knopf--schmal{width:auto;display:inline-flex}
 .kauf__timer{margin:var(--s3) 0 0;text-align:center;font-size:var(--t2);font-weight:700}
 .kauf__timer .timer__zeit{color:var(--akzent)}
@@ -326,7 +327,7 @@ dialog.fenster::backdrop{background:rgba(11,13,18,.5)}
 .garantie svg{display:block}
 .garantie__siegel{display:table;margin:0 auto var(--s3)}
 .held .knopf{background:#fff;color:var(--ink)}
-.held .knopf:hover{background:#e9edf3}
+@media (hover:hover){.held .knopf:hover{background:#e9edf3}}
 .held .sterne-zeile{color:#fff}
 .schritte b{color:var(--nacht)}
 .garantie svg{color:#fff}

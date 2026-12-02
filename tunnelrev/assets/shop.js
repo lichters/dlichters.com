@@ -414,23 +414,23 @@
     var w = el.getAttribute('data-wechsel') || '';
     var src = (w && new Date() >= new Date(w + 'T00:00:00')) ? el.getAttribute('data-b') : el.getAttribute('data-a');
     if (!src) return;
-    var gruppe = null, stumm = false;
+    var anteil = parseInt(el.getAttribute('data-anteil'), 10) || 0, gruppe = null, stumm = false;
     try {
       var q = (location.search.match(/[?&]musik=(an|aus)/) || [])[1];
       if (q) localStorage.setItem('tr_musik', q);
-      var anteil = parseInt(el.getAttribute('data-anteil'), 10) || 0;
       gruppe = localStorage.getItem('tr_musik');
       if (anteil >= 100 && !q) gruppe = 'an';
       if (gruppe !== 'an' && gruppe !== 'aus') gruppe = Math.random() * 100 < anteil ? 'an' : 'aus';
       localStorage.setItem('tr_musik', gruppe);
       stumm = localStorage.getItem('tr_musik_stumm') === '1';
-    } catch (e) { gruppe = gruppe || ((parseInt(el.getAttribute('data-anteil'), 10) || 0) >= 100 ? 'an' : 'aus'); }
+    } catch (e) { gruppe = gruppe || (anteil >= 100 ? 'an' : 'aus'); }
     var liste = src.split('|').map(function (s) { return s.trim(); }).filter(Boolean), nr = 0, lied = '';
+    function name(u) { return (u.split('/').pop().split('?')[0] || '').replace(/^tunnelrev-/, '').replace(/\.mp3$/, '').replace(/-leise$/, ''); }
     if (gruppe === 'an' && liste.length) {
       var schluessel = 'tr_musik_start_' + liste.length;
       try { nr = parseInt(localStorage.getItem(schluessel), 10); } catch (e) {}
       if (!(nr >= 0 && nr < liste.length)) { nr = Math.floor(Math.random() * liste.length); try { localStorage.setItem(schluessel, String(nr)); } catch (e) {} }
-      lied = (liste[nr].split('/').pop().split('?')[0] || '').replace(/^tunnelrev-/, '').replace(/\.mp3$/, '');
+      lied = name(liste[nr]);
     }
     try {
       if (!MM.vorschau && !sessionStorage.getItem('tr_musik_merk')) {
@@ -440,15 +440,60 @@
       }
     } catch (e) {}
     if (gruppe !== 'an' || !liste.length) return;
-    ton.src = liste[nr]; ton.loop = liste.length === 1;
-    ton.addEventListener('ended', function () { nr = (nr + 1) % liste.length; ton.src = liste[nr]; spielen(); });
-    ton.volume = Math.min(1, (parseInt(el.getAttribute('data-laut'), 10) || 35) / 100);
+    var STAND = 'tr_musik_stand', zuletzt = 0, sprung = 0, frisch = false, gespielt = false;
+    function lesen() {
+      try { var s = JSON.parse(sessionStorage.getItem(STAND) || 'null'); return (s && s.l === src && s.i >= 0 && s.i < liste.length && s.t >= 0) ? s : null; }
+      catch (e) { return null; }
+    }
+    function merken(sofort) {
+      var jetzt = Date.now();
+      if (!sofort && jetzt - zuletzt < 1000) return;
+      zuletzt = jetzt;
+      try { sessionStorage.setItem(STAND, JSON.stringify({ l: src, i: nr, t: Math.round((ton.currentTime || 0) * 10) / 10 })); } catch (e) {}
+    }
+    function setzen(i, t) { nr = i; sprung = t > 0.5 ? t : 0; ton.src = liste[nr] + (sprung ? '#t=' + sprung : ''); }
+    ton.addEventListener('loadedmetadata', function () {
+      if (sprung && Math.abs((ton.currentTime || 0) - sprung) > 1 && sprung < (ton.duration || 1e9) - 1) { try { ton.currentTime = sprung; } catch (e) {} }
+      sprung = 0;
+    });
+    var s0 = lesen();
+    if (s0) setzen(s0.i, s0.t); else setzen(nr, 0);
+    ton.loop = liste.length === 1;
+    var ziel = Math.min(1, Math.max(0.05, (parseInt(el.getAttribute('data-laut'), 10) || 100) / 100)), regelbar = false, blende = 0;
+    try { ton.volume = 0.5; regelbar = Math.abs(ton.volume - 0.5) < 0.01; ton.volume = regelbar ? 0 : 1; } catch (e) {}
+    function einblenden() {
+      if (!regelbar) return;
+      var t0 = 0;
+      cancelAnimationFrame(blende);
+      function schritt(t) {
+        if (!t0) t0 = t;
+        var x = Math.min(1, (t - t0) / 2500);
+        ton.volume = ziel * x * x;
+        if (x < 1 && !ton.paused) blende = requestAnimationFrame(schritt);
+      }
+      blende = requestAnimationFrame(schritt);
+    }
+    ton.addEventListener('playing', function () { gespielt = true; if (frisch) { frisch = false; einblenden(); } });
+    ton.addEventListener('ended', function () { setzen((nr + 1) % liste.length, 0); merken(true); spielen(); });
+    ton.addEventListener('timeupdate', function () { merken(false); });
+    ton.addEventListener('pause', function () { merken(true); });
+    window.addEventListener('pagehide', function () { merken(true); });
     var arten = ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'touchend', 'click', 'keydown'];
     function zeigen() { if (!knopf) return; var aus = ton.paused; knopf.classList.toggle('musik-knopf--aus', aus); knopf.setAttribute('aria-pressed', aus ? 'false' : 'true'); }
     function fertig() { arten.forEach(function (t) { document.removeEventListener(t, starten, true); }); }
-    function spielen(dann) { var p = ton.play(); if (p && p.then) p.then(dann || function () {}).catch(function () {}); else if (dann) dann(); }
+    function lauschen() { arten.forEach(function (t) { document.addEventListener(t, starten, true); }); }
+    function spielen(dann) {
+      if (ton.paused) { frisch = true; if (regelbar) ton.volume = 0; }
+      var p = ton.play(); if (p && p.then) p.then(dann || function () {}).catch(function () {}); else if (dann) dann();
+    }
     function starten(ev) { if (stumm || (knopf && ev && knopf.contains(ev.target))) return; spielen(fertig); }
-    arten.forEach(function (t) { document.addEventListener(t, starten, true); });
+    function abgleichen() {
+      var s = lesen();
+      if (!s) return;
+      if (s.i !== nr) setzen(s.i, s.t);
+      else if (Math.abs((ton.currentTime || 0) - s.t) > 1.5) { try { ton.currentTime = s.t; } catch (e) { setzen(s.i, s.t); } }
+    }
+    lauschen();
     if (!stumm) spielen(fertig);  
     ton.addEventListener('play', zeigen); ton.addEventListener('pause', zeigen);
     if (knopf) {
@@ -461,7 +506,14 @@
       });
     }
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) ton.pause(); else if (!stumm && ton.currentTime > 0) spielen();
+      if (document.hidden) { ton.pause(); return; }
+      abgleichen();
+      if (!stumm && gespielt) spielen();
+    });
+    window.addEventListener('pageshow', function (ev) {
+      if (!ev.persisted) return;
+      abgleichen();
+      if (!stumm) { lauschen(); spielen(fertig); }
     });
   }
   if (MM.timer) timer();
