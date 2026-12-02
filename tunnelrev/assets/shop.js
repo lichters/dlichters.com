@@ -323,6 +323,8 @@
       var z = $('[data-korb-zwischen]', schublade); if (z) z.textContent = geld(zw);
       var rz = $('[data-korb-rabatt-zeile]', schublade);
       if (rz) { rz.hidden = rab <= 0; $('span', rz).textContent = titel || 'Bundle & Save'; $('b', rz).textContent = '−' + geld(rab); }
+      var sp = $('[data-korb-spar]', schublade);
+      if (sp) { sp.hidden = rab <= 0; $('b', sp).textContent = geld(rab); }
       var s = $('[data-korb-summe]', schublade); if (s) s.textContent = geld(c.total_price);
       if (auf) oeffnen();
     });
