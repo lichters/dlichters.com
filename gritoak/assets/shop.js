@@ -402,6 +402,19 @@
       });
     });
   }
+  function spaeter() {
+    var el = $$('img[data-src], video[data-poster]'); if (!el.length) return;
+    function los(x) {
+      var s = x.getAttribute('data-src'), p = x.getAttribute('data-poster');
+      if (s) { x.setAttribute('src', s); x.removeAttribute('data-src'); }
+      if (p) { x.setAttribute('poster', p); x.removeAttribute('data-poster'); }
+    }
+    if (!('IntersectionObserver' in window)) { el.forEach(los); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { los(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '300px 460px' });
+    el.forEach(function (x) { io.observe(x); });
+  }
   function videos() {
     var vs = $$('.aktion video, .galerie__band video, .so-gehts__video video'); if (!vs.length) return;
     vs.forEach(function (v) { v.muted = true; v.controls = false; v.removeAttribute('controls'); v.disableRemotePlayback = true; v.setAttribute('x-webkit-airplay', 'deny'); });
@@ -630,5 +643,5 @@
     if (history.state && history.state.l6) { try { history.replaceState(null, ''); } catch (e) {} }  
   }
   if (MM.timer) timer();
-  lieferung(); galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); aktualisieren(); idSetzen(); musik(); l6Fenster();
+  lieferung(); galerie(); kaufkasten(); korbKnoepfe(); sticky(); rest(); videos(); spaeter(); aktualisieren(); idSetzen(); musik(); l6Fenster();
 })();
