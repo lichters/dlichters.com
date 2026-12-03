@@ -430,3 +430,21 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 .bew-kopf .sterne--svg svg{width:120px;height:24px}
 .bew-kopf .sterne--svg .sterne__voll{height:24px}
 .anliegen__karte img{width:100%;height:auto;border-radius:8px;margin:2px 0 8px}
+.held{background:var(--grund);color:var(--ink)}
+.held img{aspect-ratio:1/.86;object-position:60% 25%}
+@media (min-width:900px){.held img{aspect-ratio:5/4;object-position:60% 30%}}
+.held__text p{color:#4a4044}
+.held__text h1{font-size:28px}
+@media (min-width:900px){.held__text h1{font-size:40px}}
+.held .knopf{background:var(--ink);color:#fff}
+@media (hover:hover){.held .knopf:hover{background:#3a2a31}}
+.held .sterne-zeile{color:var(--ink)}
+.held .sterne--svg svg{fill:rgba(31,20,24,.18)}
+.held .sterne--svg .sterne__voll svg{fill:var(--akzent)}
+.held__text .held__vertrauen{font-size:15px;font-weight:600;color:var(--ink);margin:var(--s3) 0 0}
+.held__punkte{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);padding:0;margin:var(--s4) 0 0}
+.held__punkte li{background:var(--akzent-hell);border-radius:var(--r);padding:10px 6px;font-size:13px;font-weight:600;line-height:1.3;text-align:center}
+.held img{aspect-ratio:1/.68;object-position:62% 22%}
+@media (min-width:900px){.held img{aspect-ratio:5/4;object-position:60% 30%}}
+.held__text{padding-top:var(--s4)}
+@media (min-width:900px){.held__text{padding-top:var(--s7)}}
