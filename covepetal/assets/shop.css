@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 .menue__grund{position:absolute;inset:0;background:rgba(42,31,37,.4)}
 .menue__tafel{position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--grund);padding:var(--s4);display:flex;flex-direction:column;gap:2px}
 .menue__tafel a{display:block;padding:12px 4px;text-decoration:none;font-size:17px;border-bottom:1px solid var(--linie)}
-.held{position:relative;background:linear-gradient(180deg,var(--weiss) 0,var(--weiss) 52%,var(--akzent-hell) 100%);color:var(--ink)}
+.held{position:relative;background:var(--weiss);color:var(--ink)}
 .held img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
 .held__text{padding:var(--s4) var(--s4) var(--s5);text-align:center}
 .held__text h1{font-size:28px;margin-bottom:var(--s2)}
@@ -475,7 +475,7 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .erklaer-bild{margin:var(--s5) auto 0;max-width:520px}
 .erklaer-bild img{width:100%;height:auto;border-radius:var(--r);background:var(--weiss)}
 .erklaer-bild figcaption{margin-top:8px;font-size:13.5px;color:var(--grau);text-align:center;line-height:1.4}
-.held img{aspect-ratio:3/2;object-position:50% 50%}
+.held img{aspect-ratio:4/3;object-position:30% 55%}
 .held .sterne-zeile{font-size:17px}
 .held .sterne-zeile b{font-size:19px}
 .held .sterne-zeile>span:last-child{font-weight:700}
@@ -493,3 +493,14 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .bew-liste{align-items:start}
 .bew__text b{font-weight:800}
 @media (min-width:900px){.held img{aspect-ratio:auto}}
+.l6--korb{padding:7px 12px;border-radius:8px}
+.l6--korb .l6__klein{display:inline;font-size:11px;font-weight:700;margin-right:6px}
+.l6--korb .l6__gross{display:inline;font-size:14px}
+.l6--korb .l6__text{font-size:12px;line-height:1.3}
+.korb__mitte{gap:8px;padding:var(--s2) var(--s4)}
+.korb__express{padding:8px 12px}
+.korb__unten{padding-top:10px}
+.korb__zeile{margin-bottom:2px;font-size:13.5px}
+.korb__summe{margin:4px 0 6px;font-size:17px}
+.korb__spar{margin:-2px 0 8px}
+.korb__garantie{margin-top:6px}
