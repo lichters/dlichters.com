@@ -504,3 +504,15 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .korb__summe{margin:4px 0 6px;font-size:17px}
 .korb__spar{margin:-2px 0 8px}
 .korb__garantie{margin-top:6px}
+.bew .sterne,.bew-kopf .sterne{color:#a02a52}
+.modelle__raster{gap:8px}
+.modell{flex-direction:column;align-items:center;gap:4px;padding:6px 4px 7px;text-align:center}
+.modell img{flex:none;width:100%;max-width:72px;height:auto;aspect-ratio:1/1;border-radius:8px}
+.modell__name{flex:none;width:100%;text-align:center;font-size:12.5px;white-space:normal}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.3px solid var(--grau);border-radius:50%;background:none;color:var(--grau);font:italic 700 11px/1 Georgia,serif;cursor:pointer;vertical-align:1px}
+@media (hover:hover){.info-i:hover{border-color:var(--ink);color:var(--ink)}}
+.nutzen-zeile{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--ink)}
+.nutzen-zeile .sterne{display:block;font-size:14px;margin-bottom:2px}
+.nutzen-zeile q{quotes:none;font-weight:600}
+.nutzen-zeile small{display:block;margin-top:2px;color:var(--grau);font-size:12.5px}
+.l6--kauf{margin-top:10px}
