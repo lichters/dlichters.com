@@ -203,6 +203,25 @@
   function kaufkasten() {
     if (!kauf) return;
     $$('input[name="stecker"]', kauf).forEach(function (r) { r.addEventListener('change', function () { steckerWaehlen(r.value); }); });
+    var sa = $('[data-stecker-aendern]', kauf);
+    if (sa) sa.addEventListener('click', function () {
+      var pl = $('.stecker .pills', kauf), zu = !pl.hidden; pl.hidden = zu; sa.setAttribute('aria-expanded', zu ? 'false' : 'true'); sa.textContent = zu ? 'Change' : 'Hide';
+    });
+    $$('[data-autos-auf]', kauf).forEach(function (kn) {
+      kn.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var z = $('.autos__zeilen', kn.closest('.autos')), zu = !z.hidden; z.hidden = zu; kn.setAttribute('aria-expanded', zu ? 'false' : 'true'); kn.textContent = zu ? 'Choose each' : 'Same for all';
+      });
+    });
+    (function () {
+      var l = String(navigator.language || '').toLowerCase(), tz = '', code = 'US';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+      if (/^en-(au|nz)/.test(l) || /^(Australia|Pacific\/Auckland)/.test(tz)) code = 'AU';
+      else if (/^en-(gb|ie)/.test(l) || tz === 'Europe/London') code = 'UK';
+      else if (/^(de|fr|es|it|nl|pt-pt|pl|sv|da|fi|cs|el|hu|ro|sk|sl|bg|hr)/.test(l) || /^Europe\//.test(tz)) code = 'EU';
+      var r = $$('input[name="stecker"]', kauf).filter(function (x) { return x.value === code; })[0];
+      if (r && !r.checked) { r.checked = true; steckerWaehlen(code); }
+    })();
     $$('input[name="stufe"]', kauf).forEach(function (r) { r.addEventListener('change', function () { aktualisieren(); fehler(false); idSetzen(); }); });
     $$('input[name="modell"]', kauf).forEach(function (r) {
       r.addEventListener('change', function () { modellWaehlen(r.value, true); });

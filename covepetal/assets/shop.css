@@ -131,7 +131,7 @@ button{font:inherit;color:inherit}
 .l6-marke__text b{color:var(--rot);font-weight:800}
 .l6-marke__pfeil{flex:0 0 auto;color:var(--rot);font-size:22px;line-height:1;font-weight:700}
 .l6--kauf{margin:var(--s3) 0 0;border:1.5px solid var(--rot);border-radius:var(--r);background:#fdeded;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--ink)}
-.l6--kauf .l6__titel{display:block;font-weight:800;color:var(--rot);font-size:15px;margin-bottom:2px}
+.l6--kauf .l6__titel{font-weight:800;color:var(--rot)}
 .l6--kauf .l6__text u{text-underline-offset:2px}
 .l6--korb{background:var(--rot);color:#fff;border-radius:var(--r);padding:12px 14px;text-align:center}
 .l6--korb .l6__klein{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
@@ -475,3 +475,21 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .erklaer-bild{margin:var(--s5) auto 0;max-width:520px}
 .erklaer-bild img{width:100%;height:auto;border-radius:var(--r);background:var(--weiss)}
 .erklaer-bild figcaption{margin-top:8px;font-size:13.5px;color:var(--grau);text-align:center;line-height:1.4}
+.held img{aspect-ratio:3/2;object-position:50% 50%}
+.held .sterne-zeile{font-size:17px}
+.held .sterne-zeile b{font-size:19px}
+.held .sterne-zeile>span:last-child{font-weight:700}
+.held__text{padding-top:var(--s3);padding-bottom:var(--s4)}
+.held__stimme{display:flex;gap:10px;align-items:center;text-align:left;background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);padding:10px 12px;margin:var(--s3) 0 0}
+.held__stimme img{flex:0 0 56px;width:56px;height:56px;object-fit:cover;border-radius:8px}
+.held__stimme p{margin:0;font-size:14px;line-height:1.35;font-weight:600;color:var(--ink)}
+.held__stimme span{display:block;margin-top:3px;font-size:12px;color:var(--grau)}
+.held__stimme .sterne{font-size:12px;letter-spacing:0;margin-right:4px}
+.preis-anker{margin:2px 0 6px;font-size:13.5px;color:var(--grau)}
+.autos__kopf{font-size:13px;color:var(--grau);margin:0}
+.autos__zeilen{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.autos__zeilen[hidden],.stecker .pills[hidden]{display:none}
+.stecker .modelle__kopf small{margin-left:6px}
+.bew-liste{align-items:start}
+.bew__text b{font-weight:800}
+@media (min-width:900px){.held img{aspect-ratio:auto}}
