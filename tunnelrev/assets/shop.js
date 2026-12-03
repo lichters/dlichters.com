@@ -408,9 +408,10 @@
   }
   function videos() {
     var vs = $$('.aktion video, .galerie__band video, .so-gehts__video video'); if (!vs.length) return;
-    vs.forEach(function (v) { v.muted = true; v.controls = false; v.removeAttribute('controls'); });
-    var sicht = [], wartet = false, ARTEN = ['touchend', 'click', 'keydown'];
+    vs.forEach(function (v) { v.muted = true; v.controls = false; v.removeAttribute('controls'); v.disableRemotePlayback = true; v.setAttribute('x-webkit-airplay', 'deny'); });
+    var sicht = [], wartet = false, ARTEN = ['touchstart', 'touchend', 'click', 'keydown'];
     function spiel(v) {
+      if (v.webkitSupportsPresentationMode && !v.webkitSupportsPresentationMode('inline')) return;
       var p; try { p = v.play(); } catch (e) { p = null; }
       if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') nachTipp(); });
     }
