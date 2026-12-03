@@ -133,10 +133,9 @@ button{font:inherit;color:inherit}
 .l6--kauf{margin:var(--s3) 0 0;border:1.5px solid var(--rot);border-radius:var(--r);background:#fdeded;padding:10px 12px;font-size:14px;line-height:1.4;color:var(--ink)}
 .l6--kauf .l6__titel{display:block;font-weight:800;color:var(--rot);font-size:15px;margin-bottom:2px}
 .l6--kauf .l6__text u{text-underline-offset:2px}
-.l6--korb{background:var(--rot);color:#fff;border-radius:var(--r);padding:12px 14px;text-align:center}
-.l6--korb .l6__klein{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.l6--korb .l6__gross{display:block;font-size:18px;font-weight:700}
-.l6--korb .l6__text{display:block;font-size:13px;opacity:.95}
+.l6--korb{display:block;background:#fdeded;color:var(--ink);border:1px solid var(--rot);border-radius:var(--r);padding:8px 12px;text-align:left;text-decoration:none}
+.l6--korb .l6__text{display:block;font-size:13px;line-height:1.35;opacity:1}
+.l6--korb .l6__text b{color:var(--rot)}
 .zahlarten{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:var(--s3)}
 .zahlarten svg{width:38px;height:24px;border:1px solid var(--linie);border-radius:4px;background:#fff}
 .reiter{border-top:1px solid var(--linie);margin-top:var(--s5)}
@@ -458,3 +457,6 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 .stufe__name small{color:var(--grau)}
 @media (min-width:900px){.fakten{grid-template-columns:repeat(4,minmax(0,1fr))}.zwei{grid-template-columns:1fr 1fr;gap:var(--s7)}.zwei--um figure{order:2}.vertrauen{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .held .sterne{color:#fff}
+@media (max-width:600px){.korb__mitte{gap:8px;padding:var(--s2) var(--s4)}.korb__balken{font-size:13px}.korb__express{padding:8px 10px}.korb__express-text small{font-size:12px;line-height:1.3}.posten{padding:8px}.posten img{width:56px;height:56px;flex-basis:56px}.korb__unten{padding-top:var(--s2)}.korb__zeile{font-size:13px;margin-bottom:2px}.korb__summe{font-size:17px;margin:4px 0 var(--s2)}.korb__spar{margin:-4px 0 var(--s2)}}
+.aktion__hinweis{color:var(--grau);font-size:14px;margin:calc(-1*var(--s2)) 0 var(--s3)}
+.garantie__hilfe{font-size:14px;margin-top:var(--s4);opacity:.9}
