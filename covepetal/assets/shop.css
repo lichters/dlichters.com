@@ -516,3 +516,12 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .nutzen-zeile q{quotes:none;font-weight:600}
 .nutzen-zeile small{display:block;margin-top:2px;color:var(--grau);font-size:12.5px}
 .l6--kauf{margin-top:10px}
+.held img{object-position:40% 62%}
+.held .sterne-zeile{font-size:20px}
+.held .sterne-zeile b{font-size:21px}
+@media (max-width:899px){
+  .leiste--l6:has(.leiste__timer:not([hidden])) .leiste__l6{display:none}
+  .leiste--l6{padding:5px var(--s4)}
+  .held__text{padding-top:var(--s2)}
+  .held__text h1{font-size:26px}
+}
