@@ -525,3 +525,5 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
   .held__text{padding-top:var(--s2)}
   .held__text h1{font-size:26px}
 }
+.bew__herkunft{color:var(--grau);font-size:12px;margin:8px 0 0}
+.garantie__intro{margin:6px auto 14px;max-width:34em}
