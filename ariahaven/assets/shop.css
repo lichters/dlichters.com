@@ -448,3 +448,18 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 @media (min-width:900px){.held img{aspect-ratio:5/4;object-position:60% 30%}}
 .held__text{padding-top:var(--s4)}
 @media (min-width:900px){.held__text{padding-top:var(--s7)}}
+.held img{aspect-ratio:1/.72;object-position:50% 24%}
+@media (min-width:900px){.held img{aspect-ratio:5/4;object-position:50% 30%}}
+.held__text{padding-top:var(--s3)}
+.held__text h1{font-size:25px;line-height:1.15}
+@media (min-width:900px){.held__text h1{font-size:40px}}
+.held .sterne-zeile{font-size:17px;justify-content:center;margin-bottom:var(--s2)}
+.held .sterne-zeile b{font-size:18px}
+.held .sterne--svg{width:110px;height:22px}
+.held .sterne--svg svg{width:110px;height:22px;fill:rgba(31,20,24,.16)}
+.held .sterne--svg .sterne__voll{height:22px}
+.held .sterne--svg .sterne__voll svg{fill:#c8913a}
+.held__text p{margin-top:var(--s2)}
+.held__punkte{margin-top:var(--s3)}
+.held__punkte li{white-space:nowrap;padding:8px 4px;font-size:13px}
+.held .knopf{margin-top:var(--s3)}
