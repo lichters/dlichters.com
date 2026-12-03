@@ -460,3 +460,5 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 @media (max-width:600px){.korb__mitte{gap:8px;padding:var(--s2) var(--s4)}.korb__balken{font-size:13px}.korb__express{padding:8px 10px}.korb__express-text small{font-size:12px;line-height:1.3}.posten{padding:8px}.posten img{width:56px;height:56px;flex-basis:56px}.korb__unten{padding-top:var(--s2)}.korb__zeile{font-size:13px;margin-bottom:2px}.korb__summe{font-size:17px;margin:4px 0 var(--s2)}.korb__spar{margin:-4px 0 var(--s2)}}
 .aktion__hinweis{color:var(--grau);font-size:14px;margin:calc(-1*var(--s2)) 0 var(--s3)}
 .garantie__hilfe{font-size:14px;margin-top:var(--s4);opacity:.9}
+.bew-zusatz{max-width:900px;margin:var(--s4) auto 0;text-align:center;font-size:14px;color:var(--grau)}
+@media (min-width:900px){.bew-liste.bew-liste--3{grid-template-columns:repeat(3,1fr);max-width:1100px;align-items:stretch}}
