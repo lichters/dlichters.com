@@ -463,3 +463,16 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 .held__punkte{margin-top:var(--s3)}
 .held__punkte li{white-space:nowrap;padding:8px 4px;font-size:13px}
 .held .knopf{margin-top:var(--s3)}
+.held{background:#21090d;color:#fff}
+.held__text p{color:#e8d3d3}
+.held .knopf{background:#fff;color:#21090d}
+@media (hover:hover){.held .knopf:hover{background:#f3e3e3}}
+.held .sterne-zeile{color:#fff}
+.held .sterne--svg svg{fill:rgba(255,255,255,.22)}
+.held .sterne--svg .sterne__voll svg{fill:#f0b45a}
+.held__text .held__vertrauen{color:#fff;font-size:14px;font-weight:600}
+.held__punkte li{background:rgba(255,255,255,.1);color:#f4e6e6;font-size:12px;padding:6px 4px;font-weight:600}
+.held__punkte{margin-top:var(--s2)}
+.held__text h1{font-size:26px}
+@media (min-width:900px){.held__text h1{font-size:40px}.held__text{padding-top:var(--s7)}}
+.held__text h1{text-wrap:balance}
