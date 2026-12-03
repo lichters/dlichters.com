@@ -42,9 +42,11 @@ button{font:inherit;color:inherit}
 .galerie__band li{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;background:var(--weiss)}
 .galerie__band img,.galerie__band video{width:100%;height:100%;object-fit:cover}
 .galerie__band img.ganz{object-fit:contain}
-.galerie__punkte{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-.galerie__punkte i{width:7px;height:7px;border-radius:50%;background:rgba(11,13,18,.25)}
-.galerie__punkte i.an{background:var(--ink)}
+.galerie__punkte{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:rgba(11,13,18,.45);pointer-events:none}
+.galerie__punkte:empty{display:none}
+.galerie__punkte i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);transition:width .2s ease,background-color .2s ease}
+.galerie__punkte i.an{width:18px;background:#fff}
+@media (prefers-reduced-motion:reduce){.galerie__punkte i{transition:none}}
 .galerie__pfeil{display:none}
 .galerie__daumen{display:none}
 .info{padding:var(--s3) var(--s4) var(--s5)}
@@ -413,7 +415,6 @@ img.sterne-bild,.held img.sterne-bild{display:inline-block;width:auto;max-width:
 .kaufstimme__wer{margin:4px 0 0;font-size:12px;line-height:1.3;color:var(--grau)}
 .kaufstimme__wer .sterne{font-size:12px;letter-spacing:0;margin-right:4px}
 @media (min-width:900px){.kaufstimmen{flex-direction:column;overflow:visible}.kaufstimme{flex:none}}
-.galerie__punkte i{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 @media (max-width:401px){.autos{margin-left:0}.auto{gap:6px}.auto>span{flex-basis:36px}}
 @media (max-width:359px){.auto img{display:none}}
 #l6-fenster:not([open]){display:none}
