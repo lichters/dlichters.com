@@ -183,6 +183,7 @@ dialog.fenster::backdrop{background:rgba(11,13,18,.5)}
 .bew__fotos img{width:84px;height:84px;object-fit:cover;border-radius:6px}
 .bew[hidden]{display:none}
 .mehr-knopf{display:block;margin:var(--s4) auto 0}
+.mehr-knopf[hidden]{display:none}
 .bew-hinweis{max-width:900px;margin:0 auto var(--s3);font-size:13px;color:var(--grau);text-align:center}
 .fragen{max-width:760px;margin:0 auto}
 .fragen details{border-bottom:1px solid var(--linie)}
@@ -462,3 +463,17 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 .garantie__hilfe{font-size:14px;margin-top:var(--s4);opacity:.9}
 .bew-zusatz{max-width:900px;margin:var(--s4) auto 0;text-align:center;font-size:14px;color:var(--grau)}
 @media (min-width:900px){.bew-liste.bew-liste--3{grid-template-columns:repeat(3,1fr);max-width:1100px;align-items:stretch}}
+.sterne--svg{position:relative;display:inline-block;width:85px;height:16px;line-height:0;vertical-align:middle;flex:0 0 auto}
+.sterne--svg .sterne__bild{display:block;width:85px;height:16px;filter:grayscale(1) opacity(.3)}
+.sterne--svg .sterne__voll{position:absolute;left:0;top:0;height:16px;overflow:hidden}
+.sterne--svg .sterne__voll .sterne__bild{filter:none}
+.bew-kopf .sterne--svg,.bew-kopf .sterne--svg .sterne__bild{width:128px;height:24px}
+.bew-kopf .sterne--svg{margin:6px auto 0;display:block}
+.bew-kopf .sterne--svg .sterne__voll{height:24px}
+.posten__preis s{display:block;color:#8b8288;font-size:13px;font-weight:400}
+.posten__preis b{display:block;font-size:17px;font-weight:700}
+.korb__summe{align-items:baseline;font-size:20px;margin-top:10px}
+.korb__summe [data-korb-summe]{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.korb__summe [data-korb-summe] s{font-size:15px;font-weight:400;color:#8b8288;margin-right:8px;letter-spacing:0}
+.korb__zeile{color:#6b6168}
+.korb__spar{font-size:17px}

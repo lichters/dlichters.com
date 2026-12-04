@@ -301,7 +301,7 @@
           (i.variant_title && i.variant_title !== 'Default Title' ? '<small>' + esc(i.variant_title) + '</small>' : '') +
           '<div class="menge"><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity - 1) + '" aria-label="One less">−</button><span>' + i.quantity +
           '</span><button type="button" data-aendern="' + esc(i.key) + '" data-menge="' + (i.quantity + 1) + '" aria-label="One more">+</button></div></div>' +
-          '<div class="posten__preis">' + geld(alt) + '</div></div>';
+          '<div class="posten__preis">' + (i.final_line_price < alt ? '<s>' + geld(alt) + '</s><b>' + geld(i.final_line_price) + '</b>' : geld(alt)) + '</div></div>';
       });
       liste.innerHTML = autos ? html : '<p class="korb__leer">Your cart is empty.</p>';
       var balken = $('[data-korb-balken]', schublade);
@@ -325,7 +325,9 @@
       if (rz) { rz.hidden = rab <= 0; $('span', rz).textContent = titel || 'Bundle & Save'; $('b', rz).textContent = '−' + geld(rab); }
       var sp = $('[data-korb-spar]', schublade);
       if (sp) { sp.hidden = rab <= 0; $('b', sp).textContent = geld(rab); }
-      var s = $('[data-korb-summe]', schublade); if (s) s.textContent = geld(c.total_price);
+      var s = $('[data-korb-summe]', schublade); if (s) s.innerHTML = (rab > 0 ? '<s>' + geld(c.total_price + rab) + '</s>' : '') + geld(c.total_price);
+      var zwz = $('[data-korb-zwischen]', schublade); if (zwz && zwz.parentNode) zwz.parentNode.hidden = rab > 0;
+      var rzz = $('[data-korb-rabatt-zeile]', schublade); if (rzz && rab > 0) rzz.hidden = true;
       if (auf) oeffnen();
     });
   }
