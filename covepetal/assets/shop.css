@@ -560,12 +560,13 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .held__stimme p{color:#fff}
 .held__stimme span{color:rgba(255,255,255,.7)}
 .held .sterne,.held .sterne__voll,.held .sterne-zeile .sterne__voll{color:#f0a3bd}
+.held .sterne--teil{color:rgba(240,163,189,.35)}
 @media (max-width:899px){.held img{aspect-ratio:16/10;object-fit:contain;background:#160b11}}
 .held img{object-fit:cover;background:#f4f1ee;object-position:50% 40%}
 @media (max-width:899px){.held img{aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;background:#f4f1ee}}
 @media (min-width:900px){.held img{object-fit:cover;object-position:50% 38%}}
 .sterne--svg{position:relative;display:inline-block;width:85px;height:16px;line-height:0;vertical-align:middle;flex:0 0 auto}
-.sterne--svg .sterne__bild{display:block;width:85px;height:16px;filter:grayscale(1) opacity(.3)}
+.sterne--svg .sterne__bild{display:block;width:85px;height:16px;max-width:none;background:none;object-fit:fill;filter:grayscale(1) opacity(.3)}
 .sterne--svg .sterne__voll{position:absolute;left:0;top:0;height:16px;overflow:hidden}
 .sterne--svg .sterne__voll .sterne__bild{filter:none}
 .bew-kopf .sterne--svg,.bew-kopf .sterne--svg .sterne__bild{width:128px;height:24px}
