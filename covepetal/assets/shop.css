@@ -547,3 +547,17 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 }
 .held .sterne{color:#b3264f}
 .held .held__vertrauen{font-size:14px;color:var(--ink)}
+.held{background:#160b11;color:#fff}
+.held img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+@media (max-width:899px){.held img{aspect-ratio:16/10;object-position:50% 50%}}
+@media (min-width:900px){.held img{object-position:50% 50%}}
+.held__text h1{color:#fff}
+.held__text p,.held .held__vertrauen{color:rgba(255,255,255,.82)}
+.held .knopf{background:#fff;color:#160b11}
+.held .sterne-zeile{color:#fff}
+.held .sterne{color:#f0a3bd}
+.held__stimme{background:#241119;border-color:rgba(255,255,255,.14)}
+.held__stimme p{color:#fff}
+.held__stimme span{color:rgba(255,255,255,.7)}
+.held .sterne,.held .sterne__voll,.held .sterne-zeile .sterne__voll{color:#f0a3bd}
+@media (max-width:899px){.held img{aspect-ratio:16/10;object-fit:contain;background:#160b11}}
