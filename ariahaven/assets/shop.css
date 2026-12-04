@@ -476,3 +476,16 @@ body.l6-auf{overflow:hidden;padding-right:var(--l6-rand,0px)}
 .held__text h1{font-size:26px}
 @media (min-width:900px){.held__text h1{font-size:40px}.held__text{padding-top:var(--s7)}}
 .held__text h1{text-wrap:balance}
+.sterne--svg{position:relative;display:inline-block;width:85px;height:16px;line-height:0;vertical-align:middle;flex:0 0 auto}
+.sterne--svg .sterne__bild{display:block;width:85px;height:16px;filter:grayscale(1) opacity(.3)}
+.sterne--svg .sterne__voll{position:absolute;left:0;top:0;height:16px;overflow:hidden}
+.sterne--svg .sterne__voll .sterne__bild{filter:none}
+.bew-kopf .sterne--svg,.bew-kopf .sterne--svg .sterne__bild{width:128px;height:24px}
+.bew-kopf .sterne--svg{margin:6px auto 0;display:block}
+.posten__preis s{display:block;color:#8b8288;font-size:13px;font-weight:400}
+.posten__preis b{display:block;font-size:17px;font-weight:700}
+.korb__summe{align-items:baseline;font-size:20px;margin-top:10px}
+.korb__summe [data-korb-summe]{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.korb__summe [data-korb-summe] s{font-size:15px;font-weight:400;color:#8b8288;margin-right:8px;letter-spacing:0}
+.korb__zeile{color:#6b6168}
+.korb__spar{font-size:17px}
