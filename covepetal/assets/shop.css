@@ -570,6 +570,7 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .sterne--svg .sterne__voll .sterne__bild{filter:none}
 .bew-kopf .sterne--svg,.bew-kopf .sterne--svg .sterne__bild{width:128px;height:24px}
 .bew-kopf .sterne--svg{margin:6px auto 0;display:block}
+.bew-kopf .sterne--svg .sterne__voll{height:24px}
 .posten__preis s{display:block;color:#8b8288;font-size:13px;font-weight:400}
 .posten__preis b{display:block;font-size:17px;font-weight:700}
 .korb__summe{align-items:baseline;font-size:20px;margin-top:10px}
