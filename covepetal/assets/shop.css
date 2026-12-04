@@ -561,3 +561,6 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .held__stimme span{color:rgba(255,255,255,.7)}
 .held .sterne,.held .sterne__voll,.held .sterne-zeile .sterne__voll{color:#f0a3bd}
 @media (max-width:899px){.held img{aspect-ratio:16/10;object-fit:contain;background:#160b11}}
+.held img{object-fit:cover;background:#f4f1ee;object-position:50% 40%}
+@media (max-width:899px){.held img{aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;background:#f4f1ee}}
+@media (min-width:900px){.held img{object-fit:cover;object-position:50% 38%}}
