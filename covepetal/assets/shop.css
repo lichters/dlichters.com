@@ -533,3 +533,9 @@ dialog.fenster{max-height:calc(100dvh - 40px);overflow-y:auto}
 .held .sterne-zeile{font-size:19px}
 .held .sterne-zeile b{font-size:22px}
 @media (min-width:900px){.held img{object-fit:cover}}
+@media (max-width:899px){
+.held img{aspect-ratio:16/10;object-position:45% 58%}
+.held__stimme{display:none}
+.held__text{padding-bottom:var(--s5)}
+}
+@media (min-width:900px){.held img{object-position:40% 60%}}
