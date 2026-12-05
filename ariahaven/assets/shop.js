@@ -329,7 +329,15 @@
       var rz = $('[data-korb-rabatt-zeile]', schublade);
       if (rz) { rz.hidden = rab <= 0; $('span', rz).textContent = titel || 'Bundle & Save'; $('b', rz).textContent = '−' + geld(rab); }
       var sp = $('[data-korb-spar]', schublade);
-      if (sp) { sp.hidden = rab <= 0; $('b', sp).textContent = geld(rab); }
+      if (sp) {
+        var streich = 0;
+        if (sp.getAttribute('data-streich') === 'true') c.items.forEach(function (i) {
+          if (istExpress(i) || !(i.quantity > 0)) return;
+          var u = Math.round(i.original_line_price / i.quantity);
+          streich += (streichPreis(u) - u) * i.quantity;
+        });
+        sp.hidden = rab + streich <= 0; $('b', sp).textContent = geld(rab + streich);
+      }
       var s = $('[data-korb-summe]', schublade); if (s) s.innerHTML = (rab > 0 ? '<s>' + geld(c.total_price + rab) + '</s>' : '') + geld(c.total_price);
       var zwz = $('[data-korb-zwischen]', schublade); if (zwz && zwz.parentNode) zwz.parentNode.hidden = rab > 0;
       var rzz = $('[data-korb-rabatt-zeile]', schublade); if (rzz && rab > 0) rzz.hidden = true;
