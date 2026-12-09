@@ -7,7 +7,7 @@
 ## Our rules (these beat everything else on this page)
 
 Building
-- Buy every domain at CheckDomain (checkdomain.de), never inside Shopify and never at another registrar (our rule, 09.12.2026).
+- Buy every domain at CheckDomain (checkdomain.de), never inside Shopify and never at another registrar (our rule, 09.12.2026). The cheap new-customer price only applies to the first domain per account, so check the price in the cart before you pay.
 - A store only counts if it is built from the best competitor stores side by side: take the best part of each, rework it with all our knowledge, judge it in rounds until it is "as perfect as it gets without a test". At least 10 comparison pages; at least as good as our reference store (our rule, 07.11.2026).
 - Or rebuild it 1:1 in the look of one model store: "Build our store 1:1 in the look of <URL>." Never its name or logo (our rule, 03.10.2026).
 - Supplier and competitor photos and videos of the same product, foreign TikTok videos and customer photos from other stores' reviews may go into the store, whole or edited (logo removed, background, colour, text) (our rule, 02.11. and 02.12.2026).
