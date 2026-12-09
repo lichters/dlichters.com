@@ -7,6 +7,7 @@
 ## Our rules (these beat everything else on this page)
 
 Building
+- Buy every domain at CheckDomain (checkdomain.de), never inside Shopify and never at another registrar (our rule, 09.12.2026).
 - A store only counts if it is built from the best competitor stores side by side: take the best part of each, rework it with all our knowledge, judge it in rounds until it is "as perfect as it gets without a test". At least 10 comparison pages; at least as good as our reference store (our rule, 07.11.2026).
 - Or rebuild it 1:1 in the look of one model store: "Build our store 1:1 in the look of <URL>." Never its name or logo (our rule, 03.10.2026).
 - Supplier and competitor photos and videos of the same product, foreign TikTok videos and customer photos from other stores' reviews may go into the store, whole or edited (logo removed, background, colour, text) (our rule, 02.11. and 02.12.2026).
@@ -50,7 +51,7 @@ Stores we build for others and student stores
 2. Edit the theme in mobile view, because about 90% of shop traffic comes from phones.
 3. Send ad traffic straight to the product page, not the homepage.
 4. Start on the Basic plan; the bigger plans mostly add reports a new store does not need.
-5. Buy your domain outside Shopify, so moving it and setting up email stay easy.
+5. Buy your domain at CheckDomain (checkdomain.de), never inside Shopify (our rule, 09.12.2026).
 6. Activate every market you sell to, because customers in an inactive market cannot check out.
 7. Set the store currency and units to match your buyers (USD and pounds for the US), not where you live.
 8. Give every product its own page template, or one edit changes all your product pages at once.
@@ -155,7 +156,7 @@ Stores we build for others and student stores
 
 - **Trial and price:** 2021-22 lessons show 14 free days, then $29 per month. A 2026 lesson shows 3 free days, then $1 for 30 days. Check Shopify's current offer.
 - **Return window:** Shopify's default text says 14 days; one 2026 lesson writes 3 days. Ours: 30 days money back.
-- **Domain:** one 2026 lesson buys the domain inside Shopify; another says buy it outside, so moving it and email stay easy.
+- **Domain:** one 2026 lesson buys the domain inside Shopify. Ours: always at CheckDomain (checkdomain.de).
 - **Store focus (older advice):** 2021-22 high-ticket lessons wanted big search bars, phone numbers and many collections for Google. The 2026 model with Meta ads uses one simple product page.
 
 ## More

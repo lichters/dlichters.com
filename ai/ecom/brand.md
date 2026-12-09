@@ -12,6 +12,7 @@ Name and domain
 - Our name rules on top: 5 to 10 letters, no category word and not product-specific, two real words or one invented word, radio test, no double letter at the joint, no "ph", the sound fits the product (bouba-kiki). Never a name that another of our or our students' brands carries (our rule, 12.11.2026).
 - Domain number 1 only if the .com and the plural are free, no myshopify store has that name, Trademarkia shows 0 exact marks, Urban Dictionary 0, and the Wayback Machine is empty or harmless. Even a student's own clean name goes through the full comparison (our rule, 12.11.2026).
 - Recommend only full domains, the full domain as the first word, with "free per .com registry and Whois at HH:MM" (our rule, 30.11.2026).
+- Buy every domain at CheckDomain (checkdomain.de), never inside Shopify and never at another registrar (our rule, 09.12.2026).
 - Domain price is no criterion (about €0.84 for the first year as a new customer). Cancel every store domain right after buying, to the end of its term. If the store runs longer than a year, revoke the cancellation 3 weeks before. If a store becomes a brand with steady profit, keep the domain; it belongs to the store in a sale (our rule, 02.11.2026).
 - Student stores: our text always says we already bought the domain; we buy it only when the student wants to set it up. David: "We ALWAYS say that we already bought the domain, but only buy it when the student wants to start the domain setup!! Remember that finally!!" (our rule, 12.11.2026)
 
@@ -41,7 +42,7 @@ Brand
 
 1. Run the course domain prompt word for word (fill only niche and vibe) and keep only names that pass our name rules.
 2. Check each name: .com free in the registry (RDAP 404) and in Whois ("No match"), plural free, no myshopify store with the name, Trademarkia, Urban Dictionary, Wayback Machine.
-3. Buy the domain, then cancel it right away to the end of its term. Name the store after it and use hello@ on that domain.
+3. Buy the domain at CheckDomain, then cancel it right away to the end of its term. Name the store after it and use hello@ on that domain.
 4. Write one sentence that names your buyer and the problem your product fixes.
 5. Make a quick customer avatar: age, income, where they hang out online, what they want to feel or become.
 6. Choose at most 3 colours plus grey that fit your market and note the hex codes.
