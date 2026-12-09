@@ -1,10 +1,18 @@
 # TikTok and short video
 
-> Every piece of content should be a short vertical video, posted on a steady schedule at the time your audience is active, and reused on all big short-video apps.
+> Winning TikTok videos of the product become our Meta ads (Rip and Run) and may go into the store. For organic reach: short vertical videos on a steady schedule at your audience's active time, reused on all big short-video apps. Paid TikTok ads come after Meta works.
 
 **Full technical reference (every number, setting and step on this topic):** https://dlichters.com/ai/ecom/deep/11-tiktok-and-short-video.md
 
-## Rules
+## Our rules (these beat everything else on this page)
+
+- Rip and Run: winning TikTok videos of the product, found via Kalodata, run as ads whole or cut; 10 to 15 creatives per product test (our rule, 27.11.2026). For ad cuts the video checks on the creatives page apply: exactly your product, foreign logos checked frame by frame, never blurred.
+- TikTok videos of the product, best from the account of a store that sells it organically, may go into your store (gallery, sections, stills), whole or cut; logos in them need no blurring. Our lawyer: "we don't have to worry and it is allowed" (our rule, 02.12.2026).
+- Product research on TikTok data: Kalodata from page 6, with growth; plus a leak scan, only new videos of accounts with real leaks (our rule, 21.11.2026).
+- We have no own rule for paid TikTok ads; the course rules below apply.
+- Deep pages only count where they do not contradict Our rules.
+
+## Course rules
 
 1. Make videos, not photos: in 2026 lessons, static posts are described as doing almost nothing for reach.
 2. Post on a schedule you can keep: one video a week beats ten videos on one day and then nothing for a month.
@@ -18,7 +26,8 @@
 10. Upload one file and one caption to all 5 main short-video apps, and keep that job under 10 minutes.
 11. Answer comments, and if someone replies again, keep answering so the thread stays alive.
 12. Engage with other creators in your niche, because the algorithm rewards accounts that interact with others.
-13. When you test a product with video ads, plan around 6 to 8 video variants.
+13. With a small budget, don't split spend onto TikTok ads: run Meta first, and test TikTok ads for a product once it is scaled out on Facebook.
+14. Skip products whose ads are TikTok Shop videos that rely on the TikTok Shop platform; they don't work as Meta ads (2026).
 
 ## Steps
 
@@ -32,10 +41,12 @@
 8. **Test on Instagram with Trial Reels.** A Trial Reel is shown only to people who do not follow you. Use it to test new ideas without risk to your main profile. If one performs, you may move it onto your main profile, but you do not have to.
 9. **Try new features.** Instagram tends to give videos that use its newest features an early boost.
 10. **Talk to people.** Reply to comments and keep threads going. Comment on similar creators' videos.
-11. **Turn winners into ads.** When you move to paid Meta ads, test 6 to 8 video versions per product. Read your ad copy one more time, then launch.
+11. **Turn winners into ads.** For a Meta product test, use 10 to 15 creatives, starting with winning TikTok videos of the product, whole or cut. Read your ad copy one more time, then launch.
 
 ## Key numbers
 
+- **10 to 15**: creatives per product test (our rule).
+- **Page 6**: where our Kalodata research starts, to skip the most tested winners (our rule).
 - **1 video per week**: minimum steady posting rhythm; better than bursts (2026).
 - **7 a.m.**: example of a fixed best time; your own number comes from your insights (2026).
 - **Under 3 minutes**: upper video length for Reels; longer hurts reach (2026).
@@ -46,7 +57,7 @@
 - **10 minutes max**: time to cross-post one video to all 5 apps (2026).
 - **100% non-followers**: who sees a Trial Reel on Instagram (2026).
 - **Up to 10 times a day**: how often some creators repost the same viral video as a Trial Reel (2026, reported, not a rule).
-- **6 to 8**: video ad variants to test for one product (2026).
+- **About $200**: above this product price, TikTok ads usually return too little; spend on Meta and Google instead (2022).
 
 ## Common mistakes
 
@@ -58,6 +69,7 @@
 - Making only trend videos that are dead in two weeks.
 - Ignoring follow-up questions in the comments.
 - Testing a product with only one or two videos.
+- Splitting a small budget between Meta and TikTok ads.
 
 ## FAQ
 
@@ -92,7 +104,19 @@ Some creators repost a winner as a Trial Reel up to 10 times a day. Be careful: 
 Reply to comments, keep conversations going, comment on similar creators, and use new app features early.
 
 **How many videos do I need to test one product?**
-About 6 to 8 variants.
+10 to 15 creatives, starting with winning TikTok videos of the product (Rip and Run), whole or cut.
+
+**Can I use other people's TikTok videos of my product?**
+Yes. As ads, whole or cut; in your store (gallery, sections, stills) too, best from a store's account that sells the product organically.
+
+**Should I use TikTok ads or Meta ads first?**
+Meta first. With a small budget, don't split spend onto TikTok ads; Meta and Google deliver most results for this model. Products for an older audience test better on Meta. Paid TikTok setup: https://dlichters.com/ai/ecom/deep/11-tiktok-and-short-video/01-is-tiktok-the-right-channel-product-fit-price-and.md
+
+**When do I add TikTok ads next to Meta?**
+When a product is scaled out on Facebook, test TikTok ads for it; TikTok can reach people who never saw it. TikTok ads die fast and need a steady stream of new creatives, so only start when you can supply them. Google: https://dlichters.com/ai/ecom/google-ads.md
+
+**Can I sell a dropshipping product on TikTok Shop?**
+These pages have no full guide for it. TikTok Shop attaches a shop to a TikTok account; non-US sellers often need a tax ID, an LLC alone may not be enough. Our model is a Shopify store with Meta ads, and products whose ads are TikTok Shop videos don't work as Meta ads.
 
 **Which ad videos scale best?**
 One 2026 lesson reports that native-style ads never scaled as well for the speaker as UGC-style videos or bottom-of-funnel ads.
@@ -110,15 +134,19 @@ One 2026 lesson reports that native-style ads never scaled as well for the speak
 - [ ] I test new ideas as Trial Reels first
 - [ ] I reply to every comment and follow-up
 - [ ] I comment on similar creators' videos each week
-- [ ] I have 6 to 8 video variants ready before testing a product with ads
+- [ ] I have 10 to 15 creatives ready before testing a product with ads
 
 ## Where courses disagree
 
 - **Funnel role.** Older advice (2021-22, high-ticket era) saw social media mainly as a way to reach people who do not know you yet and said YouTube works across the whole funnel. 2026 lessons treat short video as the main way to grow on any platform and as raw material for ads.
 - **Reposting.** One 2026 lesson reports creators reposting a viral video up to 10 times a day as Trial Reels. Another 2026 lesson warns that spammy behavior is pushed less and says steady weekly posting matters more than volume. Test carefully.
+- **TikTok ads.** Some lessons call TikTok beginner friendly (easy accounts, fewer bans, better support); others say master Facebook first. With a small budget: Meta first.
+- **Cross-posting.** One 2026 lesson uploads one file and caption everywhere; another adds each app's own text tool and fonts.
 
 ## More
 
+- https://dlichters.com/ai/ecom/creatives.md
+- https://dlichters.com/ai/ecom/meta-ads.md
 - https://dlichters.com/ai/ecom/niche-and-products.md
 - https://dlichters.com/ai/ecom/brand.md
 - https://dlichters.com/ai/ecom/conversion.md

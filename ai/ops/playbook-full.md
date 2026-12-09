@@ -1,5 +1,7 @@
 # Our Meta ads playbook for a one-product store
 
+> **Outdated in parts.** This is our first store's playbook from October and November 2026. Our current rules are in "Our rules" at the top of each topic page and beat this page. Struck since 27.11.2026: the bump ladder and the ROAS 2.0 threshold below; the budget steps now are 75, 150, 300, 500, 750, 1,000 a day once a campaign runs stable in profit (https://dlichters.com/ai/ecom/scaling.md). Product tests now run as a CBO at 50 to 150 a day with 10 to 15 creatives (https://dlichters.com/ai/ecom/meta-ads.md).
+
 **When to read this:** before you launch, test, kill, scale or run Q4 for a one-product dropshipping store on Shopify with Meta ads, especially a China-shipped seasonal product sold to the USA. These are the rules we ran our own US store with (Christmas dog and cat beds, autumn 2026), each checked against the courses.
 
 > The rules we actually run our US dog-bed stores with, October and November 2026. Every rule was checked against the courses before it went in; rules marked "own" are ours and have no course source. Numbers are in USD.

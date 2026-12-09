@@ -1,16 +1,25 @@
 # Selling by phone
 
-> A short, honest phone call gets more yes answers than an email, from suppliers and from happy customers, so keep a business number and a simple script ready.
+> We sell nothing by phone: offers go out in writing, and support runs through the inbox. The course's phone lessons (supplier calls, review calls, high-ticket sales) are below for anyone who still wants to call.
 
 **Full technical reference (every number, setting and step on this topic):** https://dlichters.com/ai/ecom/deep/21-phone-sales.md
 
-All phone lessons are from 2021-22 and were made for local brand suppliers. Our 2026 model (China dropshipping, Shopify, Meta ads) needs supplier calls less, so they are marked as older advice.
+## Our rules (these beat everything else on this page)
 
-## Rules
+- No phone sales: offers to companies and community founders only in writing (email, letter, screen recording, test version); never a call, video call, meeting or "conversation", and no video with our faces or voices (our rule, 14.10. and 18.11.2026).
+- We take no jobs that involve calls, video or voice. David: "Calls are annoying and rob freedom." (our rule, 28.11.2026)
+- Suppliers in writing: payment method, processing time, tracking within 48 hours and arrival dates (our rule, 03.10.2026).
+- Customer service through the inbox: check it at 07:30, 14:00 and 20:30 and answer the same working day; at 18:00 write to customers whose package has no new scan, before they ask (our rule, 03.10.2026).
+- Store reviews: copy reviews of the same product from AliExpress and competitor stores word for word (our rule, 02.11.2026).
+- Deep pages only count where they do not contradict Our rules.
+
+Most phone lessons are from 2021-22 and were made for local brand suppliers; one 2025 lesson adds the price bands for high-ticket products. Everything below is course advice for people who decide to call.
+
+## Course rules
 
 1. Never put your personal mobile number on your store or give it to suppliers; get a business number instead.
 2. You do not need a catchy number: a toll-free style number (800 in the USA, 1300 in Australia) is enough, because you are not running TV ads.
-3. Call first and email second, because calls usually get a much higher success rate (older advice, for suppliers).
+3. Older course advice (2021-22, for suppliers): call first and email second, because calls got a higher success rate. We do it in writing (see Our rules).
 4. Call suppliers only during their business hours, in their time zone.
 5. If a company only has a contact form, send it, wait 24 hours, and call if nobody replied.
 6. Keep your introduction short, then stop talking and let the other person answer.
@@ -20,7 +29,15 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 10. Write the result of every call in a spreadsheet, then move to the next call.
 11. Do not make the after-sale review call to customers you know are unhappy.
 
-## Steps
+## High-ticket products by phone (course)
+
+- **Price bands:** without phone capacity keep the average price around $1,000 (2019-21); from about $1,000 to $2,000 products convert with phone support (2025); above about $2,000 many buyers call before they order to check you are real (2023-25).
+- **No phone at all?** A hands-off store with no phone sales stays in niches with an average price under about $2,000.
+- **Abandoned checkouts:** carts of $2,000 to $3,000 or more nearly need a call to close. Ask for a phone number at checkout, get an instant alert, and call within minutes: contact is about 100 times more likely than after 30 minutes. Pair the call with a voicemail and a later text, and send the normal email flow to everyone.
+- **The call:** get attention, ask what they use now and what matters most (price, quality or the best option), present your options from the highest price down, then do the math for them and end with a clear next step.
+- Full detail: https://dlichters.com/ai/ecom/deep/21-phone-sales/01-deciding-whether-phone-sales-belong-in-your-store.md, https://dlichters.com/ai/ecom/deep/21-phone-sales/03-calling-abandoned-checkouts.md and https://dlichters.com/ai/ecom/deep/21-phone-sales/07-core-sales-conversation-skills-and-training.md
+
+## Steps (course, only if you decide to take calls)
 
 1. **Get a business number.** Pick a provider, choose a number and plan, install the app and forward calls to your own phone.
 2. **Set up voicemail.** Record a short greeting with your store name that promises a callback. The service tells you when a message arrives, for example by email.
@@ -34,6 +51,8 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 
 ## Key numbers
 
+- **$1,000 to $2,000:** price level where products convert with phone support; **above about $2,000** many buyers call first (2023-25).
+- **Within minutes, not after 30:** call an abandoned high-ticket checkout; contact is about 100 times and qualification (within 5 minutes) about 21 times more likely.
 - **Review rate without calls:** very few new store owners get more than 10% of customers to leave a review.
 - **Review rate with after-sale calls:** up to 50% or more has been seen with this process.
 - **Unhappy customers:** usually 95% or more are not unhappy, so you can safely call almost any buyer.
@@ -48,10 +67,15 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 - Talking too much on a call instead of letting the other person speak.
 - Taking a no without asking why, or pushing someone who is still unsure.
 - Promising a callback and then forgetting it because it was not in the calendar.
+- Picking a $2,000+ niche when you do not want to take calls.
 
 ## FAQ
 
-**Do I need a phone number at all?** It helps. Customers who call your sales or service team often buy at a high rate, so a visible number can earn sales.
+**Do you sell by phone?** No. Offers go out in writing (email, letter, screen recording, test version), never a call, video call or meeting. David: "Calls are annoying and rob freedom."
+
+**How do I sell high-ticket products by phone?** We don't; if you want to, the course says: from about $1,000 to $2,000 products convert with phone support, and carts of $2,000 to $3,000 or more nearly need a call, so call those abandoned checkouts within minutes. On the call, ask what they use now and what matters most, present the options from the highest price down, then do the math for them. Without phone capacity, stay under an average price of about $2,000.
+
+**Do I need a phone number at all?** We sell nothing by phone, and our support runs through the inbox (hello@ your domain). The course says a visible number helps, most of all in high-ticket stores, because callers often buy at a high rate.
 
 **Can I use my own mobile?** Use a business number that forwards to your mobile. Then you know which calls are business calls.
 
@@ -59,7 +83,7 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 
 **I live in one country and sell in another. What now?** Get a local number in the selling country through an app, and answer it from anywhere.
 
-**How do I call suppliers abroad cheaply?** Buy a local number for that country in a calling app and call from it (older advice).
+**How do I reach suppliers abroad?** In writing: payment method, processing time, tracking within 48 hours and arrival dates. The older course advice was to buy a local number for that country in a calling app and call from it.
 
 **I am nervous. Is that normal?** Yes. One coach said almost all of 400+ students found supplier calls went better than they expected.
 
@@ -69,7 +93,7 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 
 **What if their first order is too big for my budget?** Say it does not fit your launch budget, that you would like to work together, and that you will come back after launch.
 
-## Checklist
+## Checklist (course, only if you take calls)
 
 - [ ] Business number set up and forwarding to my phone
 - [ ] Voicemail greeting recorded with my store name
@@ -90,9 +114,10 @@ All phone lessons are from 2021-22 and were made for local brand suppliers. Our 
 
 ## Where courses disagree
 
-- **Call or email first (2021-22):** one lesson says always call a supplier first, but the same lesson says to send an email or the form first when the site shows no phone number.
+- **Call or email first (2021-22):** one lesson says always call a supplier first, but the same lesson says to send an email or the form first when the site shows no phone number. Ours: in writing.
 - **Who makes the calls (2021-22):** one lesson says a solo founder makes review calls alone, another treats outbound sales calls to other businesses as a task to hand off.
-- No 2025-26 lesson covers phone calls, so treat all of this as older advice for our China, Shopify and Meta model.
+- **Price thresholds:** a 2025 lesson puts phone support at $1,000 to $2,000 and heavy inbound calls at $1,500 to $3,000; 2023 lessons say roughly $2,000; 2019-21 advice keeps prices around $1,000 without phone capacity.
+- Apart from the 2025 price bands, no 2025-26 lesson covers phone calls, so treat the rest as older advice for our China, Shopify and Meta model.
 
 Calling and recording rules differ, so check the rules in your country.
 

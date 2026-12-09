@@ -4,7 +4,14 @@
 
 **Full technical reference (every number, setting and step on this topic):** https://dlichters.com/ai/ecom/deep/14-seo-and-content.md
 
-## Rules
+## Our rules (these beat everything else on this page)
+
+- SEO texts and product descriptions: if your course has a prompt for it, use that prompt word for word, fill only the placeholders and note which prompt you used. Never invent your own prompt when one exists (our rule, 29.09.2026).
+- Trend-product stores usually run 2 to 4 months, rarely 4 to 5; their purpose is "cash flow + experience, not longevity". Put the money into a real long-term brand (our rule, 02.11.2026).
+- Beyond these, we have no own rule for SEO; the course rules below apply.
+- Deep pages only count where they do not contradict Our rules.
+
+## Course rules
 
 1. Treat SEO as demand capture, not demand creation: it serves people who already search and brings no traffic tomorrow (2026).
 2. Give every keyword exactly one page, because Google usually shows only one page per site for a search.
@@ -56,6 +63,10 @@
 - Hard "buy now" calls on articles with no buying intent; an email signup fits better (2026).
 
 ## FAQ
+
+**Is SEO worth it for a dropshipping store?** For a trend-product store, only the basics: it runs 2 to 4 months, and SEO is demand capture that brings no traffic tomorrow, so paid ads stay your engine. Do the free setup now (Search Console, sitemap, one keyword per page, clean product titles). Real content and link work pays for a long-term brand, and a paid SEO app starts to matter at about 30K in gross sales.
+
+**How long until SEO works?** Months, not days. Older lessons saw first results around months 2 to 3, growing through months 4 to 6; some optimizations take 6 to 12 months to show.
 
 **I wrote two posts for the same keyword. What now?** Keep the stronger one. Delete the weaker one if it has no backlinks; if it has links, move it to a new keyword.
 
