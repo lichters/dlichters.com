@@ -239,14 +239,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
    der Bereich wieder rauskommen." Nebel, Titel, Merken-Symbol und die 2 Striche gleiten zusammen nach oben weg (Klasse kweg am html, kopfScroll()
    im JS); nie bei offenem Menue oder offenem Saved, ganz oben immer da. */
 /* David 09.12. 23:2x: Kopf bleibt oben auf der Seite und scrollt mit weg (kopfFolgt2 im JS). Beim Hochscrollen poppen nur Merken und die 2 Striche als Kreise von oben herein. Kreis 45 pt wie in Davids Bild (Herz-Kreis 134 von 1179 px), Abstand zum Rand 16 pt. David 09.12. 23:3x: "an der selben bildschirm stelle wie im beispiel screenshot": dort beginnt der Kreis 55 pt unter der Bildschirmkante (165 px bei Faktor 3). Safari zeigt die Seite erst unter der Statusleiste (iOS 27 im Simulator gemessen: Seite beginnt 62 pt tiefer, safe-area-inset-top 0). Auf iPhones mit Dynamic Island liegt die Seitenkante also schon bei 59 bis 62 pt, naeher als 0 kommt der Kreis nicht (4 pt tiefer als im Bild); auf aelteren iPhones (Statusleiste 44 bis 47 pt) sitzt er 8 pt tief, damit er bei 55 pt landet. Ersetzt 23:4x durch Davids Bild aus Chrome: "der Abstand zwischen Kreis und dem Balken oben soll genauso sein, auf beiden Seiten": 16 pt unter der Leiste des Browsers, gleich dem Abstand zum Rand. */
-html.gn-auskreis #kk{visibility:hidden}
+/* David 09.12. 23:5x: "wenn man dann wieder auf das X drueckt, dann sind wieder fuer ein paar Millisekunden die Buttons nicht im Bild und springen dann erst wieder ins Bild. Aber an der Stelle muessen die Buttons ja eigentlich noch da sein." Aus dem Kreis geoeffnet bleiben beide Kreise stehen (das Menue liegt darueber); nur die Striche im Menue-Kreis sind aus, weil die Striche des Menues genau darauf sitzen und zum X werden. Beim Zuklappen erscheint der Kreis unter dem verblassenden Menue an derselben Stelle, am Ende tauschen die Striche im selben Bild. */
+html.gn-auskreis #kkm svg{visibility:hidden}
 html.gn-auskreis .gn-page .gn-menutrigger{transform:translate3d(var(--gx,0px),var(--gy,0px),0)!important}
 html.gn-auskreis .gn-page .gn-menuback{margin-left:var(--bx,0px);margin-top:var(--by,0px)}
 #kk .kr{position:fixed;top:16px;z-index:9002;width:45px;height:45px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 2px 12px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0);transform:translate3d(0,-80px,0);transition:transform .28s cubic-bezier(.32,.72,0,1)}
 #kks{left:max(16px,env(safe-area-inset-left))}#kkm{right:max(16px,env(safe-area-inset-right))}
 #kks svg{display:block;overflow:visible;width:20.6667px;height:22.6667px;fill:var(--fg)}#kkm svg{display:block;width:24px;height:24px;opacity:.8}
 html.kreise #kk .kr{transform:translate3d(0,0,0);transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
-#kk .kr:active svg{opacity:.5}html.gn-lock #kk{visibility:hidden}
+#kk .kr:active svg{opacity:.5}html.gn-lock:not(.gn-auskreis) #kk{visibility:hidden}
 
 @media (prefers-reduced-motion:reduce){#kk .kr{transition:none!important}}
 #saved:active svg,#zu:active{opacity:.5}
@@ -885,10 +886,10 @@ function menueAuf(){var g=document.querySelector('.gn-page');return R.classList.
 function kopfFolgt2(){var y=Math.max(0,window.scrollY||0),t=-Math.min(y,140),s=t?'translate3d(0,'+t+'px,0)':'',auf=menueAuf();var k=t+(auf?'a':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=auf?'':s}
 function kopfZeigen(an){var y=Math.max(0,window.scrollY||0),z=!!an&&y>60&&!svOffen&&!R.classList.contains('gn-lock');if(kWeg===!z)return;kWeg=!z;R.classList.toggle('kreise',z)}
 function kopfAuto(){kAuto=Date.now()+1500;kopfZeigen(false)}
-function kopfScroll(){var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;kopfFolgt2();
+function kopfScroll(){if(R.classList.contains('gn-auskreis'))return;var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;kopfFolgt2();
  if(y<=60||svOffen||R.classList.contains('gn-lock')||Date.now()<kAuto){kY=y;kopfZeigen(false);return}
  if(d<=-2){kY=y;kopfZeigen(true)}else if(d>=2){kY=y;kopfZeigen(false)}}
-try{new MutationObserver(function(){kT=null;kopfFolgt2();if(R.classList.contains('gn-lock'))kopfZeigen(false)}).observe(R,{attributes:true,attributeFilter:['class']})}catch(e){}
+try{new MutationObserver(function(){kT=null;kopfFolgt2();if(R.classList.contains('gn-lock')&&!R.classList.contains('gn-auskreis'))kopfZeigen(false)}).observe(R,{attributes:true,attributeFilter:['class']})}catch(e){}
 document.getElementById('kks').addEventListener('click',function(){mk.click()});kopfFolgt2();
 /* David 09.12. 23:4x: "wenn man den Menue-Button im Kreis klickt, normal ausklappt, so wie wenn man den Menuebutton oben rechts klickt. Nur, dass das X zum Wieder-Rausklicken minimal verschoben ist ..., damit es genau an der gleichen Stelle ist wie der Menuebutton im Kreis." Der Kreis-Knopf drueckt die 2 Striche des Menues; solange das Menue offen ist oder zuklappt (Klasse gn-auskreis), sitzen X und Zurueck-Pfeil mittig auf den Kreisen, die Kreise selbst sind weg. Nach dem Zuklappen kommen die Kreise wieder. */
 var gnP=gnT&&gnT.closest('.gn-page'),gnB=gnT&&gnT.querySelector('.gn-menutrigger-button'),gnZ=gnP&&gnP.querySelector('.gn-menuback');
