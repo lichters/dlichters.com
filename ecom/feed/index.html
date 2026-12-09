@@ -238,9 +238,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* David 24.11.: "wenn man nach unten scrollt ... dieser Bereich oben mit dem Nebel nicht angezeigt werden soll. Wenn man nach oben scrollt, soll
    der Bereich wieder rauskommen." Nebel, Titel, Merken-Symbol und die 2 Striche gleiten zusammen nach oben weg (Klasse kweg am html, kopfScroll()
    im JS); nie bei offenem Menue oder offenem Saved, ganz oben immer da. */
-#fx,#kopf,#saved,.gn-page .gn-menutrigger{transition:transform .3s cubic-bezier(.32,.72,0,1)}
-html.kweg #fx,html.kweg #kopf,html.kweg #saved,html.kweg .gn-page:not(.gn-open) .gn-menutrigger{transform:translate3d(0,-104px,0)}
-@media (prefers-reduced-motion:reduce){#fx,#kopf,#saved,.gn-page .gn-menutrigger{transition:none}}
+/* David 09.12. 23:2x: Kopf bleibt oben auf der Seite und scrollt mit weg (kopfFolgt2 im JS). Beim Hochscrollen poppen nur Merken und die 2 Striche als Kreise von oben herein. Kreis 45 pt wie in Davids Bild (Herz-Kreis 134 von 1179 px), Abstand zum Rand 16 pt. */
+#kk .kr{position:fixed;top:max(8px,env(safe-area-inset-top));z-index:9002;width:45px;height:45px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 2px 12px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0);transform:translate3d(0,-80px,0);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#kks{left:max(16px,env(safe-area-inset-left))}#kkm{right:max(16px,env(safe-area-inset-right))}
+#kks svg{display:block;overflow:visible;width:20.6667px;height:22.6667px;fill:var(--fg)}#kkm svg{display:block;width:24px;height:24px;opacity:.8}
+html.kreise #kk .kr{transform:translate3d(0,0,0);transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+#kk .kr:active svg{opacity:.5}html.gn-lock #kk{visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){#kk .kr{transition:none!important}}
 #saved:active svg,#zu:active{opacity:.5}
 html.gn-lock #saved,html.gn-lock #zu{visibility:hidden}
 /* Davids Skizze 09.11.: Kapitelname fett, darunter lichters, mittig. Lage aus der Skizze (3-fach). Nie Auslassungspunkte. */
@@ -327,6 +332,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&has("gn-open"))trig.clic
 <div class="navfx" id="fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header id="kopf"><h1 id="kt"></h1><a id="kn" href="https://www.instagram.com/davidlichters/">lichters</a></header>
 <button id="saved" type="button" aria-label="Saved posts"><svg class="im" viewBox="0 0 20.6667 22.6667" aria-hidden="true"><use class="o" href="#i-merken"/></svg></button>
+<div id="kk"><button id="kks" class="kr" type="button" aria-label="Saved posts"><svg viewBox="0 0 20.6667 22.6667" aria-hidden="true"><use href="#i-merken"/></svg></button><a id="kkm" class="kr" href="/ecom/" aria-label="Chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="8" x2="19" y2="8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="15" x2="19" y2="15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a></div>
 <main id="feed"><div id="sent"></div></main>
 <section id="sv" aria-label="Saved posts" aria-hidden="true">
 <div class="navfx" id="svfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -693,7 +699,13 @@ function spieleTon(el,btn,f,n,marken,basis,auto){
  ton.src=basis+f+'/'+n+'.m4a';
  ton.ontimeupdate=function(){if(spricht!==mark)return;var i=marken.length-1;while(i>0&&marken[i]>ton.currentTime+.05)i--;if(i!==letzte){letzte=i;zeige(el,i,true)}};
  ton.onended=function(){if(spricht===mark)folge(mark)};
- ton.onerror=function(){if(spricht===mark)fertigSprechen()};
+
+ /* David 09.12. 23:2x: "liest immer nur 2 Sekunden vor und bricht dann ab, bis man nochmal die Taste drueckt". Auf dem iPhone holt sich die Stimme des Geraets (der leere Satz, der sie beim ersten Tipp freigibt) kurz nach dem Start den Ton und haelt den Spieler an, ohne Ende und ohne Fehler. Haelt etwas anderes als stop() oder das Ende den Spieler in den ersten 8 s an, spielt er nach 0,4 s an derselben Stelle weiter; meldet er einen Fehler, laedt er neu und macht an der letzten Stelle weiter. Hoechstens 4-mal je Post, nie bei verdecktem Bildschirm. Der zweite Tipp lief bei David immer durch, weil der leere Satz nur beim ersten Tipp gesprochen wird. Am echten iPhone nicht gemessen. */
+ var wieder=0,zuletzt=0,tu=ton.ontimeupdate;ton.ontimeupdate=function(){if(spricht===mark&&ton.currentTime>0)zuletzt=ton.currentTime;tu.apply(this,arguments)};
+ function nochmal(){if(spricht!==mark||ton.ended||wieder>=4||document.hidden)return false;wieder++;return true}
+ ton.onpause=function(){if(ton.currentTime>8||!nochmal())return;setTimeout(function(){if(spricht===mark&&ton.paused&&!ton.ended){var q=ton.play();if(q&&q.catch)q.catch(function(){})}},400)};
+ ton.onerror=function(){if(spricht!==mark)return;if(!nochmal()){fertigSprechen();return}var t=zuletzt;ton.onloadedmetadata=function(){ton.onloadedmetadata=null;if(spricht!==mark)return;try{ton.currentTime=t}catch(e){}var q=ton.play();if(q&&q.catch)q.catch(function(){if(spricht===mark)fertigSprechen()})};try{ton.load()}catch(e){fertigSprechen()}};
+
  /* Lehnt das Geraet den Start in der Kette ab (kein Tipp hat den Spieler freigegeben), sagt die Seite, was zu tun ist. */
  var p=ton.play();if(p&&p.catch)p.catch(function(e){if(spricht===mark){fertigSprechen();if(auto&&e&&e.name==='NotAllowedError')melde('Tap the speaker to continue')}});
 }
@@ -708,7 +720,7 @@ function sprich(el,btn,auto){
  var tid=el._p.id.match(/^(\d\d-\d\d)-(\d+)$/),te=tid&&tonM[tid[1]],tm=te&&te.w&&te.w[tid[2]];
  /* Fertiger Ton nur, wenn er zu den Slides passt: je Slide genau eine Marke. Die Posts im neuen Slide-Design haben andere Slides als ihre alte Aufnahme; bis zur neuen Aufnahme liest dort die Stimme des Geraets. */
  if(tm&&tm.length===el._p.sl.length){
-  if(!auto){frei.t=1;if(!frei.s&&window.speechSynthesis&&window.SpeechSynthesisUtterance){frei.s=1;try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}}
+  if(!auto){frei.t=1;if(!frei.s&&window.speechSynthesis&&window.SpeechSynthesisUtterance){frei.s=1;try{var leer=new SpeechSynthesisUtterance(' ');leer.volume=0;speechSynthesis.speak(leer)}catch(e){}}}
   if(auto!==2)aufHoehe(el);spieleTon(el,btn,tid[1],tid[2],tm,te.b,auto);return}
  if(!auto&&!frei.t){frei.t=1;try{ton.load()}catch(e){}}
  try{ton.pause()}catch(e){}
@@ -864,12 +876,16 @@ addEventListener('scroll',nebel,{passive:true});svs.addEventListener('scroll',ne
    (Klasse kweg am html, CSS); bei jedem Scrollen nach oben (ab 2 px) sind sie sofort wieder da, in den obersten 60 px immer. Nie bei offenem Menue
    (html.gn-lock) oder offenem Saved; waehrend Listen selbst weiterscrollt (kopfAuto in aufHoehe) bleibt der Bereich stehen, die Hoehe 97,67 gilt
    fuer den sichtbaren Nebel. Gummiband am Ende der Seite zaehlt nicht als Scrollen nach oben. */
-var R=document.documentElement,kY=Math.max(0,window.scrollY||0),kWeg=false,kAuto=0;
-function kopfZeigen(an){if(kWeg===!an)return;kWeg=!an;R.classList.toggle('kweg',kWeg)}
-function kopfAuto(){kAuto=Date.now()+1500;kopfZeigen(true)}
-function kopfScroll(){var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;
- if(y<=60||svOffen||R.classList.contains('gn-lock')||Date.now()<kAuto){kY=y;kopfZeigen(true);return}
+/* David 09.12. 23:2x: "Wenn man oben ist und runterscrollt, bleiben die Ueberschrift, das Speichersymbol und das Menuesymbol einfach an der Stelle, statt mitzukommen. Nur wenn man wieder hochscrollt, sollen die beiden Symbole rauskommen ... in so einem Kreis" und 23:3x: "Die sollen aber von oben so rauspoppen." Nebel, Titel, Merken und die 2 Striche ruecken mit der Seite nach oben weg (kopfFolgt2); die Kreise (Klasse kreise am html) kommen beim Hochscrollen ab 2 px, nie in den obersten 60 px, nie bei offenem Menue oder Saved, nicht waehrend Listen selbst scrollt. Der Kreis mit den 2 Strichen fuehrt zu /ecom/ (David: das Menue klappt nur an der Stelle oben rechts passend aus). */
+var R=document.documentElement,kY=Math.max(0,window.scrollY||0),kWeg=true,kAuto=0,kT=null,gnT=document.querySelector('.gn-page .gn-menutrigger'),KOPF=[document.getElementById('fx'),document.getElementById('kopf'),mk];
+function kopfFolgt2(){var y=Math.max(0,window.scrollY||0),t=-Math.min(y,140),s=t?'translate3d(0,'+t+'px,0)':'',auf=R.classList.contains('gn-lock')||!!document.querySelector('.gn-page.gn-open');var k=t+(auf?'a':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=auf?'':s}
+function kopfZeigen(an){var y=Math.max(0,window.scrollY||0),z=!!an&&y>60&&!svOffen&&!R.classList.contains('gn-lock');if(kWeg===!z)return;kWeg=!z;R.classList.toggle('kreise',z)}
+function kopfAuto(){kAuto=Date.now()+1500;kopfZeigen(false)}
+function kopfScroll(){var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;kopfFolgt2();
+ if(y<=60||svOffen||R.classList.contains('gn-lock')||Date.now()<kAuto){kY=y;kopfZeigen(false);return}
  if(d<=-2){kY=y;kopfZeigen(true)}else if(d>=2){kY=y;kopfZeigen(false)}}
+try{new MutationObserver(function(){kT=null;kopfFolgt2();if(R.classList.contains('gn-lock'))kopfZeigen(false)}).observe(R,{attributes:true,attributeFilter:['class']})}catch(e){}
+document.getElementById('kks').addEventListener('click',function(){mk.click()});kopfFolgt2();
 addEventListener('scroll',kopfScroll,{passive:true});
 
 idxDa.then(function(){unten.observe(sent);startFeed();svSync()});
