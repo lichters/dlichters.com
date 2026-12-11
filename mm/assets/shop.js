@@ -304,7 +304,7 @@
       c.items.forEach(function (i) {
         if (istExpress(i)) return;
         var bild = i.image ? '<img src="' + esc(i.image) + '" alt="" width="72" height="72" loading="lazy">' : '';
-        // Staffelrabatt je Zeile zeigen (Kursrichter 01.12. 23:53, Ecom Lab 2025 [05:58] [13:08]): alter Preis durchgestrichen, echter darunter, Ersparnis in Dollar
+        // Staffelrabatt je Zeile zeigen (Kursrichter 01.12. 23:53, Course G 2025 [05:58] [13:08]): alter Preis durchgestrichen, echter darunter, Ersparnis in Dollar
         var alt = i.original_line_price, neu = typeof i.final_line_price === 'number' ? i.final_line_price : alt, spar = alt - neu;
         html += '<div class="posten">' + bild + '<div class="posten__text"><b>' + esc(i.product_title) + '</b>' +
           (i.variant_title ? '<small>' + esc(i.variant_title) + '</small>' : '') +
