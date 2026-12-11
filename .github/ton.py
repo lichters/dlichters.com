@@ -73,9 +73,10 @@ def main():
         m[str(n)] = marken
         with open(f"{AUS}/{f}/m.json", "w", encoding="utf-8") as h:
             json.dump(m, h, separators=(",", ":"))
-        liste = sorted(set(json_lesen(f"{AUS}/liste.json", [])) | {f})
-        with open(f"{AUS}/liste.json", "w", encoding="utf-8") as h:
-            json.dump(liste, h, separators=(",", ":"))
+        if os.environ.get("TON_OHNE_LISTE") != "1":  # parallele Laeufe je Kapitel: liste.json setzt der Live-Gang einmal
+            liste = sorted(set(json_lesen(f"{AUS}/liste.json", [])) | {f})
+            with open(f"{AUS}/liste.json", "w", encoding="utf-8") as h:
+                json.dump(liste, h, separators=(",", ":"))
         z = time.time() - t0
         gesamt_ton += jetzt
         gesamt_zeit += z
