@@ -344,7 +344,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&has("gn-open"))trig.clic
 <div id="svs"><div id="svf"><div id="svsent"></div></div></div>
 </section>
 <div id="toast" role="status"></div>
-<noscript><p style="padding:90px 24px;text-align:center"><a href="/ecom/kapitel.html">Read the Ecommerce Playbook</a></p></noscript>
+<noscript><p style="padding:90px 24px;text-align:center"><a href="/ecom/">Read the Ecommerce Playbook</a></p></noscript>
 <script>
 (function(){
 var WA='https://wa.me/4915123849907', feed=document.getElementById('feed'), sent=document.getElementById('sent'), mk=document.getElementById('saved'), toast=document.getElementById('toast');
@@ -359,17 +359,17 @@ var kt=document.getElementById('kt'), liste=[], ktText=null, ktF=0, KT={"17": "C
 /* Titel oben: Kapitel des Posts, der gerade den Bildschirm fuellt. Eine Zeile, nie Auslassungspunkte: zu lange Namen stehen gekuerzt in KURZ, kleiner wird es nur auf sehr schmalen Geraeten */
 function ktBreit(){var r=document.createRange();r.selectNodeContents(kt);return r.getBoundingClientRect().width}/* scrollWidth rundet, Safari setzte deshalb Punkte, obwohl es fast passte (Foto 09.11. 19:30) */
 function kopfTitel(t){if(t===ktText)return;ktText=t;kt.textContent=t;kt.style.fontSize='';var f=16;while(f>13.5&&ktBreit()>kt.clientWidth-1){f-=.25;kt.style.fontSize=f+'px'}}
-function kopfFolgt(){if(!liste.length)return;var y=60+(innerHeight-60)/2,a=0,b=liste.length-1;while(a<b){var m=Math.ceil((a+b)/2);if(liste[m].getBoundingClientRect().top<=y)a=m;else b=m-1}var c=String(liste[a]._p.sl[0].c||''),n=c.match(/^(\d+)\./);kopfTitel(n&&KT[n[1]]||c.replace(/^\d+\.\s*/,''))}
+function kopfFolgt(){if(!liste.length)return;var y=60+(innerHeight-60)/2,a=0,b=liste.length-1;while(a<b){var m=Math.ceil((a+b)/2);if(liste[m].getBoundingClientRect().top<=y)a=m;else b=m-1}var c=String(liste[a]._p.sl[0].c||''),n=c.match(/^(\d+)\./);kopfTitel(n&&KT[n[1]]||c.replace(/^(?:\d+\.|Chapter \d+:)\s*/,''))}
 addEventListener('scroll',function(){if(ktF)return;ktF=requestAnimationFrame(function(){ktF=0;kopfFolgt()})},{passive:true});
 addEventListener('resize',function(){var t=ktText;ktText=null;if(t!==null)kopfTitel(t)});
 
 function lesen(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
 function schreiben(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var likes=new Set(lesen('feed.likes')), saves=lesen('feed.saved');
+var likes=new Set(lesen('ecom.likes')), saves=lesen('ecom.saved');
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* David 24.11.2026 22:11: "Da, wo im grauen Text 23 Stunden hersteht, da soll 2026-11-24 stehen." Fest unter jedem Post wie 100K und 69, nicht das Datum des Posts (p.u). */
-var DATUM='2026-11-24';
+var DATUM='2026-12-10';
 function klar(s){return s.replace(/\*\*/g,'')}
 /* Slides im neuen Design (k 'n') bringen beide Texte fertig mit: v fuer die Stimme, x zum Lesen. Die Ende-Slide hat keinen Text. */
 function vorlese(sl){if(sl.k==='n')return sl.v||'';if(sl.k==='t')return [sl.t,sl.s].filter(Boolean).join('. ');return klar((sl.h?sl.h+'. ':'')+sl.t.replace(/\n/g,'. '))}
@@ -794,8 +794,8 @@ function post(p,ziel){
  /* Tipp auf den Post, der gerade eben zu Ende war (die Kette liest schon den naechsten): gemeint ist Stop, nicht noch einmal von vorn. */
  q('.tn').addEventListener('click',function(e){e.stopPropagation();q('.sp').click()});
  q('.sp').addEventListener('click',function(){if(spricht&&spricht.el!==el&&Date.now()-(el._ende||0)<600){stop();return}sprich(el,this)});
- q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else likes.delete(p.id);schreiben('feed.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop')});
- q('.bm').addEventListener('click',function(){var at=saves.indexOf(p.id),on=at<0;if(on)saves.push(p.id);else saves.splice(at,1);schreiben('feed.saved',saves);this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);svSync()});
+ q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else likes.delete(p.id);schreiben('ecom.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop')});
+ q('.bm').addEventListener('click',function(){var at=saves.indexOf(p.id),on=at<0;if(on)saves.push(p.id);else saves.splice(at,1);schreiben('ecom.saved',saves);this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);svSync()});
  function teilen(){var i=aktuell(el),u=link(p,i);if(navigator.share){navigator.share({title:p.titel,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){melde('Link copied')})}else{prompt('Copy this link',u)}}
  q('.bs').addEventListener('click',teilen);
  q('.br').addEventListener('click',teilen);
@@ -808,7 +808,7 @@ function post(p,ziel){
     zaehlt schon das Druecken, dort teilt der Timer selbst. */
  var g={x:0,y:0,weg:1,lang:0,warte:0,tz:0,tx:0,ty:0,ber:0,ti:0,mx:0,my:0};
  function halt(){clearTimeout(g.ti);g.ti=0}
- function liken(){var b=q('.bl');if(!likes.has(p.id)){likes.add(p.id);schreiben('feed.likes',Array.from(likes));b.classList.add('on');b.setAttribute('aria-pressed','true')}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ function liken(){var b=q('.bl');if(!likes.has(p.id)){likes.add(p.id);schreiben('ecom.likes',Array.from(likes));b.classList.add('on');b.setAttribute('aria-pressed','true')}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   var c=q('.c'),h=c.querySelector('.hp');if(h)h.remove();h=document.createElement('span');h.className='hp';h.innerHTML=H.g;c.appendChild(h);h.addEventListener('animationend',function(){h.remove()})}
  cr.addEventListener('touchstart',function(e){g.ber=Date.now();halt();if(e.touches.length!==1){g.weg=1;return}var f=e.touches[0];g.x=f.clientX;g.y=f.clientY;g.weg=0;g.lang=0;g.warte=0;
   g.ti=setTimeout(function(){g.ti=0;if(g.weg)return;g.lang=1;if(navigator.userActivation&&navigator.userActivation.isActive)teilen();else g.warte=1},500)},{passive:true});
