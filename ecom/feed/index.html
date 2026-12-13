@@ -292,7 +292,7 @@ html.gn-lock #saved,html.gn-lock #zu{visibility:hidden}
    "lichters" als Name darunter, links Merken und rechts die 2 Striche (unsere Symbole an den Stellen von Plus und Herz), in der Mitte der Name
    des Kapitels mit dem Pfeil nach unten (Tippen: Liste der Kapitel). Alle vier Kreise tragen den Ring von Kreis 2 seines Bildes (der erste war
    offen, das Plus ist weg). Kreise und Namen fuehren zu instagram.com/l1chters. Davids "Ja" 13.12. zu den fuenf Fragen: Titel "Chapter N";
-   der Pfeil oeffnet alle 12 Kapitel mit Nummer und Name; Merken und Menue wirken wie bisher; die Titelzeile geht beim Runterwischen mit weg;
+   der Pfeil oeffnet alle 12 Kapitel (seit 13.12. 23:3x nur "Chapter N", ohne Namen und Haken); Merken und Menue wirken wie bisher; die Titelzeile geht beim Runterwischen mit weg;
    seit David 13.12. 22:4x wieder wie am 09.12.: sie kommt beim Hochwischen nicht mit, dann kommen nur Merken und die 2 Striche als Kreise; nur im Feed, die Uebersicht /ecom bleibt.
    --ku ist ein Bildpunkt seines Bildes (Breite der Spalte / 1179). Die Unterkante des Bildes beruehrt den Ring um das Profilbild des ersten
    Posts (David 11.12.: der Ring reicht 4,1 px ueber den Post). */
@@ -317,15 +317,15 @@ html.svan .gn-page .gn-menutrigger{top:3px;right:max(0px,env(safe-area-inset-rig
 /* Kapitelwahl: Menue wie auf dem iPhone unter dem Titel, aktuelles Kapitel mit Haken */
 #kw{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10001;visibility:hidden;touch-action:none}
 #kw.an{visibility:visible}
-#kwm{position:absolute;left:50%;top:60px;width:min(320px,calc(100vw - 32px));box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 12px 44px rgba(0,0,0,.18);transform:translateX(-50%) scale(.86);transform-origin:50% 0;opacity:0;transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .18s linear}
+#kwm{position:absolute;left:50%;top:60px;width:min(250px,calc(100vw - 32px));box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 12px 44px rgba(0,0,0,.18);transform:translateX(-50%) scale(.86);transform-origin:50% 0;opacity:0;transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .18s linear}
 #kw.an #kwm{transform:translateX(-50%) scale(1);opacity:1}
-#kwm a{display:flex;align-items:center;min-height:52px;padding:8px 16px 8px 12px;box-sizing:border-box;color:#0c1014;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+#kwm a{display:flex;align-items:center;height:var(--kz,44px);padding:0 20px;box-sizing:border-box;color:#0c1014;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 #kwm a+a{box-shadow:inset 0 .5px 0 rgba(60,60,67,.2)}
 #kwm a:active{background:rgba(0,0,0,.07)}
-#kwm i{flex:none;width:22px;margin-right:8px;display:flex;justify-content:center}
-#kwm i svg{width:15px;height:15px;display:block}
+
+
 #kwm b{display:block;font-size:17px;line-height:22px;font-weight:600}
-#kwm small{display:block;font-size:13px;line-height:17px;color:rgba(60,60,67,.62)}
+
 @media (prefers-reduced-motion:reduce){#kwm{transition:opacity .15s linear;transform:translateX(-50%)}#kw.an #kwm{transform:translateX(-50%)}.gn-page .gn-menutrigger{transition:none}}
 </style>
 </head><body>
@@ -949,12 +949,14 @@ document.getElementById('kkm').addEventListener('click',function(){if(!gnB||menu
 try{if(gnP)new MutationObserver(function(){kT=null;kopfFolgt2();if(R.classList.contains('gn-auskreis')&&!menueAuf()){R.classList.remove('gn-auskreis');kopfZeigen(true)}}).observe(gnP,{attributes:true,attributeFilter:['class']})}catch(e){}
 addEventListener('scroll',kopfScroll,{passive:true});
 
-/* David 13.12.2026: Tippen auf "Chapter N" oder den Pfeil oeffnet die Liste aller Kapitel (Nummer und Name, wie /ecom), das aktuelle mit Haken;
+/* David 13.12.2026 23:3x: „Mach keine beschreibung hier. Und mach das alle 12 drauf passen, mach den haken weg der davor ist.“ Die Liste zeigt
+   nur "Chapter N", ohne Namen und ohne Haken, 250 pt breit; die Zeilen sind 44 pt hoch und werden flacher (bis 32 pt), bis alle 12 auf den
+   Bildschirm passen. Vorher (13.12.): Tippen auf "Chapter N" oder den Pfeil oeffnet die Liste aller Kapitel;
    Tippen auf ein Kapitel fuehrt an seinen Anfang (/N). Daneben tippen, Escape oder Scrollen schliesst. */
-var ktNr=0,kwOffen=false,kw=document.getElementById('kw'),kwm=document.getElementById('kwm'),HAKEN='<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M2.2 8.1l3.5 3.5L12.8 3.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function kwAuf(){if(kwOffen||!idx||!idx.length)return;kwOffen=true;kwm.textContent='';idx.forEach(function(e){var nr=parseInt(e.f,10),a=document.createElement('a'),i=document.createElement('i'),sp=document.createElement('span'),b=document.createElement('b'),sm=document.createElement('small');
- a.href='/'+nr;a.setAttribute('role','menuitem');if(nr===ktNr){a.setAttribute('aria-current','true');i.innerHTML=HAKEN}b.textContent='Chapter '+nr;sm.textContent=e.h||'';sp.appendChild(b);sp.appendChild(sm);a.appendChild(i);a.appendChild(sp);kwm.appendChild(a)});
- var r=kt.getBoundingClientRect(),o=Math.round(r.bottom+12);kwm.style.top=o+'px';kwm.style.maxHeight=Math.max(180,innerHeight-o-24)+'px';kw.setAttribute('aria-hidden','false');kw.classList.add('an');kt.setAttribute('aria-expanded','true');
+var ktNr=0,kwOffen=false,kw=document.getElementById('kw'),kwm=document.getElementById('kwm');
+function kwAuf(){if(kwOffen||!idx||!idx.length)return;kwOffen=true;kwm.textContent='';idx.forEach(function(e){var nr=parseInt(e.f,10),a=document.createElement('a'),b=document.createElement('b');
+ a.href='/'+nr;a.setAttribute('role','menuitem');if(nr===ktNr)a.setAttribute('aria-current','true');b.textContent='Chapter '+nr;a.appendChild(b);kwm.appendChild(a)});
+ var r=kt.getBoundingClientRect(),o=Math.round(r.bottom+12),frei=innerHeight-o-24;kwm.style.setProperty('--kz',Math.max(32,Math.min(44,Math.floor(frei/kwm.children.length)))+'px');kwm.style.top=o+'px';kwm.style.maxHeight=Math.max(180,frei)+'px';kw.setAttribute('aria-hidden','false');kw.classList.add('an');kt.setAttribute('aria-expanded','true');
  var c=kwm.querySelector('[aria-current]');kwm.scrollTop=c?Math.max(0,c.offsetTop-(kwm.clientHeight-c.offsetHeight)/2):0}
 function kwZu(){if(!kwOffen)return;kwOffen=false;kw.classList.remove('an');kw.setAttribute('aria-hidden','true');kt.setAttribute('aria-expanded','false')}
 kt.addEventListener('click',function(){if(kwOffen)kwZu();else kwAuf()});
