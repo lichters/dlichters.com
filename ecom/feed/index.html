@@ -928,8 +928,9 @@ function menueAuf(){var g=document.querySelector('.gn-page');return R.classList.
 /* David 13.12.2026 22:4x („fix auf /ecom genau das wo der letzte main chat unterbrochen wurde“, Ja zu den drei Fragen von 19:09): Titelzeile
    wieder wie am 09.12.: Merken, Chapter N und die 2 Striche gehen genau mit der Seite nach oben weg und kommen beim Hochwischen nicht mit;
    dann kommen nur Merken und die 2 Striche als Kreise (#kk, kopfZeigen). Die Kapitelwahl gibt es nur ganz oben. Bei offenem Saved gleiten
-   die 2 Striche weiter an ihre Stelle im Saved-Kopf (svan, 13.12.). */
-function kopfFolgt2(){var y=Math.max(0,window.scrollY||0),t=-Math.min(y,140),s=t?'translate3d(0,'+t+'px,0)':'',auf=menueAuf();var k=t+(auf?'a':'')+(svOffen?'s':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=(auf||svOffen)?'':s}
+   die 2 Striche weiter an ihre Stelle im Saved-Kopf (svan, 13.12.). Beim Nachfedern ganz oben geht die Titelzeile
+   mit der Seite nach unten wie seit 13.12. */
+function kopfFolgt2(){var yr=window.scrollY||0,y=Math.max(0,yr),t=yr<0?-yr:-Math.min(y,140),s=t?'translate3d(0,'+t+'px,0)':'',auf=menueAuf();var k=t+(auf?'a':'')+(svOffen?'s':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=(auf||svOffen)?'':s}
 function kopfZeigen(an){var y=Math.max(0,window.scrollY||0),z=!!an&&y>60&&!svOffen&&!R.classList.contains('gn-lock');if(kWeg===!z)return;kWeg=!z;R.classList.toggle('kreise',z)}
 function kopfAuto(){kAuto=Date.now()+1500;kopfZeigen(false)}
 function kopfScroll(){if(R.classList.contains('gn-auskreis'))return;var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;kopfFolgt2();
