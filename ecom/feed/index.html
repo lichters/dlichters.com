@@ -292,13 +292,13 @@ html.gn-lock #saved,html.gn-lock #zu{visibility:hidden}
    "lichters" als Name darunter, links Merken und rechts die 2 Striche (unsere Symbole an den Stellen von Plus und Herz), in der Mitte der Name
    des Kapitels mit dem Pfeil nach unten (Tippen: Liste der Kapitel). Alle vier Kreise tragen den Ring von Kreis 2 seines Bildes (der erste war
    offen, das Plus ist weg). Kreise und Namen fuehren zu instagram.com/l1chters. Davids "Ja" 13.12. zu den fuenf Fragen: Titel "Chapter N";
-   der Pfeil oeffnet alle 12 Kapitel mit Nummer und Name; Merken und Menue wirken wie bisher; die Titelzeile geht beim Runterwischen mit weg und
-   kommt beim Hochwischen zurueck wie bei Instagram (ersetzt die Kreise vom 09.12.); nur im Feed, die Uebersicht /ecom bleibt.
+   der Pfeil oeffnet alle 12 Kapitel mit Nummer und Name; Merken und Menue wirken wie bisher; die Titelzeile geht beim Runterwischen mit weg;
+   seit David 13.12. 22:4x wieder wie am 09.12.: sie kommt beim Hochwischen nicht mit, dann kommen nur Merken und die 2 Striche als Kreise; nur im Feed, die Uebersicht /ecom bleibt.
    --ku ist ein Bildpunkt seines Bildes (Breite der Spalte / 1179). Die Unterkante des Bildes beruehrt den Ring um das Profilbild des ersten
    Posts (David 11.12.: der Ring reicht 4,1 px ueber den Post). */
 :root{--ku:calc(min(100vw,560px)/1179);--kl:calc((100vw - min(100vw,560px))/2)}
 #feed{padding-top:0}
-#fx,#kk{display:none!important}
+#fx{display:none!important}
 #kopf{height:calc(var(--ku)*168);background:#fff}
 #kopf #kt{left:50%;right:auto;top:calc(var(--ku)*73);transform:translateX(-50%);width:auto;overflow:visible;font-size:calc(var(--ku)*72);line-height:1;font-weight:700;letter-spacing:0;color:#0c1014;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-user-select:none;user-select:none;outline:0}
 #kopf #kt::after{content:'';position:absolute;left:100%;top:calc(var(--ku)*26);margin-left:calc(var(--ku)*13);width:calc(var(--ku)*40);height:calc(var(--ku)*27);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAbCAYAAAAOEM1uAAAD3klEQVR4AeyWT29bRRDAZ94+J892InJBhVJS4MSp4msggbgCpSGpxAGEREVJCUX0gICopIIAQtAi+ieVeuPAge/BjSOUQMuBAyWN/fL83m5/47ppnNpJ/OxDK9Xa8f6Z2dnfzuyuHcl9/nkIOGyCHtwI1uv1feO1yReRF2Ri4tFhI9FvPus8Nl6rPT9Wm3xJpqamttv1jWAr6NtB5JRJJehCtVp9cvvkYftJkky3vBwLEi2K+JNjG62T2332BKzVavsxfFMkHEKeUx/eyNXNA3mA8ZEUfD1RRPG8iL4lIs+K6CFRfYW1H5ctn56AquoVsk07lSr9mTxy77Hrg5vjJRvAHfDqPsTnUVEZ67hx1JMIw3x3StSpu6r19fV/vOplBjOELIunrmqQucLF77JA6XSzwWmysYDTw/i8CxMklRDONhqNa4xvlp6ApnVFaxknl2g3EZptyDqQr7NAqXQnySNPW1qhOoJPixaVVPjaCCoXo1D5jnZX6QuYpumfzudLkK0wwyDNkUXUIGeBPJEkU0+h21MhcgcLVxxTEYNLmHTH55qt4Xz8RZr+9wfjXaUvoFkBeTUOxRJOr9C/iZh9xrmpMzZXRPnxvaSbyD1jR4PoH8XHOGJ+VII0g+p5511POOzEDK3uK81mczUKxSK7vIzDDEOLZEqdAPkakZzfKZKdyL3TgbO5tqbHVx5IK0fpqzS98Tv+ehYz7qnYOgjkXxXxn6nKFaBuoLMUGewkC8/2i2QbjqdEvcwxx25rTJ0jWYjkPNn53LJEv2/ZE6DN5nZdd+I/pv0Tu1+ntsUyURkH2iJ5gl+FfYy3C3DTRRQfR3cEG4scSQgW+YjI/eiK/EvbeNt4h69oB909KiCvke5PQiQXJMgGBqwvBfUEjVlydsrOJI/t/hDFC4zNoLMzRxNM0QDcOVc40ppeRbdrGQjQvNmuY1+cYSG73UTFnolgsGN0DnMm3y8k+oj2y9hPIMCFnDpjDpFzyzudOey6ysCANhvIVedjgzxLPxNRS6FF0p6gGeBeFRGLXIuaLpETucDGlgaBY+7ut9iMeknKm+WKfDmofo/eImSXoCCRVfoGZ5uPOAoZhJe4EKfZ2N/oBirmZKAJW43tBvJMfB1UzgHSQAdL+0zaT6NdohTdir0AZeDwVz6CNtnkNqQzyIsioWDM4CoAN6FdscjZ5WK8VBkqgndWTHloK+IXg+oPjP2K/Eaqv+Gn8gyRW6VfuowE0FYnStdbkX4qoqdVog9i8d9adGXIz8gA2xxra/9mjbWfNxr//wJw19+mtr7E12gBSwDsNmVEgLstU15/3wPeAgAA//+2BaevAAAABklEQVQDAEYYdkb88qSSAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat}
@@ -925,13 +925,11 @@ addEventListener('scroll',nebel,{passive:true});svs.addEventListener('scroll',ne
 /* David 09.12. 23:2x: "Wenn man oben ist und runterscrollt, bleiben die Ueberschrift, das Speichersymbol und das Menuesymbol einfach an der Stelle, statt mitzukommen. Nur wenn man wieder hochscrollt, sollen die beiden Symbole rauskommen ... in so einem Kreis" und 23:3x: "Die sollen aber von oben so rauspoppen." Nebel, Titel, Merken und die 2 Striche ruecken mit der Seite nach oben weg (kopfFolgt2); die Kreise (Klasse kreise am html) kommen beim Hochscrollen ab 2 px, nie in den obersten 60 px, nie bei offenem Menue oder Saved, nicht waehrend Listen selbst scrollt. Der Kreis mit den 2 Strichen fuehrt zu /ecom/ (David: das Menue klappt nur an der Stelle oben rechts passend aus). */
 var R=document.documentElement,kY=Math.max(0,window.scrollY||0),kWeg=true,kAuto=0,kT=null,gnT=document.querySelector('.gn-page .gn-menutrigger'),KOPF=[document.getElementById('fx'),document.getElementById('kopf'),mk];
 function menueAuf(){var g=document.querySelector('.gn-page');return R.classList.contains('gn-lock')||!!(g&&(g.classList.contains('gn-open')||g.classList.contains('gn-closing')))}
-/* David 13.12.2026: die Titelzeile (Merken, Chapter N, 2 Striche) geht beim Runterwischen genau mit der Seite nach oben weg und kommt beim Hochwischen
-   im selben Mass zurueck, wie bei Instagram; ganz oben immer da, beim Nachfedern ganz oben geht sie mit nach unten. Spruenge der Seite (Start bei
-   einem Post, Listen) aendern nichts, solange sie groesser als der Bildschirm sind. Bei offenem Menue, Saved oder offener Kapitelwahl bleibt sie stehen. */
-var kO=0,kL=Math.max(0,window.scrollY||0);
-function kopfFolgt2(){var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),yr=window.scrollY||0,y=Math.max(0,Math.min(yr,max)),d=y-kL,H=KOPF[1]?KOPF[1].offsetHeight:60,auf=menueAuf();kL=y;
- if(y<=0)kO=0;else if(!auf&&!svOffen&&!kwOffen&&Math.abs(d)<=innerHeight)kO=Math.max(-H,Math.min(0,kO-d));
- var t=yr<0?-yr:kO,s=t?'translate3d(0,'+t+'px,0)':'',k=t+(auf?'a':'')+(svOffen?'s':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=(auf||svOffen)?'':s}
+/* David 13.12.2026 22:4x („fix auf /ecom genau das wo der letzte main chat unterbrochen wurde“, Ja zu den drei Fragen von 19:09): Titelzeile
+   wieder wie am 09.12.: Merken, Chapter N und die 2 Striche gehen genau mit der Seite nach oben weg und kommen beim Hochwischen nicht mit;
+   dann kommen nur Merken und die 2 Striche als Kreise (#kk, kopfZeigen). Die Kapitelwahl gibt es nur ganz oben. Bei offenem Saved gleiten
+   die 2 Striche weiter an ihre Stelle im Saved-Kopf (svan, 13.12.). */
+function kopfFolgt2(){var y=Math.max(0,window.scrollY||0),t=-Math.min(y,140),s=t?'translate3d(0,'+t+'px,0)':'',auf=menueAuf();var k=t+(auf?'a':'')+(svOffen?'s':'');if(k===kT)return;kT=k;KOPF.forEach(function(e){if(e)e.style.transform=s});if(gnT)gnT.style.transform=(auf||svOffen)?'':s}
 function kopfZeigen(an){var y=Math.max(0,window.scrollY||0),z=!!an&&y>60&&!svOffen&&!R.classList.contains('gn-lock');if(kWeg===!z)return;kWeg=!z;R.classList.toggle('kreise',z)}
 function kopfAuto(){kAuto=Date.now()+1500;kopfZeigen(false)}
 function kopfScroll(){if(R.classList.contains('gn-auskreis'))return;var se=document.scrollingElement||R,max=Math.max(0,se.scrollHeight-innerHeight),y=Math.max(0,Math.min(window.scrollY||0,max)),d=y-kY;kopfFolgt2();
