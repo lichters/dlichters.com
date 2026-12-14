@@ -231,6 +231,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .hp svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
 @keyframes hp{0%{transform:scale(0);opacity:0}15%{transform:scale(1.2);opacity:.9}25%{transform:scale(.95)}35%{transform:scale(1)}75%{transform:scale(1);opacity:.9}100%{transform:scale(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hp{animation:hpr .8s linear both}@keyframes hpr{0%{opacity:0}20%{opacity:.9}70%{opacity:.9}100%{opacity:0}}}
+/* David 14.12.2026 10:06 (Bildschirmvideo): "Mach bei /ecom bei den slideshows auch solche punkte. Wie der abstand zu buttons und bildern ist siehst du am
+   beispiel. Bau das 1:1 nach". Gemessen an allen 573 Bildern des Videos (pt): Punkt 6, Mitte zu Mitte 10, Punktmitte 14,83 unter dem Bild, Mitte des
+   Like-Herzens 42,17 unter dem Bild (vorher 24,17, die Leiste rueckt bei Slideshows also 18 pt tiefer). In der Mitte drei grosse Punkte, daneben je einer
+   mit 4 und einer mit 2, weiter aussen keiner. Die aktive Slide bleibt in den dreien; verlaesst sie sie, gleitet die Reihe in 220 ms (ease-in-out) um
+   einen Platz und alle Punkte wachsen oder schrumpfen mit. Blau sofort beim Wechsel (auf halbem Weg des Wischens, wie die Zahl oben rechts).
+   Farben aus dem Video: blau 70,90,254, grau 213,218,227. Nur bei Posts mit mehr als einer Slide. */
+.dt{position:relative;height:calc(18.09px + var(--hl));margin-top:calc(0px - var(--hl));pointer-events:none}
+.dt i{position:absolute;left:50%;top:14.8333px;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#d5dae3;transition:transform .22s ease-in-out}
+.dt i.an{background:#465afe}
+@media (prefers-reduced-motion:reduce){.dt i{transition:none}}
+/* David 14.12.2026 10:09 (Bildschirmvideo): "Und wenn man doppelt klickt auf einen post soll die like animation so sein. Also wo man klickt emtsteht auch
+   das herz". Das Herz (.hf) haengt am Post, damit es mitscrollt und ueber Bild, Kopf und Leiste fliegen kann; Ablauf in herzFlug() im JS. */
+.p{position:relative}
+.hf{position:absolute;z-index:6;pointer-events:none;will-change:transform,opacity}
+.hf svg{display:block;width:100%;height:100%;overflow:visible}
 /* David 09.11.: Merken-Symbol oben links, gleiche Hoehe und gleicher Randabstand wie die 2 Striche rechts. Tippen schiebt Saved herein (dieselbe Seite, seit 11.11. ohne eigene Adresse), das Symbol wird nie schwarz.
    Seit 24.11. dasselbe neue Merken-Symbol wie in der Leiste (Bild 1), Mitte wie bisher. */
 #saved{position:fixed;top:2.5px;left:max(0px,calc(env(safe-area-inset-left) - 16px));z-index:9001;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
@@ -701,7 +716,11 @@ function kurzId(id){var m=String(id).match(/^(\d\d)-(\d\d)-(\d+)$/),k=0;if(!m)re
 function vonKurz(n,j){var p=(n<10?'0':'')+n,k=j-1;if(!(k>=0))return null;for(var i=0;i<idx.length;i++){var e=idx[i];if(e.f.slice(0,2)!==p)continue;if(k<e.n)return e.f+'-'+k;k-=e.n}return null}
 function link(p,i){var k=kurzId(p.id);return k?location.origin+k+(i?'?s='+(i+1):''):FEED+'?p='+p.id+(i?'&s='+(i+1):'')}
 function aktuell(el){var cr=el.querySelector('.cr');if(!cr||!cr.clientWidth||!cr.firstChild)return +el.dataset.i||0;return Math.max(0,Math.min(el._p.sl.length-1,Math.round(cr.scrollLeft/cr.clientWidth)))}
-function pille(el,i){var n=el._p.sl.length,x=el.querySelector('.pl');if(x)x.textContent=(i+1)+'/'+n;var l=el.querySelector('.pf.l'),r=el.querySelector('.pf.r');if(l){l.hidden=i===0;r.hidden=i===n-1}}
+function pille(el,i){var n=el._p.sl.length,x=el.querySelector('.pl');if(x)x.textContent=(i+1)+'/'+n;var l=el.querySelector('.pf.l'),r=el.querySelector('.pf.r');if(l){l.hidden=i===0;r.hidden=i===n-1}punkte(el,i)}
+/* Punkte wie im Video vom 14.12. (CSS .dt): w ist der erste der drei grossen Punkte. Groesse 6 pt minus 2 pt je Platz Abstand zu den dreien. */
+function punkte(el,i){var d=el._dt;if(!d||!d.length||el._dti===i)return;el._dti=i;var n=d.length,m=Math.min(3,n),w=el._dw||0,k,e;
+ if(i<w)w=i;else if(i>w+m-1)w=i-m+1;el._dw=w;
+ for(k=0;k<n;k++){e=k<w?w-k:k>w+m-1?k-w-m+1:0;d[k].style.transform='translateX('+(k-w-(m-1)/2)*10+'px) scale('+Math.max(0,6-2*e)/6+')';d[k].className=k===i?'an':''}}
 /* David 10.11.: "bei automatischen scrollen die zahl oben rechts nicht flackert". Gleitet eine Slide von selbst (Speak, Pfeile), zeigt der Zaehler sofort das Ziel. Frueher stellte ihn das Scroll-Ereignis auf halbem Weg noch einmal auf die alte Zahl zurueck: neu, alt, neu. _ziel haelt ihn fest, bis das Gleiten 250 ms steht oder ein Finger die Slides selbst zur Seite schiebt; danach zaehlt er wieder mit der Stelle. */
 function zielFrei(el,nach){clearTimeout(el._zt);if(el._ziel==null)return;el._ziel=null;if(nach)pille(el,aktuell(el))}
 function zielWarte(el,ms){clearTimeout(el._zt);el._zt=setTimeout(function(){zielFrei(el,true)},ms)}
@@ -820,17 +839,59 @@ function kuerzen(el){var c=el.querySelector('.cap'),ct=c.querySelector('.ct'),t=
 function aufklappen(el){var c=el.querySelector('.cap');if(!c.classList.contains('zu'))return;c._auf=1;c.querySelector('.ct').textContent=el._p.titel;c.classList.remove('zu');c.classList.add('auf');c.removeChild(c.querySelector('.more'))}
 addEventListener('resize',function(){var w=Math.max(0,(feed.clientWidth||innerWidth)-24);if(w===capW)return;capW=w;liste.concat(Object.keys(svEl).map(function(k){return svEl[k]})).forEach(kuerzen)});
 
+/* David 14.12.2026 10:09 (Bildschirmvideo): "Und wenn man doppelt klickt auf einen post soll die like animation so sein. Also wo man klickt emtsteht auch
+   das herz". Gemessen an allen 10 Herzen des Videos, 60 Bilder je Sekunde, Zahlen in pt:
+   - Das Herz entsteht an der Tippstelle, waechst in 150 ms auf das Vierfache des Like-Symbols und steigt dabei in 230 ms um 70 pt.
+   - Es kippt dabei nach links, je Herz zufaellig 5 bis 50 Grad (im Video 6 bis 50), und ist nach 300 ms wieder gerade und 2,4-fach.
+   - Ab 300 ms fliegt es in 270 ms auf einer leichten Kurve genau auf das Like-Symbol und schrumpft auf dessen Groesse. Im Flug neigt es sich nach
+     rechts, 0,1 Grad je pt seitlichen Weges (im Video bis 33 Grad).
+   - Farbe je Herz zufaellig, Verlauf in zufaelliger Richtung: Orange-Rot (6 von 10 im Video), Pink (2), Lila (2); Farben aus dem Video.
+   - Kurz vor der Landung blendet der Umriss aus. Gelandet bleibt der Verlauf 330 ms auf dem Symbol und blendet in 330 ms ins Like-Rot darunter.
+   Tabellen: s Groesse (1 = Like-Symbol), h Steigen (Anteil von 70 pt), k Kippen (Anteil des Winkels), fx und fy Flugweg (Anteil ab 300 ms),
+   r Neigung im Flug (Anteil), alle im Abstand von 1/60 s. */
+var HF={n:0,
+ f:[['#ff140b','#ff4c00','#fe7d00'],['#ff140b','#ff4c00','#fe7d00'],['#ff140b','#ff4c00','#fe7d00'],['#ff004f','#fe006e','#f6008a'],['#9817d9','#c600aa','#f00084']],
+ s:[.5,1.68,2.16,2.56,2.92,3.24,3.52,3.76,3.92,4,4,3.96,3.84,3.64,3.44,3.16,2.88,2.6,2.36,2.18,2,1.84,1.72,1.6,1.48,1.38,1.28,1.24,1.16,1.12,1.08,1.06,1.04,1.02,1],
+ h:[0,.165,.3,.43,.54,.645,.736,.81,.87,.91,.95,.97,.987,.997,1,.996,.992,.985,.977],
+ k:[-.5,-.44,-.2,.03,.26,.48,.71,.84,.96,1,.96,.78,.6,.46,.32,.18,.14,.1,.06,.03,0],
+ fx:[0,.042,.157,.291,.414,.53,.63,.72,.791,.851,.896,.931,.956,.975,.987,.996,1.001,1.004,1.006,1.007,1.006,1.005,1.004,1.003,1.002,1.001,1],
+ fy:[0,.009,.076,.187,.303,.424,.534,.635,.721,.791,.849,.894,.928,.954,.972,.986,.995,1,1.004,1.005,1.006,1.006,1.005,1.004,1.003,1.002,1],
+ r:[0,-.25,-.17,.13,.5,.77,.97,.93,.77,.57,.3,.17,.03,0]};
+function herzFlug(el,b,x,y,fertig){
+ var sv=b.querySelector('svg'),r=sv.getBoundingClientRect(),e=el.getBoundingClientRect(),w=r.width,hh=r.height;
+ if(!w||!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){fertig();return}
+ var ex=r.left+w/2-e.left,ey=r.top+hh/2-e.top;
+ if(x==null){var c=el.querySelector('.c').getBoundingClientRect();x=c.left+c.width/2;y=c.top+c.height/2}
+ var sx=x-e.left-ex,sy=y-e.top-ey,A=-(5+45*Math.random()),B=.1*sx,py=sy-70*HF.h[18],
+  f=HF.f[Math.floor(Math.random()*HF.f.length)],id='hfv'+(++HF.n),G=Math.round(Math.random()*360),D=1230,kf=[],i,j,X,Y,R;
+ var h=document.createElement('span');h.className='hf';
+ h.style.cssText='left:'+(ex-w/2)+'px;top:'+(ey-hh/2)+'px;width:'+w+'px;height:'+hh+'px';
+ h.innerHTML='<svg viewBox="0 0 25.3333 23.0" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientTransform="rotate('+G+' .5 .5)"><stop offset="0" stop-color="'+f[0]+'"/><stop offset=".5" stop-color="'+f[1]+'"/><stop offset="1" stop-color="'+f[2]+'"/></linearGradient></defs><use href="#i-herz-v" fill="url(#'+id+')"/></svg>';
+ for(i=0;i<=44;i++){
+  if(i<=18){X=sx;Y=sy-70*HF.h[i]}else{j=Math.min(i-18,HF.fx.length-1);X=sx-sx*HF.fx[j];Y=py-py*HF.fy[j]}
+  R=A*(HF.k[i]||0)+(i>18?B*(HF.r[i-18]||0):0);
+  kf.push({offset:i*1000/60/D,opacity:i?1:.5,transform:'translate('+X.toFixed(2)+'px,'+Y.toFixed(2)+'px) rotate('+R.toFixed(2)+'deg) scale('+HF.s[Math.min(i,HF.s.length-1)]+')'})}
+ kf.push({offset:897/D,opacity:1,transform:'translate(0px,0px) rotate(0deg) scale(1)'});
+ kf.push({offset:1,opacity:0,transform:'translate(0px,0px) rotate(0deg) scale(1)'});
+ (el._hf||(el._hf=[])).push(h);el.appendChild(h);
+ var o=b.querySelector('.o');
+ h._t=[setTimeout(function(){if(!b.classList.contains('on')&&o&&o.animate)h._oa=o.animate([{opacity:1},{opacity:0}],{duration:80,fill:'forwards'})},480),
+  setTimeout(function(){if(h._oa){h._oa.cancel();h._oa=null}fertig()},567)];
+ h.animate(kf,{duration:D,easing:'linear',fill:'both'}).onfinish=function(){herzWeg(el,h)}}
+function herzWeg(el,h){(h._t||[]).forEach(clearTimeout);if(h._oa){h._oa.cancel();h._oa=null}h.remove();if(el._hf)el._hf=el._hf.filter(function(x){return x!==h})}
+
 function post(p,ziel){
  var el=document.createElement('article');el.className='p';el._p=p;el.dataset.i=p.start||0;
  var ig='https://www.instagram.com/l1chters',an=likes.has(p.id),gm=saves.indexOf(p.id)>=0,dt=DATUM;
  /* Kopf wie die untere Zeile in Davids Bild 1: Profilbild, Name, darunter Note und Listen (startet das Vorlesen), rechts Folgen-Symbol und 2 Striche. Profilbild, Name und der ganze rechte Bereich fuehren zu Davids Instagram. */
  el.innerHTML='<header class="ph"><a class="av" href="'+ig+'" aria-label="lichters on Instagram"><img src="'+BASIS+'a.jpg" alt="" width="32" height="32" decoding="sync">'+H.r+'</a><a class="nm" href="'+ig+'">lichters'+H.v+'</a><button class="sp" type="button" aria-pressed="false">'+H.n+'<span>lichters &middot; AI audio</span></button><a class="rt" href="'+ig+'" aria-label="Follow lichters on Instagram">'+H.f+H.k+'</a></header>'+
  '<div class="c"><div class="cr" tabindex="0" aria-label="'+esc(p.titel)+'"></div><span class="pl"></span><button class="tn" type="button" aria-label="Play audio" aria-pressed="false">'+H.t+'</button><button class="pf l" type="button" aria-label="Previous slide">&#8249;</button><button class="pf r" type="button" aria-label="Next slide">&#8250;</button></div>'+
+ (p.sl.length>1?'<div class="dt" aria-hidden="true">'+new Array(p.sl.length+1).join('<i></i>')+'</div>':'')+
  /* Leiste wie Bild 1: Herz mit "100K", Sprechblase (Frage an David, frueher der Kreis mit i), Repost und Papierflieger (beide teilen) mit "69", rechts Merken */
  '<div class="ic"><button class="bl'+(an?' on':'')+'" type="button" aria-label="Like" aria-pressed="'+an+'">'+H.l+'</button><span class="zl" aria-hidden="true">100K</span><a class="bi" href="'+WA+'" aria-label="Ask David about this slide on WhatsApp">'+H.i+'</a><button class="br" type="button" aria-label="Share">'+H.p+'</button><button class="bs" type="button" aria-label="Share">'+H.s+'</button><span class="zs" aria-hidden="true">69</span><button class="bm'+(gm?' on':'')+'" type="button" aria-label="Save" aria-pressed="'+gm+'">'+H.m+'</button></div>'+
  '<div class="cap"><a class="cn" href="'+ig+'">lichters</a> <span class="ct"></span> <button class="more" type="button">more</button></div>'+
  '<time class="tm" datetime="'+dt+'">'+dt+'</time>';
- kuerzen(el);
+ kuerzen(el);el._dt=el.querySelectorAll('.dt i');
  var cr=el.querySelector('.cr'),q=function(s){return el.querySelector(s)},t=0;
  cr.addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var a=aktuell(el);if(el._ziel!=null){zielWarte(el,250);if(a!==el._ziel)return}pille(el,a)})},{passive:true});
  /* Schiebt der Finger (oder Rad, Pfeiltaste) die Slides selbst zur Seite, gilt sofort wieder die echte Stelle. Ein Finger, der nur die Seite hoch oder runter schiebt, laesst den Zaehler in Ruhe. */
@@ -842,7 +903,7 @@ function post(p,ziel){
  /* Tipp auf den Post, der gerade eben zu Ende war (die Kette liest schon den naechsten): gemeint ist Stop, nicht noch einmal von vorn. */
  q('.tn').addEventListener('click',function(e){e.stopPropagation();q('.sp').click()});
  q('.sp').addEventListener('click',function(){if(spricht&&spricht.el!==el&&Date.now()-(el._ende||0)<600){stop();return}sprich(el,this)});
- q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else likes.delete(p.id);schreiben('ecom.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop')});
+ q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else{likes.delete(p.id);(el._hf||[]).slice().forEach(function(h){herzWeg(el,h)})}schreiben('ecom.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop')});
  q('.bm').addEventListener('click',function(){var at=saves.indexOf(p.id),on=at<0;if(on)saves.push(p.id);else saves.splice(at,1);schreiben('ecom.saved',saves);this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);svSync()});
  function teilen(){var i=aktuell(el),u=link(p,i);if(navigator.share){navigator.share({title:p.titel,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){melde('Link copied')})}else{prompt('Copy this link',u)}}
  q('.bs').addEventListener('click',teilen);
@@ -856,17 +917,18 @@ function post(p,ziel){
     zaehlt schon das Druecken, dort teilt der Timer selbst. */
  var g={x:0,y:0,weg:1,lang:0,warte:0,tz:0,tx:0,ty:0,ber:0,ti:0,mx:0,my:0};
  function halt(){clearTimeout(g.ti);g.ti=0}
- function liken(){var b=q('.bl');if(!likes.has(p.id)){likes.add(p.id);schreiben('ecom.likes',Array.from(likes));b.classList.add('on');b.setAttribute('aria-pressed','true')}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  var c=q('.c'),h=c.querySelector('.hp');if(h)h.remove();h=document.createElement('span');h.className='hp';h.innerHTML=H.g;c.appendChild(h);h.addEventListener('animationend',function(){h.remove()})}
+ /* Doppeltipp likt an der Tippstelle (David 14.12., herzFlug); das Like-Symbol wird erst rot, wenn das Herz darauf landet. */
+ function liken(x,y){var b=q('.bl');if(!likes.has(p.id)){likes.add(p.id);schreiben('ecom.likes',Array.from(likes))}
+  herzFlug(el,b,x,y,function(){if(likes.has(p.id)){b.classList.add('on');b.setAttribute('aria-pressed','true')}})}
  cr.addEventListener('touchstart',function(e){g.ber=Date.now();halt();if(e.touches.length!==1){g.weg=1;return}var f=e.touches[0];g.x=f.clientX;g.y=f.clientY;g.weg=0;g.lang=0;g.warte=0;
   g.ti=setTimeout(function(){g.ti=0;if(g.weg)return;g.lang=1;if(navigator.userActivation&&navigator.userActivation.isActive)teilen();else g.warte=1},500)},{passive:true});
  cr.addEventListener('touchmove',function(e){var f=e.touches[0];if(f&&!g.weg&&(Math.abs(f.clientX-g.x)>8||Math.abs(f.clientY-g.y)>8)){g.weg=1;halt()}},{passive:true});
  cr.addEventListener('touchend',function(e){g.ber=Date.now();halt();if(g.weg)return;g.weg=1;
   if(g.lang){if(g.warte){g.warte=0;teilen()}if(e.cancelable)e.preventDefault();return}
-  var jetzt=Date.now();if(jetzt-g.tz<350&&Math.abs(g.x-g.tx)<40&&Math.abs(g.y-g.ty)<40){g.tz=0;liken();if(e.cancelable)e.preventDefault()}else{g.tz=jetzt;g.tx=g.x;g.ty=g.y}},{passive:false});
+  var jetzt=Date.now();if(jetzt-g.tz<350&&Math.abs(g.x-g.tx)<40&&Math.abs(g.y-g.ty)<40){g.tz=0;liken(g.x,g.y);if(e.cancelable)e.preventDefault()}else{g.tz=jetzt;g.tx=g.x;g.ty=g.y}},{passive:false});
  cr.addEventListener('touchcancel',function(){g.weg=1;halt()},{passive:true});
  /* Nach einer Beruehrung schickt das Handy nachgemachte Mausereignisse hinterher, die zaehlen hier nicht. */
- cr.addEventListener('dblclick',function(){if(Date.now()-g.ber>1000)liken()});
+ cr.addEventListener('dblclick',function(e){if(Date.now()-g.ber>1000)liken(e.clientX,e.clientY)});
  cr.addEventListener('mousedown',function(e){if(e.button||Date.now()-g.ber<1000)return;g.mx=e.clientX;g.my=e.clientY;halt();g.ti=setTimeout(function(){g.ti=0;teilen()},500)});
  cr.addEventListener('mousemove',function(e){if(g.ti&&(Math.abs(e.clientX-g.mx)>8||Math.abs(e.clientY-g.my)>8))halt()});
  cr.addEventListener('mouseup',function(){if(Date.now()-g.ber>1000)halt()});cr.addEventListener('mouseleave',function(){if(Date.now()-g.ber>1000)halt()});
