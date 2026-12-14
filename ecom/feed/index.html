@@ -620,6 +620,13 @@ function slideNeu(sl, basis) {
     return a + '</div></div></div>';
   }
 
+  if (y === 'chart') {
+    /* David 14.12.2026: "Mach ein graph für /ecom wo man sieht ab wann es abflacht". Die Grafik steht als fertiges SVG in sl.g, Fußnote in sl.f. */
+    a = KASTEN + WEISS + INNEN + kopfBlock() + '<div style="margin-top: 2cqw">' + String(sl.g || '') + '</div>';
+    if (sl.f) a += '<p style="margin: 1.8cqw 0 0; font-size: 3.1cqw; line-height: 1.3; font-weight: 600; color: #6E6E73">' + klar(sl.f) + '</p>';
+    return a + '</div></div>';
+  }
+
   if (y === 'steps') {
     a = KASTEN + WEISS + INNEN + kopfBlock() + '<div style="display: flex; flex-direction: column; margin-top: 3.4cqw">';
     liste = sl.st || [];
