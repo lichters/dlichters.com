@@ -213,8 +213,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* Zahlen wie in Bild 1, fest (David 24.11.: "100k und 69 laesst du auf jeden Fall drin"), aendern sich beim Liken nicht. Tinte "100K" x 42 bis 74,67, "69" 198 bis 214,33, Grundlinie 29. */
 .zl,.zs{position:absolute;top:15.6133px;font-size:13.75px;line-height:17px;font-weight:600;letter-spacing:0;color:#0c1014;white-space:nowrap;pointer-events:none}
 .zl{left:41.3px}.zs{left:197.3px}
-.bl.pop svg{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:scale(.72)}100%{transform:scale(1)}}
 /* Bildunterschrift: "lichters" halbfett, dahinter der Titel des Posts, eine Zeile. Passt sie nicht: nach dem letzten ganz passenden Wort "..."
    und ein graues "more" (kuerzen() im JS); Tipp darauf klappt den ganzen Titel auf. Grundlinie 61 pt, Tinte ab 12,67 pt. */
 .cap{margin:7.06px 12px 0;font-size:13.9px;line-height:18px;word-spacing:.2px;letter-spacing:0;color:#0c1014;white-space:nowrap;overflow:hidden}
@@ -246,6 +244,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .p{position:relative}
 .hf{position:absolute;z-index:6;pointer-events:none;will-change:transform,opacity}
 .hf svg{display:block;width:100%;height:100%;overflow:visible}
+/* David 15.12.2026 16:40 (Bildschirmvideo 14.12. 15:07): "Hast die like und speicher animation noch nicht für /ecom übernommen". Tipp auf das
+   Like-Symbol: aus dem Symbol steigt ein Herz im Verlauf (.hv) und faellt darauf zurueck, der Umriss (.hu) waechst dabei und blendet aus;
+   Ablauf und Messwerte in herzTipp() im JS. Beide liegen genau auf dem Symbol (.ht haengt wie .hf am Post). Drehpunkt des Herzens ist sein
+   Schwerpunkt (49,98 % / 43,57 % des Symbolfelds): im Video bleibt der beim Kippen stehen. */
+.ht svg{position:absolute;left:0;top:0}
+.ht .hu{fill:#0c1014}
+.ht .hv{transform-origin:49.98% 43.57%}
+/* Tipp auf Merken, dasselbe Video: unten ueber der Slide faehrt ein Balken herein (.sb), unten rechts am Bildschirm poppt ein Vorschaubild
+   des Posts auf (.vb); Ablauf in merkZeig() im JS. Aus dem Video (pt): Balken 43 hoch, #eeeff4, darunter eine Linie #e3e6ea (2 Bildpunkte
+   bei 3-fach, hier 1 Bildpunkt, der zweite ist die Linie unter der Slide), Schrift 14 halbfett #3f53f7, Tinte beginnt 15,67 vom linken
+   Rand und steht mittig. Der Schatten des Knopfs (1 px in der Farbe der Linie, sonst abgeschnitten) fuellt die Zeile, die bei krummem
+   Zoom zwischen Knopf und Rand offen bliebe. Der Balken liegt ueber dem Tonknopf wie im Video ueber dem Lautsprecher. Vorschaubild
+   44 x 44, Ecken 6,67, weicher Schatten (rund 5 % dunkler am Rand, 10 pt weit), Mitte 85,3 vom rechten Rand der Spalte; im
+   Videoausschnitt endet es 9,33 ueber der Unterkante. */
+.sb{position:absolute;left:0;right:0;bottom:0;z-index:4;height:calc(43px + var(--hl));overflow:hidden;pointer-events:none}
+.sb button{display:block;width:100%;height:100%;padding:0 15px;border-bottom:var(--hl) solid #e3e6ea;background:#eeeff4;box-shadow:0 1px 0 #e3e6ea;color:#3f53f7;font-size:14px;line-height:43px;font-weight:600;letter-spacing:0;text-align:left;white-space:nowrap;pointer-events:auto;will-change:transform}
+.vb{position:fixed;right:63.33px;right:calc(max(0px,(100% - 560px)/2) + 63.33px);bottom:9.33px;z-index:9150;width:44px;height:44px;border-radius:6.67px;background:#fff 50% 50%/cover no-repeat;box-shadow:0 0 24px rgba(0,0,0,.12);pointer-events:none;will-change:transform,opacity}
 /* David 09.11.: Merken-Symbol oben links, gleiche Hoehe und gleicher Randabstand wie die 2 Striche rechts. Tippen schiebt Saved herein (dieselbe Seite, seit 11.11. ohne eigene Adresse), das Symbol wird nie schwarz.
    Seit 24.11. dasselbe neue Merken-Symbol wie in der Leiste (Bild 1), Mitte wie bisher. */
 #saved{position:fixed;top:2.5px;left:max(0px,calc(env(safe-area-inset-left) - 16px));z-index:9001;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
@@ -885,7 +900,77 @@ function herzFlug(el,b,x,y,fertig){
  h._t=[setTimeout(function(){if(!b.classList.contains('on')&&o&&o.animate)h._oa=o.animate([{opacity:1},{opacity:0}],{duration:80,fill:'forwards'})},480),
   setTimeout(function(){if(h._oa){h._oa.cancel();h._oa=null}fertig()},567)];
  h.animate(kf,{duration:D,easing:'linear',fill:'both'}).onfinish=function(){herzWeg(el,h)}}
-function herzWeg(el,h){(h._t||[]).forEach(clearTimeout);if(h._oa){h._oa.cancel();h._oa=null}h.remove();if(el._hf)el._hf=el._hf.filter(function(x){return x!==h})}
+function herzWeg(el,h){(h._t||[]).forEach(clearTimeout);(h._an||[]).forEach(function(a){a.cancel()});if(h._oa){h._oa.cancel();h._oa=null}h.remove();if(el._hf)el._hf=el._hf.filter(function(x){return x!==h})}
+
+/* David 15.12.2026 16:40: "Hast die like und speicher animation noch nicht für /ecom übernommen". Vorlage: sein Bildschirmvideo vom 14.12. 15:07
+   (Instagram, 193 Bilder, 60 je Sekunde, 3-fach), Bild fuer Bild gemessen. Zahlen in pt, Zeit ab dem ersten Bild, in dem der Tipp wirkt.
+   Tipp auf das Like-Symbol (Bilder 129 bis 192):
+   - Der Umriss springt sofort auf 0,72, waechst in 133 ms auf 1,06 und steht nach 250 ms wieder bei 1; von 150 bis 350 ms blendet er aus.
+   - Aus dem Symbol steigt senkrecht ein Herz im Verlauf (oben #ff1109, Mitte #fe4f00, unten #fe9b02, der Verlauf kippt mit): im ersten Bild
+     9,5 hoeher, 0,53-fach und 20 % deckend, nach 83 ms voll deckend und 2,02-fach, Gipfel nach 150 ms 81,8 ueber dem Symbol. Es kippt dabei
+     von +13 Grad auf -18,5 Grad (83 ms) und steht nach 233 ms gerade.
+   - Von 150 bis 450 ms faellt es zurueck auf das Symbol und schrumpft auf dessen Groesse, federt 0,6 nach unten (0,99-fach) und ruht ab 700 ms.
+   - Der Verlauf bleibt bis 840 ms und blendet dann ins Like-Rot darunter; das Video endet bei 1050 ms mit 79 % davon, hochgerechnet 265 ms.
+   - Die Zahl springt im ersten Bild um 1, ohne Uebergang. Hier bleibt "100K" fest (David 24.11.).
+   Entliken zeigt das Video nicht, das bleibt wie bisher sofort. Tabellen im Abstand von 1/60 s: y Hoehe (minus = hoeher), s Groesse
+   (1 = Symbol), k Kippen in Grad, d Deckkraft, u Groesse des Umrisses. Das rote Symbol darunter erscheint erst, wenn das Herz ruht. */
+var HT={y:[-9.5,-23.2,-39.2,-52.1,-62.5,-70,-75.2,-78.8,-81.2,-81.8,-77.9,-70.9,-62.5,-53.5,-45,-36.8,-29.9,-23.5,-18.1,-13.8,-10.2,-7.3,-5.1,-3.4,-2.2,-1.2,-.5,0,.2,.4,.5,.6,.5,.5,.4,.3,.3,.2,.1,.1,.1,.1,0],
+ s:[.534,.963,1.362,1.678,1.917,2.018,2.018,2.018,2.018,2.005,1.946,1.856,1.751,1.64,1.536,1.438,1.355,1.281,1.219,1.167,1.123,1.086,1.061,1.041,1.025,1.015,1.006,1,.998,.998,.991,.991,.991,.994,.998,1],
+ k:[13,6.5,-2.5,-10.5,-16,-18.5,-14.5,-10,-6.75,-5.5,-4.25,-3.5,-2,-1.5,0],
+ d:[.2,.36,.54,.69,.83,1],
+ u:[.72,.77,.81,.87,.92,.97,1,1.03,1.055,1.06,1.06,1.05,1.035,1.025,1.012,1]};
+function herzTipp(el,b){
+ var sv=b.querySelector('svg'),v=b.querySelector('.v'),r=sv.getBoundingClientRect(),e=el.getBoundingClientRect(),w=r.width;
+ if(!w||!el.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var id='hfv'+(++HF.n),B='viewBox="0 0 25.3333 23.0" aria-hidden="true"',D=1105,F=1000/60,kf=[],ku=[],i,h=document.createElement('span');
+ h.className='hf ht';h.style.cssText='left:'+(r.left-e.left)+'px;top:'+(r.top-e.top)+'px;width:'+w+'px;height:'+r.height+'px';
+ h.innerHTML='<svg class="hu" '+B+'><use href="#i-herz"/></svg><svg class="hv" '+B+'><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1109"/><stop offset=".5" stop-color="#fe4f00"/><stop offset="1" stop-color="#fe9b02"/></linearGradient></defs><use href="#i-herz-v" fill="url(#'+id+')"/></svg>';
+ for(i=0;i<HT.y.length;i++)kf.push({offset:i*F/D,opacity:i<HT.d.length?HT.d[i]:1,transform:'translate(0px,'+HT.y[i]+'px) rotate('+(HT.k[i]||0)+'deg) scale('+(i<HT.s.length?HT.s[i]:1)+')'});
+ kf.push({offset:840/D,opacity:1,transform:'translate(0px,0px) rotate(0deg) scale(1)'});
+ kf.push({offset:1,opacity:0,transform:'translate(0px,0px) rotate(0deg) scale(1)'});
+ for(i=0;i<22;i++)ku.push({offset:i/21,opacity:i<10?1:(21-i)/12,transform:'scale('+(i<HT.u.length?HT.u[i]:1)+')'});
+ (el._hf||(el._hf=[])).push(h);el.appendChild(h);
+ h._an=[h.firstChild.animate(ku,{duration:350,easing:'linear',fill:'both'})];
+ if(v&&v.animate)h._an.push(v.animate([{opacity:0},{opacity:0}],{duration:700}));
+ h.lastChild.animate(kf,{duration:D,easing:'linear',fill:'both'}).onfinish=function(){herzWeg(el,h)}}
+
+/* Tipp auf Merken, dasselbe Video (Bilder 0 bis 60), Zeit ab dem Tipp:
+   - Das Symbol ist im naechsten Bild schwarz gefuellt, ohne Wachsen oder Federn (wie bisher).
+   - Der Balken schiebt als Ganzes von unten ueber die Slide, abgeschnitten an ihrer Unterkante: Hoehe je Bild 1,7 / 3 / 6,3 / 9,7 / 13,7 /
+     19,7 / 23,7 / 29,7 / 33,7 / 37,7 / 40,3 / 42,3 / 42,7 / 43. Das ist ease-in-out ueber 235 ms (angepasst, groesste Abweichung 0,7).
+     Er heisst wie im Video "Save to collection" (David 15.12. 09:07 zu einer anderen Vorlage: nichts daran aendern). Sammlungen gibt
+     es hier nicht, darum oeffnet ein Tipp unsere Liste (Saved). Am Ende des Videos (3,2 s) steht der Balken noch; wie lange er bleibt, zeigt es nicht: hier 4 s, dann faehrt
+     er spiegelbildlich weg.
+   - Das Vorschaubild waechst aus seiner Mitte von 0,38 auf 1,06 (200 bis 250 ms) und sitzt nach 383 ms bei 1; Deckkraft 12 % im ersten
+     Bild, 100 % nach 150 ms. Ab 708 ms faellt es nach unten weg, Weg 0,7 x Bilder hoch 2, und schrumpft je pt Weg um 0,84 %. David 15.12.
+     17:36: "Wo das video unten abgeschnitten ist übrigens der bildschirm rand". Es faellt also unten aus dem Bildschirm, hier genauso;
+     darum sitzt es 9,33 ueber dem Fensterrand ohne Zuschlag fuer die Leiste des Handys (wie im Video liegt es in deren Zone). Es zeigt das Foto der ersten Slide.
+   Entmerken zeigt das Video nicht: das Symbol ist sofort leer, der Balken faehrt von seiner Stelle aus weg, das Vorschaubild verschwindet.
+   Wer weniger Bewegung eingestellt hat, sieht Balken und Bild nur ein- und ausblenden. VB.s Groesse und VB.d Deckkraft im Abstand von 1/60 s. */
+var VB={el:null,s:[.382,.496,.603,.703,.786,.855,.909,.955,1,1.023,1.038,1.053,1.061,1.061,1.061,1.061,1.053,1.046,1.046,1.038,1.031,1.023,1.016,1],d:[.12,.29,.49,.62,.73,.82,.89,.95,.98,1]};
+function merkZeig(el){
+ var c=el.querySelector('.c'),ru=matchMedia('(prefers-reduced-motion:reduce)').matches,E=ru?100:235,D=4000+E,F=1000/60,kf=[],i;
+ merkWeg(el,1);
+ if(!c||!c.animate)return;
+ var s=document.createElement('div'),k=document.createElement('button');
+ s.className='sb';k.type='button';k.textContent='Save to collection';k.setAttribute('aria-label','Save to collection, opens your saved posts');s.appendChild(k);c.appendChild(s);el._sb=s;s._e=E;
+ k.addEventListener('click',function(){svAuf(true)});
+ s._a=k.animate(ru?[{opacity:0},{opacity:1,offset:E/D},{opacity:1,offset:1-E/D},{opacity:0}]:[{transform:'translate(0px,100%)',easing:'ease-in-out'},{transform:'translate(0px,0%)',offset:E/D},{transform:'translate(0px,0%)',offset:1-E/D,easing:'ease-in-out'},{transform:'translate(0px,100%)'}],{duration:D,easing:'linear',fill:'both'});
+ s._a.onfinish=function(){if(el._sb===s)el._sb=null;s.remove()};
+ var bild=el._p.sl[0]&&el._p.sl[0].i;if(!bild)return;
+ var v=document.createElement('i');v.className='vb';v.style.backgroundImage='url("'+encodeURI(BASIS+bild)+'")';v._p=el;document.body.appendChild(v);VB.el=v;
+ var Y=Math.max(1,innerHeight-v.getBoundingClientRect().top),T=708+Math.sqrt(Y/.7)*F;
+ if(ru){T=808;kf=[{opacity:0},{opacity:1,offset:100/T},{opacity:1,offset:708/T},{opacity:0}]}
+ else{for(i=0;i<VB.s.length;i++)kf.push({offset:i*F/T,opacity:i<VB.d.length?VB.d[i]:1,transform:'translate(0px,0px) scale('+VB.s[i]+')'});
+  kf.push({offset:708/T,opacity:1,transform:'translate(0px,0px) scale(1)',easing:'cubic-bezier(.3333,0,.6667,.3333)'});
+  kf.push({offset:1,opacity:1,transform:'translate(0px,'+Y.toFixed(1)+'px) scale('+Math.max(.1,1-.0084*Y).toFixed(3)+')'})}
+ v.animate(kf,{duration:T,easing:'linear',fill:'both'}).onfinish=function(){if(VB.el===v)VB.el=null;v.remove()}}
+function merkWeg(el,neu){
+ var s=el._sb,a=s&&s._a,v=VB.el,D,t;
+ if(v&&(neu||v._p===el)){VB.el=null;v.remove()}
+ if(!s)return;
+ if(neu||!a){el._sb=null;s.remove();return}
+ D=4000+s._e;t=+a.currentTime||0;if(t<D-s._e)a.currentTime=Math.max(D-s._e,D-t)}
 
 function post(p,ziel){
  var el=document.createElement('article');el.className='p';el._p=p;el.dataset.i=p.start||0;
@@ -910,8 +995,8 @@ function post(p,ziel){
  /* Tipp auf den Post, der gerade eben zu Ende war (die Kette liest schon den naechsten): gemeint ist Stop, nicht noch einmal von vorn. */
  q('.tn').addEventListener('click',function(e){e.stopPropagation();q('.sp').click()});
  q('.sp').addEventListener('click',function(){if(spricht&&spricht.el!==el&&Date.now()-(el._ende||0)<600){stop();return}sprich(el,this)});
- q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else{likes.delete(p.id);(el._hf||[]).slice().forEach(function(h){herzWeg(el,h)})}schreiben('ecom.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop')});
- q('.bm').addEventListener('click',function(){var at=saves.indexOf(p.id),on=at<0;if(on)saves.push(p.id);else saves.splice(at,1);schreiben('ecom.saved',saves);this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);svSync()});
+ q('.bl').addEventListener('click',function(){var b=this,on=!likes.has(p.id);if(on)likes.add(p.id);else{likes.delete(p.id);(el._hf||[]).slice().forEach(function(h){herzWeg(el,h)})}schreiben('ecom.likes',Array.from(likes));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on)herzTipp(el,b)});
+ q('.bm').addEventListener('click',function(){var at=saves.indexOf(p.id),on=at<0;if(on)saves.push(p.id);else saves.splice(at,1);schreiben('ecom.saved',saves);this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);if(on)merkZeig(el);else merkWeg(el);svSync()});
  function teilen(){var i=aktuell(el),u=link(p,i);if(navigator.share){navigator.share({title:p.titel,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){melde('Link copied')})}else{prompt('Copy this link',u)}}
  q('.bs').addEventListener('click',teilen);
  q('.br').addEventListener('click',teilen);
