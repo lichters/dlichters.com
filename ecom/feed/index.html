@@ -137,6 +137,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
    diesem Abstand. Farben aus dem Bild (sRGB): Symbole und Text #0c1014, Namen #25282c, Grau #6a6e74. Schrift im Bild: Namen 14 pt halbfett,
    Text 14 pt, Datum und Zeile unter dem Namen 12 pt, Zahlen 14 pt halbfett; im Browser gleich breit mit 13,9 / 12 / 13,75 px. */
 .p{margin:0 0 28.78px}
+/* David 21.12.2026: Knopf am Ende des Kapitels, aus seinem Bild gemessen (1179 x 235 bei 3-fach = 393 x 78,33): der obere Bildrand liegt auf der Grundlinie des Datums des letzten Posts (3,00 ueber dessen Unterkante, dazu sein Aussenrand 28,78), Knopf 15,33 darunter, 44 hoch, darunter 19; Schrift SF Semibold 14 weiss, je 19,96 Rand um die Laufweite (= 20,67 von den Buchstaben bis zur Kante), Blau 69/94/255 in P3, Ecke in Apples durchgehender Rundung mit Radius 12 als Maske (zwei Kappen und Mitte, die Breite folgt dem Text). */
+.ke{position:relative;height:78.33px;margin:-31.78px 0 0;text-align:center;pointer-events:none}
+.kn{display:inline-block;height:44px;margin-top:15.33px;padding:0 19.96px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:44px;font-weight:600;letter-spacing:0;white-space:nowrap;text-decoration:none;color:#fff;background:#3e5fff;background:color(display-p3 .2706 .3686 1);pointer-events:auto;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 44'%3E%3Cpath d='M19 0L18.344 0C13.062 0 10.421 0 7.578 0.899C4.474 2.029 2.029 4.474 0.899 7.578C0 10.421 0 13.062 0 18.344L0 25.656C0 30.938 0 33.579 0.899 36.422C2.029 39.526 4.474 41.971 7.578 43.101C10.421 44 13.062 44 18.344 44L19 44Z'/%3E%3C/svg%3E") left top/19px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 44'%3E%3Cpath d='M0 0L0.656 0C5.938 0 8.579 0 11.422 0.899C14.526 2.029 16.971 4.474 18.101 7.578C19 10.421 19 13.062 19 18.344L19 25.656C19 30.938 19 33.579 18.101 36.422C16.971 39.526 14.526 41.971 11.422 43.101C8.579 44 5.938 44 0.656 44L0 44Z'/%3E%3C/svg%3E") right top/19px 44px no-repeat,linear-gradient(#000,#000) center top/calc(100% - 36px) 44px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 44'%3E%3Cpath d='M19 0L18.344 0C13.062 0 10.421 0 7.578 0.899C4.474 2.029 2.029 4.474 0.899 7.578C0 10.421 0 13.062 0 18.344L0 25.656C0 30.938 0 33.579 0.899 36.422C2.029 39.526 4.474 41.971 7.578 43.101C10.421 44 13.062 44 18.344 44L19 44Z'/%3E%3C/svg%3E") left top/19px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 44'%3E%3Cpath d='M0 0L0.656 0C5.938 0 8.579 0 11.422 0.899C14.526 2.029 16.971 4.474 18.101 7.578C19 10.421 19 13.062 19 18.344L19 25.656C19 30.938 19 33.579 18.101 36.422C16.971 39.526 14.526 41.971 11.422 43.101C8.579 44 5.938 44 0.656 44L0 44Z'/%3E%3C/svg%3E") right top/19px 44px no-repeat,linear-gradient(#000,#000) center top/calc(100% - 36px) 44px no-repeat}
+@supports not ((mask-image:none) or (-webkit-mask-image:none)){.kn{border-radius:12px}}
 .ph{position:relative;height:32px;color:#0c1014}
 .av{position:absolute;left:10.3333px;top:0;display:block;width:32px;height:32px;border-radius:50%;background:#fff}
 .rg{position:absolute;left:-4px;top:-4px;width:40px;height:40px;overflow:visible;fill:none;stroke-width:2;pointer-events:none}
@@ -742,7 +746,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = slideNeu
 
 /* Umbau 25.11.2026: das alte Innere (slideHTML, grau und mittig) gibt es nicht mehr. Jede Slide zeichnet slideNeu, alte Daten setzt slideNeu.alt um. */
 
-function abschnitt(f){if(!cache[f])cache[f]=fetch(BASIS+'d/'+f+'.json').then(function(r){if(!r.ok)throw 0;return r.json()});return cache[f]}
+function abschnitt(f){if(!cache[f])cache[f]=fetch(BASIS+'d/'+f+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){delete cache[f];throw e});return cache[f]}
 function kurzId(id){var m=String(id).match(/^(\d\d)-(\d\d)-(\d+)$/),k=0;if(!m)return null;for(var i=0;i<idx.length;i++){var e=idx[i];if(e.f.slice(0,2)!==m[1])continue;if(e.f===m[1]+'-'+m[2])return +m[3]<e.n?'/'+(+m[1])+'/'+(k+(+m[3])+1):null;k+=e.n}return null}
 function vonKurz(n,j){var p=(n<10?'0':'')+n,k=j-1;if(!(k>=0))return null;for(var i=0;i<idx.length;i++){var e=idx[i];if(e.f.slice(0,2)!==p)continue;if(k<e.n)return e.f+'-'+k;k-=e.n}return null}
 function link(p,i){var k=kurzId(p.id);return k?location.origin+k+(i?'?s='+(i+1):''):FEED+'?p='+p.id+(i?'&s='+(i+1):'')}
@@ -1064,19 +1068,32 @@ function post(p,ziel){
 function ausPost(f,d,n,u,start){return {id:f+'-'+n,sl:d.p[n],titel:d.p[n][0].t,u:u,start:start||0}}
 
 /* Quelle: der ganze Kurs ab einer Stelle */
-function kursAb(a,b){return function(){if(a>=idx.length||(GRENZE&&gezeigt>=GRENZE))return Promise.resolve(null);var e=idx[a],x=a,y=b;a++;b=0;return abschnitt(e.f).then(function(d){var l=[];for(var n=y;n<d.p.length&&!(GRENZE&&gezeigt>=GRENZE);n++){gezeigt++;l.push(ausPost(e.f,d,n,e.u))}return l})}}
+function kursAb(a,b){var K=idx[a]?idx[a].f.slice(0,2):'';return function(){if(a>=idx.length||idx[a].f.slice(0,2)!==K||(GRENZE&&gezeigt>=GRENZE))return Promise.resolve(null);var e=idx[a],x=a,y=b;a++;b=0;return abschnitt(e.f).then(function(d){var l=[];for(var n=y;n<d.p.length&&!(GRENZE&&gezeigt>=GRENZE);n++){gezeigt++;l.push(ausPost(e.f,d,n,e.u))}return l},function(er){a=x;b=y;throw er})}}
 
+/* David 21.12.2026: "wenn man auf der Seite den Share-Button benutzt, dann bitte auch die Posts vor dem Post angezeigt werden und nicht nur alle, die danach kommen." kursVor liefert die Posts vor einer Stelle (erst den Rest des Abschnitts, dann Abschnitt fuer Abschnitt rueckwaerts bis zum Anfang des Kapitels); hoch() setzt sie ueber den ersten Post und schiebt die Seite um die neue Hoehe weiter, der geteilte Post bleibt an seiner Stelle. Reicht die Seite nach unten dafuer nicht (Link auf den letzten Post), waechst der Rand unter dem Feed um das fehlende Stueck. Alles davor wird gleich nach dem Start geholt (Slides entstehen erst in der Naehe), damit spaeter beim Wischen nichts mehr springt. Ein fehlgeschlagener Abruf wird bis zu 5-mal wiederholt. */
+var vorQ=null, vorLaeuft=false, vorFehl=0, abFehl=0;
+function kursVor(a,b){var K=idx[a]?idx[a].f.slice(0,2):'';return function(){var x=b?a:a-1,y=b;if(x<0||idx[x].f.slice(0,2)!==K)return Promise.resolve(null);var e=idx[x];return abschnitt(e.f).then(function(d){a=x;b=0;var l=[],n=y?Math.min(y,d.p.length):d.p.length;for(var i=0;i<n;i++)l.push(ausPost(e.f,d,i,e.u));return l})}}
+function hoch(){
+ if(vorLaeuft||!vorQ||!liste.length)return;vorLaeuft=true;var r=lauf;
+ vorQ().then(function(l){if(r!==lauf)return;vorLaeuft=false;if(l===null){vorQ=null;return}
+  if(l.length){var ref=liste[0],t=ref.getBoundingClientRect().top,neu=l.map(function(p){return post(p,{b:feed,v:ref,o:nah})}),d=ref.getBoundingClientRect().top-t;liste=neu.concat(liste);
+   if(d){var se=document.scrollingElement||document.documentElement,f=(window.scrollY||0)+d+Math.max(se.clientHeight,window.innerHeight||0)-se.scrollHeight;if(f>0)feed.style.paddingBottom=Math.ceil((parseFloat(getComputedStyle(feed).paddingBottom)||0)+f)+'px';scrollBy(0,d);kY+=d}kopfFolgt()}
+  setTimeout(hoch,0)}).catch(function(){if(r!==lauf)return;vorLaeuft=false;if(++vorFehl<=5)setTimeout(hoch,2000)});
+}
+/* David 21.12.2026: "wenn man alle Posts von Chapter 1 fertig hat, es unten nicht einfach weitergeht mit Chapter 2, sondern dass unten so ein Button ist" mit dem naechsten Kapitel, "nur am Ende von Chapter 12 soll dann so was sein wie Back to Chapter 1". Der Feed zeigt genau ein Kapitel (kursAb und kursVor enden an der Kapitelgrenze); ist es zu Ende, kommt der Knopf unter den letzten Post. Er fuehrt zur Kurzadresse /N des Kapitels. */
+function endeKnopf(){if(!liste.length||feed.querySelector('.ke'))return;var k=liste[liste.length-1]._p.id.slice(0,2),n=0,i;for(i=0;i<idx.length;i++)if(idx[i].f.slice(0,2)>k){n=+idx[i].f.slice(0,2);break}
+ var e=document.createElement('div'),a=document.createElement('a'),z=n||(idx.length?+idx[0].f.slice(0,2):1);e.className='ke';a.className='kn';a.href='/'+z;a.textContent=(n?'':'Back to ')+'Chapter '+z;e.appendChild(a);feed.insertBefore(e,sent)}
 function weiter(){
  if(laeuft||zuende||!quelle)return;laeuft=true;var r=lauf;
- quelle().then(function(l){if(r!==lauf)return;laeuft=false;if(l===null){zuende=true;return}l.forEach(function(p){post(p)});kopfFolgt();var b=sent.getBoundingClientRect();if(b.top<innerHeight+2500)setTimeout(weiter,0)}).catch(function(){if(r===lauf)laeuft=false});
+ quelle().then(function(l){if(r!==lauf)return;laeuft=false;if(l===null){zuende=true;endeKnopf();hoch();return}l.forEach(function(p){post(p)});kopfFolgt();var b=sent.getBoundingClientRect();if(b.top>=innerHeight)hoch();if(b.top<innerHeight+2500)setTimeout(weiter,0)}).catch(function(){if(r!==lauf)return;laeuft=false;if(++abFehl<=5)setTimeout(weiter,2000)});
 }
 var unten=new IntersectionObserver(function(es){if(es[0].isIntersecting)weiter()},{rootMargin:'2500px 0px'});
 
-function leeren(){stop();lauf++;laeuft=false;zuende=false;gezeigt=0;liste=[];kopfTitel('');feed.style.paddingBottom='';Array.prototype.slice.call(feed.querySelectorAll('.p,.leer')).forEach(function(e){nah.unobserve(e);e.remove()});scrollTo(0,0)}
+function leeren(){stop();lauf++;laeuft=false;zuende=false;gezeigt=0;liste=[];vorQ=null;vorLaeuft=false;vorFehl=0;abFehl=0;kopfTitel('');feed.style.paddingBottom='';Array.prototype.slice.call(feed.querySelectorAll('.p,.leer,.ke')).forEach(function(e){nah.unobserve(e);e.remove()});scrollTo(0,0)}
 function startFeed(){leeren();
  var pid=KW?(vonKurz(+KW[1],+(KW[2]||1))||''):(U.get('p')||''),m=pid.match(/^(\d\d-\d\d)-(\d+)$/);
  if(m&&!KW&&!startFeed.fertig&&history.replaceState){var kz=kurzId(pid);if(kz)history.replaceState(null,'',kz+(U.get('s')?'?s='+U.get('s'):''))}
- if(m&&!startFeed.fertig){startFeed.fertig=1;var a=idx.map(function(e){return e.f}).indexOf(m[1]);if(a>=0){var s=Math.max(0,(+U.get('s')||1)-1);quelle=function(){var q=kursAb(a,+m[2]),erst=true;return function(){return q().then(function(l){if(erst&&l&&l[0]){l[0].start=Math.min(s,l[0].sl.length-1);erst=false}return l})}}();weiter();return}}
+ if(m&&!startFeed.fertig){startFeed.fertig=1;var a=idx.map(function(e){return e.f}).indexOf(m[1]);if(a>=0){var s=Math.max(0,(+U.get('s')||1)-1);vorQ=kursVor(a,+m[2]);quelle=function(){var q=kursAb(a,+m[2]),erst=true;return function(){return q().then(function(l){if(erst&&l&&l[0]){l[0].start=Math.min(s,l[0].sl.length-1);erst=false}return l})}}();weiter();return}}
  quelle=kursAb(0,0);weiter()}
 
 /* David 09.11.: Saved liegt in derselben Seite und ist vorab fertig gebaut: "damit nix laedt". Beim Tippen schiebt es nur noch herein, es wird nichts geholt und nichts neu gebaut. Oben links Zurueck-Pfeil, oben rechts bleiben die 2 Striche. */
